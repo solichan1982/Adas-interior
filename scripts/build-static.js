@@ -32,7 +32,7 @@ const navigation = [
   ['/kontak', 'Kontak']
 ];
 const bannerImages = {
-  '/tentang-kami': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg' },
+  '/tentang-kami': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg', video: '/assets/videos/desi.mp4' },
   '/layanan': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg', video: '/assets/videos/layanan-banner.mp4' },
   '/proyek': { selector: 'page-hero', image: '/assets/projects/kitchen-set-grey-wide.png' },
   '/mebel': { selector: 'page-hero', image: '/assets/projects/wardrobe-dual-volume.jpeg' },
