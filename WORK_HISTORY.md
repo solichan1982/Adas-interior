@@ -33,4 +33,4 @@
 
 - Audited the shared menu on all 47 published routes; three regional landing pages had no active menu item.
 - Mapped the two interior-design region pages to Layanan and the Bekasi custom-furniture page to Mebel.
-- Validation: `npm test` passed 10/10; the production build has all 11 navigation links and exactly one active item on each of 47 routes. Public pages will be rechecked after publishing this fix.
+- Validation: `npm test` passed 10/10; the production build and live GitHub Pages each have all 11 navigation links and exactly one active item on all 47 routes. GitHub Pages deployment for the fix completed successfully.
