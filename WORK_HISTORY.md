@@ -48,3 +48,9 @@
 - Added nine user-provided images to the Mebel catalogue's filterable inspiration cards: four under Hunian and five under Kantor.
 - Kept the images as visual references, not claims of completed ADAS projects or stocked products; added descriptive alt text and copied the original files unchanged.
 - Added build assertions for all nine assets and their group-filter cards.
+
+## Office furniture category images
+
+- Added user-provided inspiration images to the Office Chair, Meeting Table, Filing Cabinet, and Reception Desk cards and their detail pages; updated the Area Workstation Kantor inspiration card with the new divider-workstation image.
+- Labeled the visuals as inspiration rather than ADAS product or project documentation. The two filing-cabinet attachments were byte-identical, so the duplicate was not copied.
+- Validation: `npm test` passed 10/10 and `npm run build` generated all 47 static routes. GitHub Pages deployment for these changes has not been verified.

@@ -38,7 +38,7 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 - `scripts/import-taco-assets.py` mengimpor 287 gambar katalog TACO dari `assets/projects/Matrial Taco/` ke `material-library.json` dan `data/material-library.json`. Harga, ketebalan, ukuran, serta data katalog yang tidak tersedia tetap ditandai placeholder, bukan dikarang.
 - Halaman `/material` memfilter kategori yang ada di katalog dan menyediakan panduan HPL, multipleks, blockboard, solid surface, quartz, marble, natural stone, finishing duco, hardware, serta elektronik. Sepuluh produk KTI, TACO Hardware, HOMEGA HPL, Philips Hue strip light, dan MODENA ditampilkan sebagai referensi dari situs resmi dengan tautan sumber; produk tersebut belum diverifikasi sebagai merek yang digunakan ADAS. Harga dan stok tidak ditebak; detail pasar/garansi regional harus diperiksa pada sumber.
 - Halaman `/mebel` dan detail `/mebel/student-chair` menyediakan tautan referensi kursi siswa ke SIPLah Toko Ladang. Tautan pihak ketiga diberi label referensi dan tidak dianggap sebagai produk ADAS.
-- Halaman `/mebel` menampilkan sembilan visual inspirasi dari pengguna pada filter Hunian (4 gambar) dan Kantor (5 gambar). Semuanya dilabeli sebagai inspirasi, bukan bukti produk atau proyek yang telah dikerjakan.
+- Halaman `/mebel` menampilkan sembilan visual inspirasi pada filter Hunian (4 gambar) dan Kantor (5 gambar). Visual workstation terbaru serta empat gambar kategori kantor (kursi, meeting table, filing cabinet, dan reception desk) dilabeli sebagai inspirasi, bukan bukti produk atau proyek yang telah dikerjakan.
 - `data/backups/<timestamp>/`: salinan JSON keluaran lama yang dibuat sebelum impor ulang.
 
 ## RAB
