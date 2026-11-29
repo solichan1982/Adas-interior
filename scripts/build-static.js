@@ -74,7 +74,7 @@ const furnitureInspirations = [
   { group: 'residential', name: 'Kursi Aksen Kayu', image: '/assets/projects/inspiration-home-accent-chair.jpg', alt: 'Visual inspirasi kursi aksen kayu; bukan dokumentasi produk ADAS' },
   { group: 'residential', name: 'Sofa Dua Dudukan', image: '/assets/projects/inspiration-home-loveseat.jpg', alt: 'Visual inspirasi sofa dua dudukan untuk hunian; bukan dokumentasi proyek ADAS' },
   { group: 'office', name: 'Interior Kantor Open Plan', image: '/assets/projects/inspiration-office-open-plan.png', alt: 'Visual inspirasi kantor open plan; bukan dokumentasi proyek ADAS' },
-  { group: 'office', name: 'Area Workstation Kantor', image: '/assets/projects/inspiration-office-workstation-divider.png', alt: 'Visual inspirasi area workstation kantor dengan sekat; bukan dokumentasi proyek ADAS' },
+  { group: 'office', name: 'Area Workstation Kantor', image: '/assets/projects/inspiration-office-workstation-divider.png', alt: 'Visual inspirasi area workstation kantor; bukan dokumentasi proyek ADAS' },
   { group: 'office', name: 'Meja Kerja Modern', image: '/assets/projects/inspiration-office-desk.jpg', alt: 'Visual inspirasi meja kerja kantor; bukan dokumentasi produk ADAS' },
   { group: 'office', name: 'Area Resepsionis', image: '/assets/projects/inspiration-office-reception.png', alt: 'Visual inspirasi area resepsionis kantor; bukan dokumentasi proyek ADAS' },
   { group: 'office', name: 'Ruang Rapat', image: '/assets/projects/inspiration-office-meeting-room.png', alt: 'Visual inspirasi ruang rapat kantor; bukan dokumentasi proyek ADAS' }
