@@ -35,5 +35,5 @@
 - Sumber tunggal teknis: `site-data.json` di root proyek.
 
 ## Materi Bisnis yang Belum Ada
-- Nama mesin RAB: `[NAMA MESIN RAB]`.
+- Nama mesin RAB: **HitungRAB**.
 - Email operasional, jam kerja, domain final, harga, nama proyek asli, dan data merek material memakai placeholder.

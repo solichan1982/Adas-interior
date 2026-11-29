@@ -33,7 +33,7 @@
 - Import ulang: `npm run import-data`; sebelum menimpa JSON, keluaran lama dicadangkan di `data/backups/<timestamp>/`. Tes: `npm test`.
 - Fitur estimator publik tetap “Segera Hadir”; backend belum ada dan tidak ada data form yang disimpan di server.
 - Katalog material TACO ditambahkan dari aset lampiran: 287 gambar; 215 HPL dan 72 Papan/Ultimate Wood. Data contoh lama di Material Library dihapus. Harga, ketebalan, ukuran, serta merek/kode yang tidak tersedia pada aset tetap placeholder atau tidak ditambahkan secara tebakan.
-- Status RAB: implementasi dihentikan pada fase kalkulator karena workbook mengandung komponen dan rumus yang menghasilkan perbedaan terhadap Excel pada beberapa pekerjaan. Estimator, pembuat RAB, unduh Excel/PDF, dan endpoint hitung belum dipasang agar angka tidak ditampilkan sebagai resmi.
+- Status RAB: nama mesin adalah **HitungRAB**. Implementasi dihentikan pada fase kalkulator karena workbook mengandung komponen dan rumus yang menghasilkan perbedaan terhadap Excel pada beberapa pekerjaan. Estimator, pembuat RAB, unduh Excel/PDF, dan endpoint hitung belum dipasang agar angka tidak ditampilkan sebagai resmi.
 
 ## Verifikasi kebutuhan website sebelumnya
 - WhatsApp resmi dan tombol melayang: ditemukan pada renderer server `server.js`; HTML halaman kontak menampilkan nomor dan link resmi.

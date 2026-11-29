@@ -32,6 +32,7 @@ Website statis multi-halaman HTML, CSS, dan JavaScript dengan server Node.js unt
 - `tests/rab-calc.test.js` membandingkan lima pekerjaan dengan nilai formula workbook, termasuk mencatat satu perbedaan sumber yang diketahui.
 - Jalankan uji dengan `npm test`. Halaman `/rab-online` tetap menandai estimator daring sebagai “Segera Hadir”; tidak ada penyimpanan backend.
 - Keputusan biaya: RAB gratis untuk sementara; skema komersial ditunda. Login dan sistem transaksi tidak dibuat.
+- Nama produk estimator RAB: **HitungRAB**.
 - Tahapan estimator/pembuat RAB dihentikan sampai anomali AHSP sumber diperbaiki atau dikonfirmasi. Endpoint hitung, unduh Excel/PDF, dan `/rab-online/buat` belum dibuat.
 
 ## Rute Utama
