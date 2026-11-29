@@ -93,6 +93,9 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(contact, /class="contact-hero with-banner"/);
     assert.match(partnership, /class="active" href="\/Adas-interior\/partnership"/);
     assert.match(booking, /class="active" href="\/Adas-interior\/booking-survey"/);
+    assert.match(read(path.join('desain-interior-bogor', 'index.html')), /class="active" href="\/Adas-interior\/layanan"/);
+    assert.match(read(path.join('desain-interior-purbalingga', 'index.html')), /class="active" href="\/Adas-interior\/layanan"/);
+    assert.match(read(path.join('mebel-custom-bekasi', 'index.html')), /class="active" href="\/Adas-interior\/mebel"/);
     assert.match(partnership, /Formulir Pengajuan Kerja Sama/);
     assert.equal((partnership.match(/class="partnership-card"/g) || []).length, 6);
     assert.match(partnership, /class="partnership-steps"/);

@@ -28,3 +28,9 @@
 - Added banner imagery to regional service pages; updated responsive page grids for tablet and mobile layouts.
 - Validation: `npm test` passed 10/10; `npm run build` generated 47 static routes; all 21 source templates had CSS coverage. Browser checks at mobile width confirmed title, description, H1, and no horizontal overflow on Kemitraan, Blog, a journal article, and Services. The partnership form opened a WhatsApp draft to `6288663363038` with entered values. Production public deployment was not changed or verified.
 - Fixed GitHub Pages base-path rewriting so self-closing inline SVG tags remain intact, and used rendered H1 text for correctly spaced WhatsApp draft context.
+
+## 2026-11-29 — Navigation active-state consistency
+
+- Audited the shared menu on all 47 published routes; three regional landing pages had no active menu item.
+- Mapped the two interior-design region pages to Layanan and the Bekasi custom-furniture page to Mebel.
+- Validation: `npm test` passed 10/10; the production build has all 11 navigation links and exactly one active item on each of 47 routes. Public pages will be rechecked after publishing this fix.

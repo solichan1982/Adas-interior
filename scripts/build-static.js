@@ -115,8 +115,16 @@ function getSiteUrl(basePath) {
 }
 
 function createHeader(sitePath) {
+  const sectionRoutes = {
+    '/layanan': ['/desain-interior-bogor', '/desain-interior-purbalingga'],
+    '/mebel': ['/mebel-custom-bekasi']
+  };
   const links = navigation.map(([href, label]) => {
-    const active = href === '/' ? sitePath === '/' : sitePath === href || sitePath.startsWith(`${href}/`);
+    const active = href === '/'
+      ? sitePath === '/'
+      : sitePath === href
+        || sitePath.startsWith(`${href}/`)
+        || (sectionRoutes[href] || []).some((route) => sitePath === route || sitePath.startsWith(`${route}/`));
     return `<a${active ? ' class="active"' : ''} href="${href}" data-nav="${href}">${label}</a>`;
   }).join('');
   const headerClass = sitePath === '/' ? 'header' : 'header inner-header';

@@ -14,6 +14,7 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 
 ## Shared Components
 - `scripts/build-static.js` menghasilkan header/footer bersama, navigasi aktif per route, metadata canonical/Open Graph, serta schema Organization dan dua lokasi LocalBusiness.
+- Route wilayah `/desain-interior-bogor` dan `/desain-interior-purbalingga` menandai menu Layanan; `/mebel-custom-bekasi` menandai menu Mebel.
 - Header dan footer membaca kontak bisnis dari `site-data.json`.
 - Banner halaman utama memakai aset lokal; Layanan dan Booking memakai video MP4 lokal dengan poster, sedangkan halaman lain memakai gambar lokal dengan lapisan transparan. Halaman wilayah dan detail artikel juga mendapat gambar banner yang sesuai.
 - Typography memakai Cormorant Garamond, Inter, dan Montserrat.
