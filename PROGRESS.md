@@ -16,6 +16,6 @@
 - Halaman Tentang Kami mempertahankan title/konten dan memuat stylesheet, header/footer, serta tombol WhatsApp pada static preview.
 
 ## Belum Selesai
-- Aktifkan GitHub Pages dengan source **GitHub Actions** di Settings → Pages; deploy publik belum diverifikasi.
+- Build statis menulis halaman siap-publikasi ke root; push hasil build ke `main` untuk GitHub Pages yang memakai branch `main` dan folder root. Verifikasi URL publik perlu dilakukan setelah push.
 - Backend form, RAB, login, pembayaran, dan admin.
 - Data bisnis asli dan produk nyata.

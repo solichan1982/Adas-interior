@@ -4,10 +4,10 @@
 Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hanya dipakai saat proses build; hosting tidak menjalankan server aplikasi.
 
 ## Deployment
-- `npm run build` membuat situs siap-publikasi di `dist/`, termasuk route folder, header/footer bersama, halaman detail proyek, sitemap, dan path GitHub Pages.
-- `.github/workflows/deploy-pages.yml` membangun dan menerbitkan `dist/` ke GitHub Pages setiap ada push ke `main`.
-- Sumber halaman tetap berada di file HTML root; proses build menghasilkan halaman route seperti `dist/tentang-kami/index.html` dan `dist/proyek/[slug]/index.html`.
-- GitHub Pages perlu diaktifkan satu kali di Settings → Pages dengan source **GitHub Actions**. Tidak ada server aplikasi saat situs dibuka.
+- Template halaman, stylesheet, dan skrip sumber berada di `.github/site-source/`.
+- `npm run build` menghasilkan halaman dan aset siap-publikasi langsung di root repository, termasuk route folder, header/footer bersama, detail proyek, sitemap, dan path GitHub Pages.
+- Push hasil build ke branch `main`; GitHub Pages yang menerbitkan branch `main` dari root menyajikan file-file tersebut tanpa server aplikasi.
+- `material-library.json`, `projects.json`, dan `site-data.json` tetap menjadi sumber data di root. Foto material menggunakan path aset relatif terhadap domain dan diberi base path oleh halaman.
 - Formulir tetap membuka WhatsApp dari browser; data tidak dikirim atau disimpan ke backend.
 
 ## Shared Components

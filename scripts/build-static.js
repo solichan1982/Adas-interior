@@ -50,7 +50,7 @@ function normalizeBasePath(value) {
 function getBasePath() {
   if (process.env.BASE_PATH !== undefined) return normalizeBasePath(process.env.BASE_PATH);
   const repository = process.env.GITHUB_REPOSITORY;
-  if (!repository) return '';
+  if (!repository) return '/Adas-interior';
   const [owner, name] = repository.split('/');
   return name && name.toLowerCase() !== `${owner}.github.io`.toLowerCase() ? `/${name}` : '';
 }
@@ -186,26 +186,49 @@ function copyDirectory(source, destination) {
 
 function buildSite(options = {}) {
   const basePath = normalizeBasePath(options.basePath === undefined ? getBasePath() : options.basePath);
-  const outputDir = path.resolve(options.outputDir || path.join(root, 'dist'));
-  if (outputDir === root || !outputDir.startsWith(`${root}${path.sep}`)) {
+  const outputDir = path.resolve(options.outputDir || root);
+  if (outputDir !== root && !outputDir.startsWith(`${root}${path.sep}`)) {
     throw new Error('Static output must be written inside the project directory');
   }
+  const sourceDirectory = path.join(root, '.github', 'site-source');
+  const pagesDirectory = path.join(sourceDirectory, 'pages');
   const siteData = JSON.parse(fs.readFileSync(path.join(root, 'site-data.json'), 'utf8'));
   const projects = JSON.parse(fs.readFileSync(path.join(root, 'projects.json'), 'utf8'));
   const siteUrl = (options.siteUrl || getSiteUrl(basePath)).replace(/\/+$/, '');
+  const pageFiles = fs.readdirSync(pagesDirectory).filter((entry) => entry.endsWith('.html'));
 
-  fs.rmSync(outputDir, { recursive: true, force: true });
+  if (outputDir === root) {
+    const routeFolders = new Set(Object.keys(routes).filter((route) => route !== '/').map((route) => route.slice(1).split('/')[0]));
+    for (const file of pageFiles) {
+      if (file === '404.html') continue;
+      const detail = /^(blog|mebel|proyek)-(.+)\.html$/.exec(file);
+      const route = detail ? `/${detail[1]}/${detail[2]}` : `/${path.basename(file, '.html')}`;
+      routeFolders.add(route.slice(1).split('/')[0]);
+    }
+    for (const folder of routeFolders) {
+      fs.rmSync(path.join(root, folder), { recursive: true, force: true });
+    }
+  } else {
+    fs.rmSync(outputDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(outputDir, { recursive: true });
 
-  for (const file of ['styles.css', 'material-catalog.css', 'script.js', 'site-data.json', 'material-library.json']) {
-    const source = fs.readFileSync(path.join(root, file), 'utf8');
-    fs.writeFileSync(path.join(outputDir, file), basePath ? source.replace(/(["'=(:])\/(?!\/)/g, `$1${basePath}/`) : source);
+  for (const file of ['styles.css', 'material-catalog.css', 'script.js']) {
+    const source = fs.readFileSync(path.join(sourceDirectory, file), 'utf8');
+    const output = basePath ? source.replace(/(["'=(:])\/(?!\/)/g, `$1${basePath}/`) : source;
+    fs.writeFileSync(path.join(outputDir, file), output);
   }
-  if (options.copyAssets !== false) copyDirectory(path.join(root, 'assets'), path.join(outputDir, 'assets'));
+  if (outputDir !== root) {
+    const siteDataSource = fs.readFileSync(path.join(root, 'site-data.json'), 'utf8');
+    const siteDataOutput = basePath ? siteDataSource.replace(/(["'=(:])\/(?!\/)/g, `$1${basePath}/`) : siteDataSource;
+    fs.writeFileSync(path.join(outputDir, 'site-data.json'), siteDataOutput);
+    fs.copyFileSync(path.join(root, 'material-library.json'), path.join(outputDir, 'material-library.json'));
+  }
+  if (options.copyAssets !== false && outputDir !== root) copyDirectory(path.join(root, 'assets'), path.join(outputDir, 'assets'));
 
   const routeByFile = new Map(Object.entries(routes).map(([route, file]) => [file, route]));
   const canonicalRoutes = new Set(Object.keys(routes));
-  for (const file of fs.readdirSync(root).filter((entry) => entry.endsWith('.html'))) {
+  for (const file of pageFiles) {
     const detail = /^(blog|mebel|proyek)-(.+)\.html$/.exec(file);
     let sitePath = routeByFile.get(file);
     if (!sitePath && detail) {
@@ -217,7 +240,7 @@ function buildSite(options = {}) {
       sitePath = file === '404.html' ? '/404' : `/${path.basename(file, '.html')}`;
     }
 
-    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    const source = fs.readFileSync(path.join(pagesDirectory, file), 'utf8');
     const html = renderHtml(source, sitePath, siteData, projects, basePath);
     fs.writeFileSync(path.join(outputDir, file), html);
     const hasGeneratedProjectDetail = detail && detail[1] === 'proyek' && projects.some((project) => project.slug === detail[2]);

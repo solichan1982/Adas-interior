@@ -43,7 +43,9 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
     assert.match(about, /class="whatsapp-float"/);
     assert.doesNotMatch(about, /data-site-header|data-site-footer/);
     assert.match(material, /fetch\('\/Adas-interior\/material-library\.json'\)/);
-    assert.match(materialData, /"foto":\s*"\/Adas-interior\/assets\//);
+    assert.match(material, /materialBasePath/);
+    assert.match(materialData, /"foto":\s*"\/assets\//);
+    assert.doesNotMatch(materialData, /"foto":\s*"\/Adas-interior\/assets\//);
     assert.match(script, /window\.location\.pathname\.slice\(basePath\.length\)/);
     assert.equal((project.match(/class="project-detail-image"/g) || []).length, 4);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel-custom-bekasi', 'index.html')));
