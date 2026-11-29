@@ -2,12 +2,13 @@
 
 - Merek: ADAS Interior.
 - Tagline: Design · Plan · Build.
-- Domain rencana: adasinterior.com.
+- Domain rencana: adasinterior.com; belum terverifikasi.
+- Canonical saat ini: https://solichan1982.github.io/Adas-interior/.
 - Logo final: logo hitam-emas A dengan jendela rumah dari lampiran asli.
 - Posisi: satu pintu untuk desain interior custom, mebel, renovasi, konsultasi, dan RAB online.
 - Lima fungsi utama: Interior Studio, Mebel, Material Library, Smart RAB, Project & Konsultasi.
 - Referensi: megah, beranimasi halus, menjual, dan mudah dipahami seperti konsep aurastore serta IRM Racing Performance.
-- SEO: Bogor, Jakarta, Tangerang, Bekasi, Purwokerto, dan Purbalingga.
+- SEO: Bogor, Jakarta, Depok, Tangerang, Bekasi, Cianjur, Karawang, Purbalingga, Purwokerto, dan wilayah lain sesuai jangkauan proyek.
 - Target pencarian: jasa desain interior custom dan renovasi rumah.
 - Tahap 1: tampilan megah dan struktur halaman multi-halaman. Mesin RAB, login, sistem transaksi, dan panel admin menyusul.
 - RAB gratis sementara; skema komersial ditunda.
@@ -20,10 +21,10 @@
 ## Data Bisnis
 - Merek: ADAS Interior
 - Tagline: Design · Plan · Build
-- WhatsApp: 089663363038
-- Link WhatsApp: https://wa.me/6289663363038
+- WhatsApp: 088663363038
+- Link WhatsApp: https://wa.me/6288663363038
 - Facebook: https://web.facebook.com/profile.php?id=61589252511729
-- YouTube: http://www.youtube.com/@adasinterior
+- YouTube: https://www.youtube.com/@adasinterior
 - Instagram: https://www.instagram.com/adasinterior?hvrq=bm94MXNzd3ZxeWN6
 - Handle YouTube: @adasinterior
 - Handle Instagram: @adasinterior

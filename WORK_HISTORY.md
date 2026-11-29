@@ -1,0 +1,30 @@
+# Work History
+
+## 2026-11-29 — Professionalization and static-site improvements
+
+- Preserved the existing static HTML/CSS/JavaScript architecture and shared build-generated layout.
+- Removed unverified experience claims, sample testimonial text, unverified email, and fictional furniture model names.
+- Expanded the service page to nine requested service categories and added a partnership intake page.
+- Added 16 dedicated furniture category routes for residential, office, and school needs. Missing product photos are explicitly shown as unavailable; available concept imagery is labeled as inspiration only.
+- Added material education for the requested board, surface, stone, finishing, hardware, and built-in appliance categories.
+- Implemented HitungRAB as a browser-only estimator using user-entered quantities, rates, and configurable overhead; no unverified ADAS prices are supplied.
+- Added per-route canonical/Open Graph metadata, Organization/branch schema, current navigation state, and requested typography.
+- Updated the visible WhatsApp contact to the latest user-provided number `088663363038`. Forms prepare a WhatsApp draft and do not store or send data without the user's final action.
+- Validation: `npm test` passed 10/10; static build produced 47 routes and tested internal links. Public deployment was not changed or verified in this work.
+- Custom-domain DNS resolution could not be verified; GitHub Pages remains the canonical host until the custom domain is confirmed.
+
+## 2026-11-29 — Social icons and services banner video
+
+- Added accessible inline Facebook, YouTube, and Instagram icons to the shared footer, styled in the existing warm-gold palette.
+- Added the user-provided MP4s as muted, looping banners on Services and Booking, with local poster fallbacks and reduced-motion behavior.
+- Validation: `npm test` passed 10/10; the local Services and Booking routes loaded and played their videos without media errors at desktop and mobile viewport sizes.
+
+## 2026-11-29 — CSS audit and underdeveloped page refresh
+
+- Audited shared CSS against all 21 source page templates; fixed the home gallery's mismatched large-card selector and added missing styles for Material Library notices and reference links.
+- Removed repeated selector entries and added visible keyboard focus states for form controls.
+- Expanded Kemitraan with six partner types, a four-step discussion flow, and a more complete WhatsApp-draft form.
+- Refreshed the journal index and all three article pages with local inspiration imagery, readable article layouts, and related links.
+- Added banner imagery to regional service pages; updated responsive page grids for tablet and mobile layouts.
+- Validation: `npm test` passed 10/10; `npm run build` generated 47 static routes; all 21 source templates had CSS coverage. Browser checks at mobile width confirmed title, description, H1, and no horizontal overflow on Kemitraan, Blog, a journal article, and Services. The partnership form opened a WhatsApp draft to `6288663363038` with entered values. Production public deployment was not changed or verified.
+- Fixed GitHub Pages base-path rewriting so self-closing inline SVG tags remain intact, and used rendered H1 text for correctly spaced WhatsApp draft context.

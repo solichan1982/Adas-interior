@@ -16,7 +16,28 @@ function listHtmlFiles(directory) {
   });
 }
 
-test('builds static multi-page routes with the GitHub Pages base path', () => {
+test('builds root-relative pages for local preview', () => {
+  const temporaryDirectory = fs.mkdtempSync(path.join(root, '.static-build-local-test-'));
+  try {
+    const result = buildSite({
+      basePath: '',
+      outputDir: path.join(temporaryDirectory, 'site')
+    });
+    const material = fs.readFileSync(path.join(result.outputDir, 'material', 'index.html'), 'utf8');
+    const materialData = JSON.parse(fs.readFileSync(path.join(result.outputDir, 'material-library.json'), 'utf8'));
+
+    assert.equal(result.basePath, '');
+    assert.doesNotMatch(material, /<base href=/);
+    assert.match(material, /href="\/styles\.css"/);
+    assert.match(material, /fetch\('\/material-library\.json'\)/);
+    assert.ok(fs.existsSync(path.join(result.outputDir, 'assets', 'projects', 'Matrial Taco', 'Essensial HPL', 'Pattern', 'TH 612 BR.jpg')));
+    assert.ok(materialData.some((item) => item.foto === '/assets/projects/Matrial Taco/Essensial HPL/Pattern/TH 612 BR.jpg'));
+  } finally {
+    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  }
+});
+
+test('builds static multi-page routes with the GitHub Pages base path', async () => {
   const temporaryDirectory = fs.mkdtempSync(path.join(root, '.static-build-test-'));
   const outputDirectory = path.join(temporaryDirectory, 'site');
   try {
@@ -31,20 +52,84 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
     const material = read(path.join('material', 'index.html'));
     const services = read(path.join('layanan', 'index.html'));
     const contact = read(path.join('kontak', 'index.html'));
+    const partnership = read(path.join('partnership', 'index.html'));
+    const mebel = read(path.join('mebel', 'index.html'));
+    const booking = read(path.join('booking-survey', 'index.html'));
+    const blog = read(path.join('blog', 'index.html'));
+    const blogArticle = read(path.join('blog', 'memilih-material-tahan-lama', 'index.html'));
+    const product = read(path.join('mebel', 'kitchen-set', 'index.html'));
+    const rab = read(path.join('rab-online', 'index.html'));
     const project = read(path.join('proyek', 'kitchen-set-abu-countertop-hitam', 'index.html'));
     const materialData = read('material-library.json');
+    const materialItems = JSON.parse(materialData);
+    const officialReferences = materialItems.filter((item) => item.referensi);
     const script = read('script.js');
     const sitemap = read('sitemap.xml');
+    const siteData = JSON.parse(read('site-data.json'));
 
-    assert.equal(result.routes.length, 33);
+    assert.equal(result.routes.length, 47);
+    assert.equal(siteData.domain, null);
+    assert.equal(siteData.email, null);
+    assert.equal(siteData.officeHours, null);
     assert.match(home, /<base href="\/Adas-interior\/">/);
     assert.match(home, /href="styles\.css"/);
     assert.match(about, /href="\/Adas-interior\/styles\.css"/);
     assert.match(home, /class="active" href="\/Adas-interior\/"/);
     assert.match(about, /Inspired by Nature, Designed with Purpose/);
+    assert.match(about, /Character · Karakter/);
     assert.match(about, /class="page-hero with-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/bedroom-wardrobe-soft\.jpeg'\)"/);
-    assert.match(services, /class="page-hero with-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/tim-adas-konsultasi\.jpeg'\)"/);
+    assert.match(services, /class="page-hero with-banner video-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/tim-adas-konsultasi\.jpeg'\)"/);
+    assert.match(services, /<video class="banner-video" autoplay muted loop playsinline preload="metadata"/);
+    assert.match(services, /src="\/Adas-interior\/assets\/videos\/layanan-banner\.mp4"/);
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'layanan-banner.mp4')));
+    assert.match(booking, /class="page-hero with-banner video-banner"/);
+    assert.match(booking, /src="\/Adas-interior\/assets\/videos\/booking-banner\.mp4"/);
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'booking-banner.mp4')));
+    assert.equal((home.match(/class="social-link social-link--(?:facebook|youtube|instagram)"/g) || []).length, 3);
+    assert.match(home, /aria-label="Facebook ADAS Interior"/);
+    assert.match(home, /aria-label="YouTube ADAS Interior"/);
+    assert.match(home, /aria-label="Instagram @adasinterior"/);
+    assert.doesNotMatch(home, /\/Adas-interior\/>/);
     assert.match(contact, /class="contact-hero with-banner"/);
+    assert.match(partnership, /class="active" href="\/Adas-interior\/partnership"/);
+    assert.match(booking, /class="active" href="\/Adas-interior\/booking-survey"/);
+    assert.match(partnership, /Formulir Pengajuan Kerja Sama/);
+    assert.equal((partnership.match(/class="partnership-card"/g) || []).length, 6);
+    assert.match(partnership, /class="partnership-steps"/);
+    assert.match(partnership, /Formulir ini menyiapkan draf pesan di WhatsApp/);
+    assert.equal((blog.match(/class="journal-card"/g) || []).length, 3);
+    assert.match(blog, /VISUAL INSPIRASI/);
+    assert.match(blogArticle, /class="page-content journal-article"/);
+    assert.match(blogArticle, /Periksa spesifikasi dan perawatan/);
+    const stylesheet = read('styles.css');
+    assert.match(stylesheet, /\.partnership-grid/);
+    assert.match(stylesheet, /\.journal-grid/);
+    assert.match(stylesheet, /\.material-reference-label/);
+    assert.match(stylesheet, /\.project-card\.project-large/);
+    assert.match(product, /Kitchen Set/);
+    assert.match(product, /Visual inspirasi, bukan foto produk/);
+    assert.equal((mebel.match(/data-product-group=/g) || []).length, 16);
+    assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 10);
+    assert.match(rab, /Rumus estimasi/);
+    assert.match(rab, /Harga satuan \(Rp\)/);
+    assert.match(rab, /data-whatsapp="6288663363038"/);
+    assert.match(rab, /Subtotal RAB = jumlah seluruh subtotal pekerjaan/);
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'rab-estimator.js')));
+    const rabInlineScript = [...rab.matchAll(/<script>([\s\S]*?)<\/script>/g)][0]?.[1];
+    assert.ok(rabInlineScript);
+    assert.doesNotThrow(() => new vm.Script(rabInlineScript));
+    assert.equal((services.match(/<article class="page-card"><h2>\d{2}\./g) || []).length, 9);
+    assert.match(home, /href="\/Adas-interior\/mebel\/kitchen-set"/);
+    assert.match(home, /<link rel="canonical" href="https:\/\/solichan1982\.github\.io\/Adas-interior\/">/);
+    assert.match(partnership, /property="og:title" content="Kemitraan &amp; Pengadaan Furniture \| ADAS Interior"/);
+    assert.match(about, /"@type":"Organization","name":"ADAS Interior","url":"https:\/\/solichan1982\.github\.io\/Adas-interior\//);
+    assert.match(about, /"telephone":"\+6288663363038"/);
+    const schemaJson = about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(schemaJson);
+    const schema = JSON.parse(schemaJson);
+    assert.equal(schema['@type'], 'Organization');
+    assert.deepEqual(schema.department.map((branch) => branch['@type']), ['LocalBusiness', 'LocalBusiness']);
+    assert.doesNotMatch(home, /12\+|EST\. 2013|hello@adasinterior\.com|Testimoni/);
     const bannerCases = [
       ['tentang-kami/index.html', 'bedroom-wardrobe-soft.jpeg'],
       ['layanan/index.html', 'tim-adas-konsultasi.jpeg'],
@@ -53,7 +138,13 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
       ['material/index.html', 'kitchen-set-black-countertop-closeup.png'],
       ['rab-online/index.html', 'tim-adas-interior.jpeg'],
       ['blog/index.html', 'ruang-keluarga-hangat.png'],
-      ['kontak/index.html', 'tim-adas-konsultasi.jpeg']
+      ['kontak/index.html', 'tim-adas-konsultasi.jpeg'],
+      ['desain-interior-bogor/index.html', 'ruang-keluarga-hangat.png'],
+      ['mebel-custom-bekasi/index.html', 'kitchen-set-grey-wide.png'],
+      ['desain-interior-purbalingga/index.html', 'bedroom-wardrobe-soft.jpeg'],
+      ['blog/ruangan-lembut-hunian-modern/index.html', 'ruang-keluarga-hangat.png'],
+      ['blog/memilih-material-tahan-lama/index.html', 'kitchen-set-counter-worktop-view.png'],
+      ['blog/tata-ruang-yang-nyaman/index.html', 'ruang-keluarga-dapur-terbuka.png']
     ];
     for (const [file, image] of bannerCases) {
       assert.ok(read(file).includes(`--banner-image: url('/Adas-interior/assets/projects/${image}')`), `${file} has its local banner image`);
@@ -63,25 +154,91 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
     assert.doesNotMatch(about, /data-site-header|data-site-footer/);
     assert.match(material, /fetch\('\/Adas-interior\/material-library\.json'\)/);
     assert.match(material, /materialBasePath/);
+    assert.match(material, /<title>Material Interior: HPL, Plywood, Hardware &amp; Elektronik \| ADAS Interior<\/title>/);
+    assert.match(material, /data-category="Plywood"/);
+    assert.match(material, /belum dikonfirmasi sebagai merek yang digunakan ADAS Interior/);
+    assert.match(material, /Marble &amp; Natural Stone/);
+    assert.doesNotMatch(material, /property="og:title" content="Material Interior: HPL, Plywood, Hardware &amp;amp; Elektronik/);
+    assert.equal(officialReferences.length, 6);
+    assert.deepEqual([...new Set(officialReferences.map((item) => item.kategori))].sort(), ['Elektronik', 'Hardware', 'Plywood']);
+    assert.ok(officialReferences.every((item) => item.sumber.startsWith('https://') && item.foto.startsWith('/assets/material-references/')));
+    for (const item of officialReferences) {
+      assert.ok(fs.existsSync(path.join(outputDirectory, decodeURIComponent(item.foto.slice(1)))), `${item.foto} is copied to the static build`);
+    }
     assert.match(materialData, /"foto":\s*"\/assets\//);
     assert.doesNotMatch(materialData, /"foto":\s*"\/Adas-interior\/assets\//);
     assert.doesNotThrow(() => new vm.Script(script));
     const materialScript = [...material.matchAll(/<script>([\s\S]*?)<\/script>/g)][0]?.[1];
     assert.ok(materialScript);
     assert.doesNotThrow(() => new vm.Script(materialScript));
+    const materialGrid = { innerHTML: '' };
+    const searchInput = {
+      value: '',
+      addEventListener() {}
+    };
+    const categories = ['Semua', 'Plywood'].map((value) => {
+      const button = {
+        dataset: { category: value },
+        classList: { add() {}, remove() {} },
+        addEventListener(event, handler) {
+          if (event === 'click') this.click = handler;
+        }
+      };
+      return button;
+    });
+    const materialDocument = {
+      body: { dataset: { whatsapp: '6288663363038' } },
+      querySelector(selector) {
+        if (selector === '#materialGrid') return materialGrid;
+        if (selector === '#materialSearch') return searchInput;
+        if (selector === 'base') return { pathname: '/Adas-interior/' };
+        return null;
+      },
+      querySelectorAll() {
+        return categories;
+      }
+    };
+    vm.runInNewContext(materialScript, {
+      document: materialDocument,
+      encodeURIComponent,
+      fetch: () => Promise.resolve({
+        json: () => Promise.resolve([
+          { nama: 'Sample plywood', kategori: 'Plywood', merek: 'KTI', foto: 'https://www.kti.co.id/sample.jpg', sumber: 'https://www.kti.co.id/en/plywood/' },
+          { nama: 'Sample HPL', kategori: 'HPL', merek: 'TACO', foto: '/assets/sample.jpg' }
+        ])
+      })
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.match(materialGrid.innerHTML, /src="https:\/\/www\.kti\.co\.id\/sample\.jpg"/);
+    assert.match(materialGrid.innerHTML, /href="https:\/\/www\.kti\.co\.id\/en\/plywood\/"/);
+    assert.match(materialGrid.innerHTML, /src="\/Adas-interior\/assets\/sample\.jpg"/);
+    categories.find((button) => button.dataset.category === 'Plywood').click();
+    assert.match(materialGrid.innerHTML, /Sample plywood/);
+    assert.doesNotMatch(materialGrid.innerHTML, /Sample HPL/);
     assert.match(script, /window\.location\.pathname\.slice\(basePath\.length\)/);
     assert.equal((project.match(/class="project-detail-image"/g) || []).length, 4);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel-custom-bekasi', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'blog', 'ruangan-lembut-hunian-modern', 'index.html')));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'partnership', 'index.html')));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel', 'student-desk', 'index.html')));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel', 'library-furniture', 'index.html')));
+    assert.ok(!fs.existsSync(path.join(outputDirectory, 'mebel', 'arc-lounge-chair', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'proyek', 'juniper-suite', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'proyek', 'serene-residence', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'proyek', 'urban-apartment', 'index.html')));
     assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/proyek\/kitchen-set-abu-countertop-hitam\//);
+    assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/partnership\//);
+    assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/mebel\/student-desk\//);
     assert.doesNotMatch(sitemap, /\/mebel\/custom-bekasi\//);
     assert.match(read('robots.txt'), /https:\/\/solichan1982\.github\.io\/Adas-interior\/sitemap\.xml/);
 
     for (const file of listHtmlFiles(outputDirectory)) {
       const html = fs.readFileSync(file, 'utf8');
+      assert.match(html, /<title>[^<]+<\/title>/, `${path.relative(outputDirectory, file)} has a title`);
+      assert.match(html, /<meta name="description" content="[^"]+"/, `${path.relative(outputDirectory, file)} has a description`);
+      assert.match(html, /<h1\b/, `${path.relative(outputDirectory, file)} has an H1`);
+      assert.match(html, /<link rel="canonical" href="https:\/\/solichan1982\.github\.io\/Adas-interior\//, `${path.relative(outputDirectory, file)} has a canonical URL`);
+      assert.match(html, /property="og:title"/, `${path.relative(outputDirectory, file)} has an Open Graph title`);
       for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
         const pagePath = target.split(/[?#]/, 1)[0];
         if (!pagePath.startsWith('/Adas-interior/')) continue;
@@ -91,6 +248,19 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
           : path.join(outputDirectory, relative, 'index.html');
         assert.ok(fs.existsSync(targetFile), `${path.relative(outputDirectory, file)} references missing ${target}`);
       }
+    }
+    const routeTitles = new Set();
+    const routeHeadings = new Set();
+    for (const route of result.routes) {
+      const file = route === '/' ? 'index.html' : path.join(route.slice(1), 'index.html');
+      const html = read(file);
+      const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
+      const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      assert.ok(title && heading, `${route} has SEO title and H1`);
+      assert.ok(!routeTitles.has(title), `Duplicate title on ${route}`);
+      assert.ok(!routeHeadings.has(heading), `Duplicate H1 on ${route}`);
+      routeTitles.add(title);
+      routeHeadings.add(heading);
     }
   } finally {
     fs.rmSync(temporaryDirectory, { recursive: true, force: true });

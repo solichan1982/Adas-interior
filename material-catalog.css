@@ -7,6 +7,25 @@
   border: 1px solid var(--line);
 }
 
+.material-library-note {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--gold);
+  background: rgba(185, 143, 83, 0.08);
+  color: var(--sage);
+}
+
+.material-reference-label {
+  margin: 12px 0 0;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.material-source-link {
+  margin-bottom: 12px;
+}
+
 #materialGrid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

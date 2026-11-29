@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-static.js",
+    "build:local": "node scripts/build-static.js --local",
     "import-data": "python scripts/import-rab-data.py",
     "import-taco-assets": "python scripts/import-taco-assets.py",
     "test": "node --test"

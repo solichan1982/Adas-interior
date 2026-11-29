@@ -8,7 +8,7 @@
 - Empat render dapur baru ditambahkan sebagai satu galeri proyek “Kitchen Set Abu-Abu dengan Countertop Hitam”.
 - Gambar banner kontak ditambahkan pada halaman `/kontak` dengan tata letak responsif.
 - Header dan footer dirender saat build statis, bukan oleh server saat pengunjung membuka halaman.
-- Banner delapan halaman utama memakai gambar lokal dengan opacity agar menyatu dengan warna dan teks tetap jelas.
+- Banner halaman utama memakai gambar lokal; halaman Layanan dan Booking menggunakan video lokal dengan poster fallback, kontrol gerak berkurang, dan teks yang tetap terbaca.
 - Build statis tidak lagi mengubah sintaks JavaScript saat menambahkan base path; skrip navigasi dan URL data tetap valid.
 
 ## Validasi yang Dilakukan
@@ -33,18 +33,42 @@
 - Wilayah harga, tanggal harga, dan PPN belum dicantumkan; tidak diisi dengan asumsi. Daftar lengkap masalah impor ada di `data/import-report.json`.
 - Kalkulator dan tes tersedia di `lib/rab-calc.js` dan `tests/rab-calc.test.js`. Lima pekerjaan dibandingkan dengan Excel: empat cocok dan satu berbeda karena data komponen sumber; selisih workbook lain didokumentasikan, tidak dikoreksi diam-diam.
 - Import ulang: `npm run import-data`; sebelum menimpa JSON, keluaran lama dicadangkan di `data/backups/<timestamp>/`. Tes: `npm test`.
-- Fitur estimator publik tetap “Segera Hadir”; backend belum ada dan tidak ada data form yang disimpan di server.
+- Kalkulator publik HitungRAB menggunakan harga satuan yang dimasukkan pengguna dan rumus terbuka; daftar harga workbook tetap belum diaktifkan karena anomali sumber.
 - Katalog material TACO ditambahkan dari aset lampiran: 287 gambar; 215 HPL dan 72 Papan/Ultimate Wood. Data contoh lama di Material Library dihapus. Harga, ketebalan, ukuran, serta merek/kode yang tidak tersedia pada aset tetap placeholder atau tidak ditambahkan secara tebakan.
-- Status RAB: nama mesin adalah **HitungRAB**. Implementasi dihentikan pada fase kalkulator karena workbook mengandung komponen dan rumus yang menghasilkan perbedaan terhadap Excel pada beberapa pekerjaan. Estimator, pembuat RAB, unduh Excel/PDF, dan endpoint hitung belum dipasang agar angka tidak ditampilkan sebagai resmi.
+- Material Library dilengkapi 6 produk referensi dari situs resmi: 2 plywood KTI, 2 engsel TACO, dan 2 elektronik MODENA. Semua ditandai sebagai referensi yang belum dikonfirmasi digunakan ADAS, memiliki tautan sumber produk resmi, dan tidak menampilkan harga tebakan.
+- Filter kategori Plywood ditambahkan; foto katalog lokal mengikuti base path GitHub Pages. Enam foto produk referensi disimpan di `assets/material-references/` agar tidak bergantung pada hotlink produsen, dengan tautan ke sumber resmi. Placeholder harga katalog diganti dengan keterangan “Belum tersedia”.
+- Preview lokal sebelumnya 404 karena keluaran build memakai base path `/Adas-interior`, sementara server lokal menyajikan situs dari `/`. Ditambahkan `npm run build:local` untuk membangun halaman root-relative; `npm run build` tetap menghasilkan path GitHub Pages.
+- Status RAB: nama mesin adalah **HitungRAB**. Kalkulator input pengguna tersedia tanpa harga default; kalkulasi harga dari workbook, pembuat RAB, unduh Excel/PDF, dan endpoint server tetap belum diaktifkan.
 
 ## Verifikasi kebutuhan website sebelumnya
 - WhatsApp resmi dan tombol melayang: dibuat pada setiap HTML saat build statis; halaman kontak menampilkan nomor dan link resmi.
 - Kontak menampilkan dua lokasi dan link Google Maps; tautan sosial Facebook/Instagram muncul di footer dan halaman kontak.
 - `/desain-interior-purbalingga` ada di route dan sitemap; LocalBusiness JSON-LD memiliki kantor Bogor dan cabang Purbalingga.
-- Pencarian placeholder kontak tidak menemukan `[ISI ...]` untuk WhatsApp, alamat, Facebook, atau Instagram. Placeholder kode pos Bogor tetap perlu dikonfirmasi: `[KONFIRMASI KODE POS]`.
+- Placeholder kode pos Bogor tidak ditampilkan karena belum dikonfirmasi. Email dan jam kerja juga belum tersedia.
 - Pengecekan HTTP localhost pada halaman utama, seluruh rute utama/lokasi, sitemap, robots, `material-library.json`, dan aset logo menghasilkan HTTP 200. HTML mentah `/kontak` dan `/tentang-kami` memuat nomor, alamat, Facebook, Instagram, serta kedua lokasi.
-- YouTube resmi `http://www.youtube.com/@adasinterior` ditambahkan ke sumber data, footer, halaman Kontak, dan schema `sameAs`.
+- YouTube resmi `https://www.youtube.com/@adasinterior` ditambahkan ke sumber data, footer, halaman Kontak, dan schema `sameAs`.
 - Bagian “Cerita di Balik” halaman Tentang Kami diperbarui mengikuti teks resmi ADAS Interior: hero “Inspired by Nature, Designed with Purpose”, makna nama ADAS, filosofi adas, empat prinsip filosofi, prinsip kerja, dan penutup merek. Narasi lama tentang nama dan kepemilikan dicopot dari halaman.
 - Narasi halaman Tentang Kami diperbarui pada bagian “Cerita di balik ADAS Interior.” Bagian filosofi merek berupa kepanjangan lama dihapus dan diganti dengan cerita nama ADAS serta pendekatan ruang dan perencanaan.
 - Website dimigrasikan ke keluaran statis tanpa server aplikasi: `scripts/build-static.js` menghasilkan route utama, detail proyek/mebel/blog, komponen bersama, path GitHub Pages, sitemap, dan robots.txt.
 - Build statis menulis halaman siap-publikasi langsung ke root branch `main`, agar sesuai dengan konfigurasi GitHub Pages branch/root yang digunakan situs. URL publik tetap perlu diverifikasi setelah hasil build dipush.
+
+## Update Profesionalisasi — 2026-11-29
+- Menghapus klaim pengalaman “12+ tahun”, “EST. 2013”, testimoni contoh, email yang belum diverifikasi, serta nama produk furniture fiktif dari beranda/katalog.
+- Menambahkan sembilan layanan dan halaman Kemitraan dengan formulir pengajuan.
+- Menambahkan 16 halaman detail kategori furniture hunian, kantor, dan sekolah. Foto produk yang belum tersedia ditandai; gambar inspirasi tidak disebut sebagai produk aktual.
+- Menambahkan panduan material untuk HPL, multipleks, blockboard, solid surface, quartz, marble, natural stone, duco, hardware, dan elektronik.
+- Menambahkan HitungRAB statis dengan harga satuan yang dimasukkan pengguna. Formula ditampilkan di halaman dan tidak memasukkan harga resmi yang belum diverifikasi.
+- Meta canonical, Open Graph, schema Organization dan dua lokasi LocalBusiness, font Cormorant Garamond/Inter/Montserrat, serta nav aktif diterapkan melalui generator.
+- Nomor WhatsApp mengikuti informasi terbaru yang diberikan pengguna: `088663363038` (`6288663363038` untuk tautan WhatsApp).
+- Formulir hanya membuka draf WhatsApp; pengguna perlu menekan Kirim. Belum ada penyimpanan atau pengiriman backend.
+- Pengujian lokal: `npm test` lulus 10/10; build menghasilkan 47 route dan semua tautan internal build diperiksa oleh tes. Belum dipush dan belum diverifikasi pada URL publik.
+- `www.adasinterior.com` gagal di-resolve saat pemeriksaan DNS; canonical tetap menggunakan GitHub Pages sampai domain aktif dan terverifikasi.
+
+## Audit CSS dan penyegaran halaman — 2026-11-29
+- Audit selector kelas pada 21 template halaman: semua kelas yang digunakan memiliki selector CSS bersama atau spesifik.
+- Halaman Kemitraan diperluas dengan enam kategori mitra, alur empat tahap, dan formulir pengajuan yang membuat draf WhatsApp.
+- Jurnal dan tiga artikel dirapikan; halaman wilayah dan artikel mendapat banner; grid dan fokus formulir diperbaiki untuk keterbacaan/responsivitas.
+- Perbaikan build: base-path GitHub Pages tidak lagi mengubah sintaks SVG self-closing.
+- Draf WhatsApp memakai teks visual H1 agar baris yang dipisahkan `<br>` tetap memiliki spasi yang benar.
+- Verifikasi: `npm test` lulus 10/10; `npm run build` menghasilkan 47 route; browser mobile pada Kemitraan, Blog, artikel, dan Layanan menampilkan title, deskripsi, H1, serta tidak memiliki horizontal overflow. Form Kemitraan membuka draf ke nomor `6288663363038` dengan data yang diisi.
+- Deployment publik tidak dilakukan atau diverifikasi.

@@ -13,6 +13,7 @@ const routes = {
   '/booking-survey': 'booking-survey.html',
   '/blog': 'blog.html',
   '/kontak': 'kontak.html',
+  '/partnership': 'partnership.html',
   '/desain-interior-bogor': 'desain-interior-bogor.html',
   '/mebel-custom-bekasi': 'mebel-custom-bekasi.html',
   '/desain-interior-purbalingga': 'desain-interior-purbalingga.html'
@@ -25,19 +26,47 @@ const navigation = [
   ['/mebel', 'Mebel'],
   ['/material', 'Material'],
   ['/rab-online', 'RAB'],
+  ['/booking-survey', 'Booking'],
   ['/blog', 'Blog'],
+  ['/partnership', 'Kemitraan'],
   ['/kontak', 'Kontak']
 ];
 const bannerImages = {
   '/tentang-kami': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg' },
-  '/layanan': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg' },
+  '/layanan': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg', video: '/assets/videos/layanan-banner.mp4' },
   '/proyek': { selector: 'page-hero', image: '/assets/projects/kitchen-set-grey-wide.png' },
   '/mebel': { selector: 'page-hero', image: '/assets/projects/wardrobe-dual-volume.jpeg' },
   '/material': { selector: 'page-hero', image: '/assets/projects/kitchen-set-black-countertop-closeup.png' },
   '/rab-online': { selector: 'page-hero', image: '/assets/projects/tim-adas-interior.jpeg' },
   '/blog': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
-  '/kontak': { selector: 'contact-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg' }
+  '/booking-survey': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg', video: '/assets/videos/booking-banner.mp4' },
+  '/kontak': { selector: 'contact-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg' },
+  '/partnership': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg' },
+  '/desain-interior-bogor': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
+  '/mebel-custom-bekasi': { selector: 'page-hero', image: '/assets/projects/kitchen-set-grey-wide.png' },
+  '/desain-interior-purbalingga': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg' },
+  '/blog/ruangan-lembut-hunian-modern': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
+  '/blog/memilih-material-tahan-lama': { selector: 'page-hero', image: '/assets/projects/kitchen-set-counter-worktop-view.png' },
+  '/blog/tata-ruang-yang-nyaman': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-dapur-terbuka.png' }
 };
+const productCategories = [
+  { slug: 'kitchen-set', name: 'Kitchen Set', group: 'residential', image: '/assets/projects/kitchen-set-grey-wide.png', alt: 'Visual inspirasi kitchen set; bukan dokumentasi produk ADAS' },
+  { slug: 'wardrobe', name: 'Wardrobe', group: 'residential', image: '/assets/projects/wardrobe-dual-volume.jpeg', alt: 'Visual inspirasi wardrobe; bukan dokumentasi produk ADAS' },
+  { slug: 'tv-cabinet', name: 'TV Cabinet', group: 'residential', image: '/assets/projects/ruang-tamu-wardrobe.jpeg', alt: 'Visual inspirasi area kabinet televisi; bukan dokumentasi produk ADAS' },
+  { slug: 'dressing-table', name: 'Dressing Table', group: 'residential', image: '/assets/projects/bedroom-wardrobe-soft.jpeg', alt: 'Visual inspirasi area meja rias; bukan dokumentasi produk ADAS' },
+  { slug: 'dining-table', name: 'Dining Table', group: 'residential', image: '/assets/projects/ruang-keluarga-dapur-terbuka.png', alt: 'Visual inspirasi area makan; bukan dokumentasi produk ADAS' },
+  { slug: 'bedroom-furniture', name: 'Bedroom Furniture', group: 'residential', image: '/assets/projects/bedroom-modern-closet.jpeg', alt: 'Visual inspirasi furnitur kamar tidur; bukan dokumentasi produk ADAS' },
+  { slug: 'office-desk', name: 'Office Desk', group: 'office' },
+  { slug: 'office-chair', name: 'Office Chair', group: 'office' },
+  { slug: 'meeting-table', name: 'Meeting Table', group: 'office' },
+  { slug: 'filing-cabinet', name: 'Filing Cabinet', group: 'office' },
+  { slug: 'reception-desk', name: 'Reception Desk', group: 'office' },
+  { slug: 'student-desk', name: 'Student Desk', group: 'school' },
+  { slug: 'student-chair', name: 'Student Chair', group: 'school' },
+  { slug: 'teacher-desk', name: 'Teacher Desk', group: 'school' },
+  { slug: 'laboratory-furniture', name: 'Laboratory Furniture', group: 'school' },
+  { slug: 'library-furniture', name: 'Library Furniture', group: 'school' }
+];
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -55,7 +84,7 @@ function prefixRootPaths(source, basePath, type) {
   if (type === 'css') {
     source = source.replace(/url\((\s*)\/(?!\/)/g, (_, spacing) => `url(${spacing}${basePath}/`);
   }
-  return source.replace(/(["'=])\/(?!\/)/g, `$1${basePath}/`);
+  return source.replace(/(["'=])\/(?![/>])/g, `$1${basePath}/`);
 }
 
 function normalizeBasePath(value) {
@@ -94,8 +123,41 @@ function createHeader(sitePath) {
   return `<header class="${headerClass}" id="header"><a class="brand" href="/" aria-label="ADAS Interior beranda"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><nav class="nav" id="nav" aria-label="Navigasi utama">${links}</nav><a class="header-cta" href="/booking-survey">Mulai Proyek <span>↗</span></a><button class="menu-button" id="menuButton" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button></header>`;
 }
 
+function createSocialLinks(siteData, className) {
+  const profiles = [
+    {
+      key: 'facebook',
+      label: 'Facebook',
+      ariaLabel: 'Facebook ADAS Interior',
+      icon: '<path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.2-2.7-.2-2.7 0-4.5 1.6-4.5 4.6V10H6.7v3h2.9v8h3.9z"/>'
+    },
+    {
+      key: 'youtube',
+      label: 'YouTube',
+      ariaLabel: 'YouTube ADAS Interior',
+      icon: '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.4V8.6l6 3.4-6 3.4Z"/>'
+    },
+    {
+      key: 'instagram',
+      label: 'Instagram',
+      ariaLabel: 'Instagram @adasinterior',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.8" r="1.1"/>'
+    }
+  ];
+
+  const links = profiles.map(({ key, label, ariaLabel, icon }) =>
+    `<a class="social-link social-link--${key}" href="${siteData[key]}" target="_blank" rel="noopener noreferrer" aria-label="${ariaLabel}"><span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${icon}</svg></span><span>${label}</span></a>`
+  ).join('');
+
+  return `<nav class="${className}" aria-label="Media sosial ADAS Interior">${links}</nav>`;
+}
+
+function createBannerVideo(source, poster) {
+  return `<video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="${poster}" aria-hidden="true"><source src="${source}" type="video/mp4"></video>`;
+}
+
 function createFooter(siteData) {
-  return `<footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><div class="footer-column"><strong>Tagline</strong><p>Design · Plan · Build</p><strong>Hubungi</strong><a href="https://wa.me/${siteData.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp ${siteData.whatsappDisplay}</a></div><div class="footer-addresses"><div><strong>Kantor Pusat (Bogor)</strong><p>${siteData.locations.bogor.address}</p></div><div><strong>Cabang (Purbalingga)</strong><p>${siteData.locations.purbalingga.address}</p></div></div><div class="footer-links"><a href="/tentang-kami">Tentang</a><a href="/proyek">Proyek</a><a href="/layanan">Layanan</a><a href="/mebel">Mebel</a><a href="/material">Material</a><a href="/kontak">Kontak</a></div><div class="footer-social"><a href="${siteData.facebook}" target="_blank" rel="noopener noreferrer" aria-label="Facebook ADAS Interior">Facebook</a><a href="${siteData.youtube}" target="_blank" rel="noopener noreferrer" aria-label="YouTube ADAS Interior">YouTube</a><a href="${siteData.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram @adasinterior">Instagram</a></div><div class="footer-areas"><strong>Area Layanan</strong><p>${siteData.serviceAreas.join(' · ')}</p></div><p class="footer-copy">© 2026 ADAS Interior</p></footer>`;
+  return `<footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><div class="footer-column"><strong>Tagline</strong><p>Design · Plan · Build</p><strong>Hubungi</strong><a href="https://wa.me/${siteData.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp ${siteData.whatsappDisplay}</a></div><div class="footer-addresses"><div><strong>Kantor Pusat (Bogor)</strong><p>${siteData.locations.bogor.address}</p></div><div><strong>Cabang (Purbalingga)</strong><p>${siteData.locations.purbalingga.address}</p></div></div><div class="footer-links"><a href="/tentang-kami">Tentang</a><a href="/proyek">Proyek</a><a href="/layanan">Layanan</a><a href="/mebel">Mebel</a><a href="/material">Material</a><a href="/rab-online">RAB</a><a href="/booking-survey">Booking Survey</a><a href="/partnership">Kemitraan</a><a href="/kontak">Kontak</a></div>${createSocialLinks(siteData, 'footer-social')}<div class="footer-areas"><strong>Area Layanan</strong><p>${siteData.serviceAreas.join(' · ')}</p></div><p class="footer-copy">© 2026 ADAS Interior</p></footer>`;
 }
 
 function createProjectCards(projects) {
@@ -113,6 +175,23 @@ function createProjectCards(projects) {
   </article>`).join('');
 }
 
+function createProductCards() {
+  return productCategories.map((product) => {
+    const visual = product.image
+      ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"><span>VISUAL INSPIRASI</span></div>`
+      : '<div class="product-photo-placeholder"><span>Foto produk belum tersedia</span></div>';
+    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${product.group === 'school' ? 'PENGADAAN SEKOLAH' : product.group === 'office' ? 'FURNITUR KANTOR' : 'FURNITUR HUNIAN'}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Spesifikasi, ukuran, material, dan ketersediaan dibahas sesuai kebutuhan proyek.</p><a class="text-link" href="/mebel/${product.slug}">Lihat detail <span>→</span></a></article>`;
+  }).join('');
+}
+
+function createProductDetail(product) {
+  const image = product.image
+    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}"><p>Visual inspirasi, bukan foto produk atau dokumentasi pekerjaan ADAS.</p></div>`
+    : '<div class="product-photo-placeholder product-detail-placeholder"><span>Foto produk belum tersedia</span></div>';
+  const description = `Informasi ${product.name} ADAS Interior: ruang lingkup, spesifikasi, ukuran, material, dan penawaran dibahas sesuai kebutuhan proyek.`;
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${product.group === 'school' ? 'Furniture Sekolah' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian'}</p><h1>${escapeHtml(product.name)}</h1><p>Perencanaan sesuai fungsi, ukuran ruang, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}<div class="page-card"><h2>Spesifikasi berdasarkan kebutuhan</h2><p>Jenis material, finishing, ukuran, jumlah, dan ketersediaan dibahas setelah kebutuhan serta kondisi lokasi dipahami.</p><p>Harga tidak dicantumkan sebelum spesifikasi dan ruang lingkup disepakati.</p><a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Ajukan konsultasi <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
+}
+
 function createProjectDetail(project, siteData) {
   const name = escapeHtml(project.name);
   const description = `Contoh konsep ${name} untuk inspirasi desain interior dan mebel ADAS Interior.`;
@@ -122,13 +201,16 @@ function createProjectDetail(project, siteData) {
   return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} · Contoh Proyek ADAS Interior</title><meta name="description" content="${description}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" id="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> CONTOH · ${escapeHtml(project.category)}</p><h1>${name}</h1><p>Visual inspirasi, bukan klaim proyek yang telah selesai.</p></section><section class="page-content project-detail-content"><div class="${galleryClass}">${galleryHtml}</div><div class="project-detail-caption"><span class="placeholder-label">CONTOH</span><p>${escapeHtml(project.name)} · Lokasi: [ISI LOKASI]</p><a class="button-dark" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent(`Halo ADAS Interior, saya ingin meminta desain serupa untuk konsep ${project.name}`)}" target="_blank" rel="noopener noreferrer">Minta Desain Serupa <span>↗</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
 }
 
-function createBusinessSchema(siteData) {
+function createBusinessSchema(siteData, siteUrl) {
   return '<script type="application/ld+json">' + JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'Organization',
     'name': 'ADAS Interior',
-    'telephone': '+6289663363038',
+    'url': `${siteUrl}/`,
+    'logo': `${siteUrl}/assets/adas-interior-logo.png`,
+    'telephone': `+${siteData.whatsapp}`,
     'sameAs': [siteData.facebook, siteData.youtube, siteData.instagram],
+    'areaServed': siteData.serviceAreas,
     'department': [{
       '@type': 'LocalBusiness',
       'name': 'Kantor Pusat Bogor ADAS Interior',
@@ -150,34 +232,73 @@ function createBusinessSchema(siteData) {
         'postalCode': '53318',
         'addressCountry': 'ID'
       }
-    }],
-    'areaServed': siteData.serviceAreas
+    }]
   }) + '</script>';
 }
 
-function renderHtml(html, sitePath, siteData, projects, basePath) {
+function injectSeoMetadata(html, sitePath, siteUrl) {
+  const decodeEntities = (value) => value
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+  const title = decodeEntities(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '');
+  const descriptionTag = html.match(/<meta\s+name=["']description["'][^>]*>/i)?.[0];
+  const description = decodeEntities(descriptionTag?.match(/content=["']([^"']*)["']/i)?.[1]?.trim() || '');
+  if (!title || !description) throw new Error(`Page ${sitePath} must have a title and meta description`);
+
+  const canonicalPath = sitePath === '/' ? '/' : `${sitePath}/`;
+  const canonicalUrl = `${siteUrl}${canonicalPath}`;
+  const tags = [
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="ADAS Interior">`,
+    `<meta property="og:locale" content="id_ID">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`,
+    `<meta property="og:image" content="${escapeHtml(`${siteUrl}/assets/projects/ruang-tamu-wardrobe.jpeg`)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`
+  ].join('');
+  const cleaned = html
+    .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')
+    .replace(/<meta\s+(?:property=["']og:[^"']+["']|name=["']twitter:[^"']+["'])[^>]*>/gi, '');
+  return cleaned.replace('</head>', `${tags}</head>`);
+}
+
+function renderHtml(html, sitePath, siteData, projects, basePath, siteUrl) {
   const header = createHeader(sitePath);
   let updated = html
     .replace(/<header\b[^>]*data-site-header[^>]*><\/header>/, header)
     .replace('<footer data-site-footer></footer>', createFooter(siteData));
 
   if (sitePath === '/proyek') updated = updated.replace('<!-- PROJECTS -->', createProjectCards(projects));
+  if (sitePath === '/mebel') updated = updated.replace('<!-- PRODUCTS -->', createProductCards());
   if (!updated.includes('rel="icon"')) {
     updated = updated.replace('<head>', '<head><link rel="icon" href="/assets/adas-interior-logo.png">');
   }
-  if (!updated.includes('application/ld+json')) {
-    updated = updated.replace('</head>', `${createBusinessSchema(siteData)}</head>`);
+  if (!updated.includes('fonts.googleapis.com')) {
+    updated = updated.replace(
+      '</head>',
+      '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"></head>'
+    );
   }
+  if (!updated.includes('application/ld+json')) {
+    updated = updated.replace('</head>', `${createBusinessSchema(siteData, siteUrl)}</head>`);
+  }
+  updated = injectSeoMetadata(updated, sitePath, siteUrl);
+  updated = updated.replace(/<body\b([^>]*)>/i, `<body$1 data-whatsapp="${escapeHtml(siteData.whatsapp)}">`);
   const whatsappButton = `<a class="whatsapp-float" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent('Halo ADAS Interior, saya ingin konsultasi layanan ADAS Interior')}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp ADAS Interior">WA</a>`;
   updated = updated.replace('</body>', `${whatsappButton}</body>`);
 
   const banner = bannerImages[sitePath];
   if (banner) {
-    const sectionStart = `<section class="${banner.selector}"`;
-    if (!updated.includes(sectionStart)) throw new Error(`Banner section not found for ${sitePath}`);
+    const sectionPattern = new RegExp(`<section class="${banner.selector}"([^>]*)>`);
+    if (!sectionPattern.test(updated)) throw new Error(`Banner section not found for ${sitePath}`);
     updated = updated.replace(
-      sectionStart,
-      `<section class="${banner.selector} with-banner" style="--banner-image: url('${banner.image}')"`
+      sectionPattern,
+      (_match, attributes) => `<section class="${banner.selector} with-banner${banner.video ? ' video-banner' : ''}"${attributes} style="--banner-image: url('${banner.image}')">${banner.video ? createBannerVideo(banner.video, banner.image) : ''}`
     );
   }
 
@@ -242,7 +363,7 @@ function buildSite(options = {}) {
   }
   fs.mkdirSync(outputDir, { recursive: true });
 
-  for (const file of ['styles.css', 'material-catalog.css', 'script.js']) {
+  for (const file of ['styles.css', 'material-catalog.css', 'script.js', 'rab-estimator.js']) {
     const source = fs.readFileSync(path.join(sourceDirectory, file), 'utf8');
     const type = file.endsWith('.css') ? 'css' : 'js';
     const output = prefixRootPaths(source, basePath, type);
@@ -271,7 +392,7 @@ function buildSite(options = {}) {
     }
 
     const source = fs.readFileSync(path.join(pagesDirectory, file), 'utf8');
-    const html = renderHtml(source, sitePath, siteData, projects, basePath);
+    const html = renderHtml(source, sitePath, siteData, projects, basePath, siteUrl);
     fs.writeFileSync(path.join(outputDir, file), html);
     const hasGeneratedProjectDetail = detail && detail[1] === 'proyek' && projects.some((project) => project.slug === detail[2]);
     if (file !== '404.html' && (routeByFile.has(file) || (detail && !hasGeneratedProjectDetail))) {
@@ -281,7 +402,14 @@ function buildSite(options = {}) {
 
   for (const project of projects) {
     const sitePath = `/proyek/${project.slug}`;
-    const html = renderHtml(createProjectDetail(project, siteData), sitePath, siteData, projects, basePath);
+    const html = renderHtml(createProjectDetail(project, siteData), sitePath, siteData, projects, basePath, siteUrl);
+    writeRoute(outputDir, sitePath, html);
+    canonicalRoutes.add(sitePath);
+  }
+
+  for (const product of productCategories) {
+    const sitePath = `/mebel/${product.slug}`;
+    const html = renderHtml(createProductDetail(product), sitePath, siteData, projects, basePath, siteUrl);
     writeRoute(outputDir, sitePath, html);
     canonicalRoutes.add(sitePath);
   }
@@ -297,6 +425,9 @@ function buildSite(options = {}) {
   return { outputDir, routes: [...canonicalRoutes], siteUrl, basePath };
 }
 
-if (require.main === module) buildSite();
+if (require.main === module) {
+  const localPreview = process.argv.includes('--local');
+  buildSite(localPreview ? { basePath: '' } : {});
+}
 
 module.exports = { buildSite };

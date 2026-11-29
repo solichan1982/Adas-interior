@@ -6886,5 +6886,87 @@
       "asset": "/assets/projects/Matrial Taco/Ultumate wood/Woodgrain/X0120DM_full.jpg",
       "line": "Ultimate Wood"
     }
+  },
+  {
+    "nama": "Ordinary Plywood / General Plywood (GP)",
+    "merek": "KTI",
+    "kategori": "Plywood",
+    "kode": "General Plywood (GP)",
+    "foto": "/assets/material-references/kti-ordinary-plywood.jpg",
+    "ketebalan": "5-30 mm",
+    "ukuran": "Lebar 900-1.250 mm; panjang 1.800-2.500 mm",
+    "deskripsi": "Plywood 3 lapis atau lebih. Jenis kayu yang tercantum meliputi Meranti, Tropical Hardwood, dan Falcata.",
+    "harga": null,
+    "referensi": true,
+    "sumber": "https://www.kti.co.id/en/plywood/",
+    "sumber_nama": "Situs resmi KTI"
+  },
+  {
+    "nama": "Block Board",
+    "merek": "KTI",
+    "kategori": "Plywood",
+    "kode": "Block Board",
+    "foto": "/assets/material-references/kti-block-board.jpg",
+    "ketebalan": "12-30 mm",
+    "ukuran": "Lebar 915 atau 1.220 mm; panjang 1.830 atau 2.440 mm",
+    "deskripsi": "Papan 5 lapis dengan pilihan kayu Meranti, Tropical Hardwood, Falcata, atau Balsa sesuai informasi produsen.",
+    "harga": null,
+    "referensi": true,
+    "sumber": "https://www.kti.co.id/en/plywood/",
+    "sumber_nama": "Situs resmi KTI"
+  },
+  {
+    "nama": "Soft Closing Hinge - Full Overlay",
+    "merek": "TACO",
+    "kategori": "Hardware",
+    "kode": "ET 01/A",
+    "foto": "/assets/material-references/taco-et-01-a-hinge.png",
+    "ketebalan": "Pintu 14-20 mm",
+    "ukuran": "Cawan engsel 35 mm; sudut buka 100 derajat",
+    "deskripsi": "Engsel soft closing full overlay. Produsen mencantumkan material zinc alloy (chrome) dan daya tahan 50.000 siklus buka.",
+    "harga": null,
+    "referensi": true,
+    "sumber": "https://www.taco.co.id/en/products/hardware/furniture-fitting/et-01a",
+    "sumber_nama": "Situs resmi TACO"
+  },
+  {
+    "nama": "Soft Closing Dark Stainless Steel Hinge - Full Overlay",
+    "merek": "TACO",
+    "kategori": "Hardware",
+    "kode": "ET 02 DS/A",
+    "foto": "/assets/material-references/taco-et-02-ds-a-hinge.jpg",
+    "ketebalan": "Pintu 21 mm",
+    "ukuran": "Cawan engsel 48 mm; sudut buka 100 derajat",
+    "deskripsi": "Engsel soft closing full overlay berbahan stainless steel. Produsen mencantumkan daya tahan 80.000 siklus buka.",
+    "harga": null,
+    "referensi": true,
+    "sumber": "https://www.taco.co.id/en/products/hardware/furniture-fitting/et-02-dsa",
+    "sumber_nama": "Situs resmi TACO"
+  },
+  {
+    "nama": "Built-in Gas Hob 70 CM with Stainless Steel Panel",
+    "merek": "MODENA",
+    "kategori": "Elektronik",
+    "kode": "BH 3725 GASS",
+    "foto": "/assets/material-references/modena-bh-3725-gass.png",
+    "ukuran": "Dimensi 730 x 420 mm; cut-out 660 x 360 mm",
+    "deskripsi": "Kompor gas tanam 2 tungku dengan panel stainless steel. Spesifikasi dirujuk dari halaman produk resmi.",
+    "harga": null,
+    "referensi": true,
+    "sumber": "https://www.modena.com/id_en/kompor-gas-tanam-70-cm-2-tungku-ss-panel.html",
+    "sumber_nama": "Situs resmi MODENA"
+  },
+  {
+    "nama": "Purifier Slim Hood 70cm",
+    "merek": "MODENA",
+    "kategori": "Elektronik",
+    "kode": "AX 2711 CABK",
+    "foto": "/assets/material-references/modena-ax-2711-cabk.png",
+    "ukuran": "Lebar 700 mm",
+    "deskripsi": "Slim hood dengan 3 tingkat kecepatan dan aliran udara 250 m3/jam sesuai spesifikasi produsen.",
+    "harga": null,
+    "referensi": true,
+    "sumber": "https://www.modena.com/id_en/purifier-slim-hood-70cm-1.html",
+    "sumber_nama": "Situs resmi MODENA"
   }
 ]

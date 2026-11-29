@@ -3,6 +3,17 @@ const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, '')
 const header = document.querySelector('#header');
 const menuButton = document.querySelector('#menuButton');
 const nav = document.querySelector('#nav');
+const requestedType = new URLSearchParams(window.location.search).get('jenis');
+if (requestedType) {
+  const typeField = document.querySelector('[name="Jenis pekerjaan"]');
+  const notesField = document.querySelector('[name="Deskripsi kebutuhan"]');
+  if (typeField) {
+    const requestedLabel = requestedType.replace(/-/g, ' ').toLowerCase();
+    const option = [...typeField.options].find((item) => item.textContent.trim().toLowerCase() === requestedLabel);
+    typeField.value = option ? option.value : 'Lainnya';
+  }
+  if (notesField) notesField.value = `Kebutuhan terkait: ${requestedType.replace(/-/g, ' ')}`;
+}
 
 if (menuButton && nav) {
   menuButton.addEventListener('click', () => {
@@ -21,19 +32,32 @@ const track = document.querySelector('#projectTrack');
 document.querySelector('#nextProject')?.addEventListener('click', () => track.scrollBy({ left: 380, behavior: 'smooth' }));
 document.querySelector('#prevProject')?.addEventListener('click', () => track.scrollBy({ left: -380, behavior: 'smooth' }));
 
+const productFilters = document.querySelectorAll('[data-product-filter]');
+const productCards = document.querySelectorAll('[data-product-group]');
+productFilters.forEach((button) => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.productFilter;
+    productFilters.forEach((item) => item.classList.toggle('active', item === button));
+    productCards.forEach((card) => {
+      card.hidden = filter !== 'all' && card.dataset.productGroup !== filter;
+    });
+  });
+});
+
 document.querySelectorAll('[data-demo-form]').forEach((form) => {
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const site = await fetch(`${basePath}/site-data.json`).then((response) => response.json());
+    const whatsapp = document.body.dataset.whatsapp;
+    if (!whatsapp) throw new Error('Nomor WhatsApp tidak tersedia pada halaman ini.');
     const fields = [...new FormData(form).entries()].map(([key, value]) => `${key}: ${value}`).join('\n');
-    const context = form.closest('main')?.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ') || 'Konsultasi';
+    const context = form.closest('main')?.querySelector('h1')?.innerText.trim().replace(/\s+/g, ' ') || 'Konsultasi';
     const text = `Halo ADAS Interior, saya mengisi form ${context}\n${fields}`;
     const message = form.querySelector('[data-form-success]');
     if (message) {
       message.hidden = false;
-      message.textContent = 'Data belum dikirim atau disimpan di server. Klik tombol WhatsApp untuk membuka percakapan dengan pesan yang telah divalidasi.';
+      message.textContent = 'Membuka WhatsApp dengan draf pesan. Tekan Kirim di WhatsApp untuk mengirim; situs tidak menyimpan data.';
     }
-    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    window.location.assign(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`);
   });
 });

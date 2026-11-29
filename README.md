@@ -1,15 +1,33 @@
 # ADAS Interior
 
-## Build situs statis
+Website multi-halaman statis untuk company profile, galeri konsep, katalog furniture dan material, konsultasi, serta estimasi RAB.
 
-Gunakan Node.js 20 atau lebih baru, lalu jalankan:
+## Menjalankan dan menguji
+
+Gunakan Node.js 20 atau lebih baru:
 
 ```powershell
+npm test
 npm run build
 ```
 
-Build menghasilkan halaman dan aset publik langsung di root proyek, termasuk route folder seperti `tentang-kami/index.html`. File sumber halaman, CSS, dan JavaScript ada di `.github/site-source/`; edit file sumber tersebut, lalu jalankan build sebelum push ke branch `main`. GitHub Pages yang menerbitkan branch `main` dari root akan mengambil hasilnya otomatis.
+`npm run build` menghasilkan 47 route statis beserta sitemap, robots.txt, dan aset di root proyek. Hasil ini menggunakan base path GitHub Pages `/Adas-interior/`. Untuk preview lokal yang melayani situs dari root, jalankan `npm run build:local`, lalu buka folder proyek dengan server file statis. Sebelum publikasi, jalankan kembali `npm run build`.
 
-Situs yang dipublikasikan adalah file statis; tidak membutuhkan server Node.js. Formulir mengarahkan pengunjung ke WhatsApp dan tidak menyimpan data.
+Template, CSS, dan JavaScript sumber ada di `.github/site-source/`; edit di sana, bukan pada file HTML hasil build di root. Generator berada di `scripts/build-static.js`.
 
-Jalankan pengujian dengan `npm test`.
+## Halaman
+
+- Beranda, Tentang Kami, Layanan, Proyek, Mebel, Material, HitungRAB, Booking Survey, Blog, Kemitraan, Kontak.
+- Proyek dan artikel mempunyai halaman detail tersendiri.
+- Enam kategori furniture hunian, lima kantor, dan lima sekolah mempunyai halaman detail kategori. Foto yang belum tersedia ditandai secara jelas; gambar inspirasi bukan klaim foto produk ADAS.
+- Setiap route memiliki judul, deskripsi meta, H1, canonical, Open Graph, header/footer bersama, dan navigasi aktif.
+
+## Fitur dan batasan
+
+- Filter katalog furniture dan Material Library bekerja di browser.
+- Form konsultasi menyiapkan draf WhatsApp di browser. Pengunjung perlu menekan tombol Kirim di WhatsApp; data tidak disimpan atau dikirim ke server.
+- HitungRAB menghitung `volume × harga satuan`, menjumlahkan baris, lalu menambahkan persentase biaya tambahan yang dimasukkan pengguna. Harga material/upah tidak disajikan sebagai harga resmi ADAS.
+- Proyek diberi label contoh/inspirasi. Jangan mengubahnya menjadi klaim pekerjaan aktual sebelum mendapat data terverifikasi.
+- Domain `adasinterior.com` belum diverifikasi; canonical saat ini menggunakan URL GitHub Pages.
+
+Website publik: <https://solichan1982.github.io/Adas-interior/>
