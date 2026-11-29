@@ -79,3 +79,4 @@
 - Menambahkan kartu referensi HPL HOMEGA (HZ 111 HD Grey Maple), Philips Hue Flux Strip Light 3 m, MODENA BO 1662 BABK oven tanam 60 L, dan MODENA MO 2305 microwave. Detail dan tautan berasal dari situs resmi; harga tidak disalin, dan referensi Philips Hue UK diberi catatan untuk mengecek ketersediaan/garansi lokal.
 - Menambahkan tautan SIPLah Toko Ladang untuk kursi siswa pada daftar mebel dan detail produk. Tautan diberi label referensi pihak ketiga, tanpa klaim stok atau harga.
 - Status implementasi telah di-build dan diuji di `npm test`; status deployment publik perlu dicek setelah perubahan dipublikasikan.
+- Sembilan gambar baru dari pengguna ditambahkan ke katalog Mebel sebagai visual inspirasi: empat pada filter Hunian dan lima pada filter Kantor. Semua ditandai bukan dokumentasi proyek ADAS.

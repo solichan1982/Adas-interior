@@ -42,3 +42,9 @@
 - Added official reference cards for HOMEGA HPL HZ 111 HD, Philips Hue Flux strip light 3 m, MODENA BO 1662 BABK oven, and MODENA MO 2305 microwave. No prices or ADAS product-use claims were added; Philips Hue's UK source is identified so local availability and warranty can be checked.
 - Added the user-provided SIPLah Toko Ladang student-chair reference link to the school-furniture listing and detail page, labeled as a third-party reference.
 - Validation is recorded in `docs/PROGRESS.md`; public deployment remains unverified until published and checked.
+
+## User-provided furniture inspiration images
+
+- Added nine user-provided images to the Mebel catalogue's filterable inspiration cards: four under Hunian and five under Kantor.
+- Kept the images as visual references, not claims of completed ADAS projects or stocked products; added descriptive alt text and copied the original files unchanged.
+- Added build assertions for all nine assets and their group-filter cards.

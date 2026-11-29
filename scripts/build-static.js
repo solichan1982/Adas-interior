@@ -68,6 +68,17 @@ const productCategories = [
   { slug: 'library-furniture', name: 'Library Furniture', group: 'school' }
 ];
 const studentChairReferenceUrl = 'https://siplah.tokoladang.co.id/produk/kursi-siswa.7687874';
+const furnitureInspirations = [
+  { group: 'residential', name: 'Sofa Biru untuk Ruang Keluarga', image: '/assets/projects/inspiration-home-blue-sofa.jpg', alt: 'Visual inspirasi sofa biru di ruang hunian; bukan dokumentasi proyek ADAS' },
+  { group: 'residential', name: 'Set Ruang Duduk Natural', image: '/assets/projects/inspiration-home-lounge-set.jpg', alt: 'Visual inspirasi set ruang duduk dengan sofa dan kursi aksen; bukan dokumentasi proyek ADAS' },
+  { group: 'residential', name: 'Kursi Aksen Kayu', image: '/assets/projects/inspiration-home-accent-chair.jpg', alt: 'Visual inspirasi kursi aksen kayu; bukan dokumentasi produk ADAS' },
+  { group: 'residential', name: 'Sofa Dua Dudukan', image: '/assets/projects/inspiration-home-loveseat.jpg', alt: 'Visual inspirasi sofa dua dudukan untuk hunian; bukan dokumentasi proyek ADAS' },
+  { group: 'office', name: 'Interior Kantor Open Plan', image: '/assets/projects/inspiration-office-open-plan.png', alt: 'Visual inspirasi kantor open plan; bukan dokumentasi proyek ADAS' },
+  { group: 'office', name: 'Area Workstation Kantor', image: '/assets/projects/inspiration-office-workstation.png', alt: 'Visual inspirasi area workstation kantor; bukan dokumentasi proyek ADAS' },
+  { group: 'office', name: 'Meja Kerja Modern', image: '/assets/projects/inspiration-office-desk.jpg', alt: 'Visual inspirasi meja kerja kantor; bukan dokumentasi produk ADAS' },
+  { group: 'office', name: 'Area Resepsionis', image: '/assets/projects/inspiration-office-reception.png', alt: 'Visual inspirasi area resepsionis kantor; bukan dokumentasi proyek ADAS' },
+  { group: 'office', name: 'Ruang Rapat', image: '/assets/projects/inspiration-office-meeting-room.png', alt: 'Visual inspirasi ruang rapat kantor; bukan dokumentasi proyek ADAS' }
+];
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -185,13 +196,17 @@ function createProjectCards(projects) {
 }
 
 function createProductCards() {
-  return productCategories.map((product) => {
+  const categories = productCategories.map((product) => {
     const visual = product.image
       ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"><span>VISUAL INSPIRASI</span></div>`
       : '<div class="product-photo-placeholder"><span>Foto produk belum tersedia</span></div>';
     const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
     return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${product.group === 'school' ? 'PENGADAAN SEKOLAH' : product.group === 'office' ? 'FURNITUR KANTOR' : 'FURNITUR HUNIAN'}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Spesifikasi, ukuran, material, dan ketersediaan dibahas sesuai kebutuhan proyek.</p><a class="text-link" href="/mebel/${product.slug}">Lihat detail <span>→</span></a>${schoolReference}</article>`;
   }).join('');
+  const inspirations = furnitureInspirations.map((item) =>
+    `<article class="page-card inspiration-card" data-product-group="${item.group}"><div class="product-category-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" loading="lazy"><span>VISUAL INSPIRASI</span></div><span class="placeholder-label">INSPIRASI ${item.group === 'residential' ? 'HUNIAN' : 'KANTOR'}</span><h2>${escapeHtml(item.name)}</h2><p>Ilustrasi inspirasi, bukan foto proyek atau produk yang diklaim dikerjakan ADAS.</p></article>`
+  ).join('');
+  return `${categories}${inspirations}`;
 }
 
 function createStudentChairReference() {

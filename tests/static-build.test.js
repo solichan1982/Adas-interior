@@ -116,8 +116,27 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(stylesheet, /\.project-card\.project-large/);
     assert.match(product, /Kitchen Set/);
     assert.match(product, /Visual inspirasi, bukan foto produk/);
-    assert.equal((mebel.match(/data-product-group=/g) || []).length, 16);
+    assert.equal((mebel.match(/data-product-group=/g) || []).length, 25);
+    assert.equal((mebel.match(/class="page-card inspiration-card"/g) || []).length, 9);
+    assert.equal((mebel.match(/data-product-group="residential"/g) || []).length, 10);
+    assert.equal((mebel.match(/data-product-group="office"/g) || []).length, 10);
+    assert.equal((mebel.match(/data-product-group="school"/g) || []).length, 5);
     assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 10);
+    const inspirationImages = [
+      'inspiration-home-blue-sofa.jpg',
+      'inspiration-home-lounge-set.jpg',
+      'inspiration-home-accent-chair.jpg',
+      'inspiration-home-loveseat.jpg',
+      'inspiration-office-open-plan.png',
+      'inspiration-office-workstation.png',
+      'inspiration-office-desk.jpg',
+      'inspiration-office-reception.png',
+      'inspiration-office-meeting-room.png'
+    ];
+    for (const image of inspirationImages) {
+      assert.ok(mebel.includes(`/Adas-interior/assets/projects/${image}`), `${image} is rendered on the furniture page`);
+      assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'projects', image)), `${image} is copied to the static build`);
+    }
     assert.match(mebel, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
     assert.match(studentChair, /Referensi pihak ketiga dari SIPLah Toko Ladang/);
     assert.match(studentChair, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
