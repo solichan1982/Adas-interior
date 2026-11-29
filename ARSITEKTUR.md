@@ -1,11 +1,13 @@
 # Arsitektur Website ADAS Interior
 
 ## Teknologi
-Website statis dengan HTML, CSS, dan JavaScript, disajikan melalui server Node.js lokal agar URL rute multi-halaman bekerja tanpa ekstensi file.
+Website statis multi-halaman dengan HTML, CSS, dan JavaScript. Node.js hanya dipakai saat build untuk membuat file route; pengunjung tidak memerlukan server aplikasi.
 
 ## Shared Components
-- Header dan footer dirender bersama oleh `script.js` melalui atribut `data-site-header` dan `data-site-footer`.
-- Navigasi aktif ditentukan dari `window.location.pathname`.
+- `scripts/build-static.js` menyisipkan header, footer, schema LocalBusiness, dan tombol WhatsApp ke setiap halaman saat build.
+- Navigasi aktif ditentukan saat build dari route yang dihasilkan.
+- `npm run build` menghasilkan semua halaman dan aset di `dist/`.
+- GitHub Actions menerbitkan `dist/` ke GitHub Pages; aktifkan source **GitHub Actions** satu kali pada Settings → Pages.
 
 ## Halaman Utama
 - `/` — `index.html`
@@ -18,14 +20,11 @@ Website statis dengan HTML, CSS, dan JavaScript, disajikan melalui server Node.j
 - `/booking-survey` — `booking-survey.html`
 - `/blog` — `blog.html`
 - `/kontak` — `kontak.html`
+- `/desain-interior-bogor` — `desain-interior-bogor.html`
+- `/mebel-custom-bekasi` — `mebel-custom-bekasi.html`
+- `/desain-interior-purbalingga` — `desain-interior-purbalingga.html`
 
 ## Halaman Detail
-- `/proyek/serene-residence` — `proyek-serene-residence.html`
-- `/proyek/juniper-suite` — `proyek-juniper-suite.html`
-- `/proyek/urban-apartment` — `proyek-urban-apartment.html`
-- `/mebel/arc-lounge-chair` — `mebel-arc-lounge-chair.html`
-- `/mebel/forma-coffee-table` — `mebel-forma-coffee-table.html`
-- `/mebel/luma-floor-lamp` — `mebel-luma-floor-lamp.html`
-- `/blog/ruangan-lembut-hunian-modern` — `blog-ruangan-lembut-hunian-modern.html`
-- `/blog/memilih-material-tahan-lama` — `blog-memilih-material-tahan-lama.html`
-- `/blog/tata-ruang-yang-nyaman` — `blog-tata-ruang-yang-nyaman.html`
+- `/proyek/[slug]` — dibuat dari setiap entri `projects.json` serta halaman detail lama `proyek-[slug].html`.
+- `/mebel/[slug]` — dibuat dari halaman sumber `mebel-[slug].html`.
+- `/blog/[slug]` — dibuat dari halaman sumber `blog-[slug].html`.

@@ -7,10 +7,10 @@
 - Seluruh foto lampiran disalin dan diberi nama deskriptif di `assets/projects/`; gambar poster/promosi dan foto tim disimpan sebagai aset tetapi tidak dipakai sebagai gambar proyek.
 - Empat render dapur baru ditambahkan sebagai satu galeri proyek “Kitchen Set Abu-Abu dengan Countertop Hitam”.
 - Gambar banner kontak ditambahkan pada halaman `/kontak` dengan tata letak responsif.
-- Header dan footer tetap dirender di sisi server.
+- Header dan footer dirender saat build statis, bukan oleh server saat pengunjung membuka halaman.
 
 ## Validasi yang Dilakukan
-- `node --check server.js`: lulus.
+- `node --check scripts/build-static.js`: lulus.
 - `projects.json`: berhasil diparse.
 - 11 URL detail proyek dan gambar-gambar galeri diuji via `Invoke-WebRequest`: HTTP 200.
 - Halaman `/proyek` mengirim 11 kartu galeri dalam HTML.
@@ -36,7 +36,7 @@
 - Status RAB: nama mesin adalah **HitungRAB**. Implementasi dihentikan pada fase kalkulator karena workbook mengandung komponen dan rumus yang menghasilkan perbedaan terhadap Excel pada beberapa pekerjaan. Estimator, pembuat RAB, unduh Excel/PDF, dan endpoint hitung belum dipasang agar angka tidak ditampilkan sebagai resmi.
 
 ## Verifikasi kebutuhan website sebelumnya
-- WhatsApp resmi dan tombol melayang: ditemukan pada renderer server `server.js`; HTML halaman kontak menampilkan nomor dan link resmi.
+- WhatsApp resmi dan tombol melayang: dibuat pada setiap HTML saat build statis; halaman kontak menampilkan nomor dan link resmi.
 - Kontak menampilkan dua lokasi dan link Google Maps; tautan sosial Facebook/Instagram muncul di footer dan halaman kontak.
 - `/desain-interior-purbalingga` ada di route dan sitemap; LocalBusiness JSON-LD memiliki kantor Bogor dan cabang Purbalingga.
 - Pencarian placeholder kontak tidak menemukan `[ISI ...]` untuk WhatsApp, alamat, Facebook, atau Instagram. Placeholder kode pos Bogor tetap perlu dikonfirmasi: `[KONFIRMASI KODE POS]`.
@@ -44,4 +44,5 @@
 - YouTube resmi `http://www.youtube.com/@adasinterior` ditambahkan ke sumber data, footer, halaman Kontak, dan schema `sameAs`.
 - Bagian “Cerita di Balik” halaman Tentang Kami diperbarui mengikuti teks resmi ADAS Interior: hero “Inspired by Nature, Designed with Purpose”, makna nama ADAS, filosofi adas, empat prinsip filosofi, prinsip kerja, dan penutup merek. Narasi lama tentang nama dan kepemilikan dicopot dari halaman.
 - Narasi halaman Tentang Kami diperbarui pada bagian “Cerita di balik ADAS Interior.” Bagian filosofi merek berupa kepanjangan lama dihapus dan diganti dengan cerita nama ADAS serta pendekatan ruang dan perencanaan.
-- Blueprint `render.yaml` ditambahkan untuk men-deploy server Node.js dari branch `main` ke Render (paket Free, `npm start`). Belum membuat atau menerbitkan layanan: perlu login dan persetujuan pemilik akun Render; URL publik belum tersedia.
+- Website dimigrasikan ke keluaran statis tanpa server aplikasi: `scripts/build-static.js` menghasilkan route utama, detail proyek/mebel/blog, komponen bersama, path GitHub Pages, sitemap, dan robots.txt.
+- GitHub Actions di `.github/workflows/deploy-pages.yml` menerbitkan folder `dist/` setelah perubahan di-push ke `main`. Aktivasi GitHub Pages dengan source GitHub Actions masih perlu dilakukan satu kali di pengaturan repository; URL publik dan tes deployment belum tersedia.

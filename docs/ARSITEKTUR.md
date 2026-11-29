@@ -1,22 +1,23 @@
 # Arsitektur Website ADAS Interior
 
 ## Teknologi
-Website statis multi-halaman HTML, CSS, dan JavaScript dengan server Node.js untuk URL route bersih.
+Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hanya dipakai saat proses build; hosting tidak menjalankan server aplikasi.
 
 ## Deployment
-- `render.yaml` mendefinisikan layanan web Node.js di Render, menggunakan `npm install` dan `npm start` dengan paket Free sebagai pilihan awal.
-- `server.js` membaca port dari `process.env.PORT`, sehingga dapat berjalan pada port yang ditentukan layanan hosting.
-- GitHub Pages hanya menyajikan file statis dan tidak menjalankan `server.js`; gunakan hosting Node.js untuk menyertakan header/footer server, route dinamis, dan detail proyek.
-- Blueprint belum membuat layanan Render. Layanan harus dibuat dari akun Render pemilik melalui dashboard; periksa batas paket saat publikasi.
+- `npm run build` membuat situs siap-publikasi di `dist/`, termasuk route folder, header/footer bersama, halaman detail proyek, sitemap, dan path GitHub Pages.
+- `.github/workflows/deploy-pages.yml` membangun dan menerbitkan `dist/` ke GitHub Pages setiap ada push ke `main`.
+- Sumber halaman tetap berada di file HTML root; proses build menghasilkan halaman route seperti `dist/tentang-kami/index.html` dan `dist/proyek/[slug]/index.html`.
+- GitHub Pages perlu diaktifkan satu kali di Settings → Pages dengan source **GitHub Actions**. Tidak ada server aplikasi saat situs dibuka.
+- Formulir tetap membuka WhatsApp dari browser; data tidak dikirim atau disimpan ke backend.
 
 ## Shared Components
-- `server.js` menyisipkan header dan footer ke HTML sebelum dikirim.
+- `scripts/build-static.js` menghasilkan header dan footer bersama ke tiap halaman saat build.
 - Header dan footer membaca kontak bisnis dari `site-data.json`.
 - JavaScript digunakan untuk interaksi seperti menu, bukan untuk membuat konten halaman utama.
 
 ## Halaman Proyek
-- `/proyek` merender galeri dari `projects.json` di sisi server.
-- `/proyek/[slug]` menghasilkan halaman detail dengan judul, deskripsi, H1, galeri gambar opsional, dan CTA khusus.
+- `/proyek` membangun galeri dari `projects.json` saat proses build statis.
+- `/proyek/[slug]` menghasilkan halaman detail dari `projects.json` atau halaman sumber lama `proyek-[slug].html`, dengan judul, deskripsi, H1, galeri gambar opsional, dan CTA.
 - `assets/projects/` berisi gambar unggahan dengan nama file deskriptif.
 - Banner `/kontak` menggunakan `assets/projects/contact-banner-adas-interior.jpeg`.
 - Semua entri proyek dalam data saat ini ditandai `CONTOH`; lokasi yang belum diketahui ditampilkan sebagai placeholder.

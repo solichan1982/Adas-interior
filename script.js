@@ -1,4 +1,5 @@
-const path = window.location.pathname.replace(/\/+$/, '') || '/';
+const basePath = new URL(document.querySelector('base')?.href || '/', window.location.origin).pathname.replace(/\/+$/, '');
+const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, '') || '/';
 const header = document.querySelector('#header');
 const menuButton = document.querySelector('#menuButton');
 const nav = document.querySelector('#nav');

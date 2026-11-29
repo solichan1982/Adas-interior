@@ -1,9 +1,0 @@
-services:
-  - type: web
-    name: adas-interior
-    runtime: node
-    plan: free
-    branch: main
-    buildCommand: npm install
-    startCommand: npm start
-    healthCheckPath: /
