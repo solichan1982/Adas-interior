@@ -47,7 +47,10 @@ const bannerImages = {
   '/desain-interior-purbalingga': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg' },
   '/blog/ruangan-lembut-hunian-modern': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
   '/blog/memilih-material-tahan-lama': { selector: 'page-hero', image: '/assets/projects/kitchen-set-counter-worktop-view.png' },
-  '/blog/tata-ruang-yang-nyaman': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-dapur-terbuka.png' }
+  '/blog/tata-ruang-yang-nyaman': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-dapur-terbuka.png' },
+  '/blog/tips-perawatan-mebel-kayu': { selector: 'page-hero', image: '/assets/projects/wardrobe-dual-volume.jpeg' },
+  '/blog/pencahayaan-interior-untuk-setiap-ruang': { selector: 'page-hero', image: '/assets/projects/kitchen-island-modern.jpeg' },
+  '/blog/tata-ruang-kamar-tidur-nyaman': { selector: 'page-hero', image: '/assets/projects/master-bedroom-custom.jpeg' }
 };
 const productCategories = [
   { slug: 'kitchen-set', name: 'Kitchen Set', group: 'residential', image: '/assets/projects/kitchen-set-grey-wide.png', alt: 'Visual inspirasi kitchen set; bukan dokumentasi produk ADAS' },
@@ -173,7 +176,7 @@ function createSocialLinks(siteData, className) {
 }
 
 function createBannerVideo(source, poster) {
-  return `<video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="${poster}" aria-hidden="true"><source src="${source}" type="video/mp4"></video>`;
+  return `<button class="banner-video-trigger" type="button" data-banner-video-open aria-label="Putar video dengan suara" style="--video-poster: url('${poster}')"><video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="${poster}" aria-hidden="true"><source src="${source}" type="video/mp4"></video><span class="banner-video-play-icon" aria-hidden="true">▶</span><span class="banner-video-trigger-label">Putar dengan suara</span></button><dialog class="banner-video-dialog" aria-label="Pemutar video"><div class="banner-video-dialog-content"><button class="banner-video-close" type="button" data-banner-video-close aria-label="Tutup pemutar">×</button><video controls playsinline preload="none" data-banner-video-player><source src="${source}" type="video/mp4">Browser Anda tidak mendukung pemutar video.</video></div></dialog>`;
 }
 
 function createFooter(siteData) {

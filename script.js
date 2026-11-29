@@ -44,6 +44,31 @@ productFilters.forEach((button) => {
   });
 });
 
+document.querySelectorAll('[data-banner-video-open]').forEach((trigger) => {
+  const dialog = trigger.parentElement.querySelector('.banner-video-dialog');
+  const player = dialog?.querySelector('[data-banner-video-player]');
+  const closeButton = dialog?.querySelector('[data-banner-video-close]');
+  if (!dialog || !player) return;
+
+  trigger.addEventListener('click', async () => {
+    dialog.showModal();
+    player.muted = false;
+    try {
+      await player.play();
+    } catch {
+      player.focus();
+    }
+  });
+  closeButton?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    player.pause();
+    player.currentTime = 0;
+  });
+});
+
 document.querySelectorAll('[data-demo-form]').forEach((form) => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
