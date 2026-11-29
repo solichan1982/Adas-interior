@@ -41,7 +41,7 @@
 - Preserved the original 287 TACO catalog assets and displayed their source folder/subfolder on each matching material card (root-level image labeled “Katalog utama”); the folder path is also searchable.
 - Added official reference cards for HOMEGA HPL HZ 111 HD, Philips Hue Flux strip light 3 m, MODENA BO 1662 BABK oven, and MODENA MO 2305 microwave. No prices or ADAS product-use claims were added; Philips Hue's UK source is identified so local availability and warranty can be checked.
 - Added the user-provided SIPLah Toko Ladang student-chair reference link to the school-furniture listing and detail page, labeled as a third-party reference.
-- Validation is recorded in `docs/PROGRESS.md`; public deployment remains unverified until published and checked.
+- Validation: GitHub Pages deployment run 12 for commit `97c8293` succeeded. The live Material page rendered 297 cards, 10 official references, and 287 TACO folder labels; the Mebel page loaded all nine inspiration images and its filters showed four residential and five office images. Each image returned HTTP 200, and the Student Chair detail displayed the SIPLah link.
 
 ## User-provided furniture inspiration images
 
