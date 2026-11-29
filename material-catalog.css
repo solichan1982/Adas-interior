@@ -22,6 +22,12 @@
   font-weight: 700;
 }
 
+.material-folder-label {
+  margin: 8px 0 0;
+  color: var(--sage);
+  font-size: 0.78rem;
+}
+
 .material-source-link {
   margin-bottom: 12px;
 }

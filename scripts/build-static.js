@@ -67,6 +67,7 @@ const productCategories = [
   { slug: 'laboratory-furniture', name: 'Laboratory Furniture', group: 'school' },
   { slug: 'library-furniture', name: 'Library Furniture', group: 'school' }
 ];
+const studentChairReferenceUrl = 'https://siplah.tokoladang.co.id/produk/kursi-siswa.7687874';
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -188,8 +189,13 @@ function createProductCards() {
     const visual = product.image
       ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"><span>VISUAL INSPIRASI</span></div>`
       : '<div class="product-photo-placeholder"><span>Foto produk belum tersedia</span></div>';
-    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${product.group === 'school' ? 'PENGADAAN SEKOLAH' : product.group === 'office' ? 'FURNITUR KANTOR' : 'FURNITUR HUNIAN'}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Spesifikasi, ukuran, material, dan ketersediaan dibahas sesuai kebutuhan proyek.</p><a class="text-link" href="/mebel/${product.slug}">Lihat detail <span>→</span></a></article>`;
+    const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
+    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${product.group === 'school' ? 'PENGADAAN SEKOLAH' : product.group === 'office' ? 'FURNITUR KANTOR' : 'FURNITUR HUNIAN'}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Spesifikasi, ukuran, material, dan ketersediaan dibahas sesuai kebutuhan proyek.</p><a class="text-link" href="/mebel/${product.slug}">Lihat detail <span>→</span></a>${schoolReference}</article>`;
   }).join('');
+}
+
+function createStudentChairReference() {
+  return `<div class="external-product-reference"><p>Referensi pihak ketiga dari SIPLah Toko Ladang. Periksa informasi produk langsung pada halaman penjual; ini bukan klaim produk ADAS.</p><a class="text-link" href="${studentChairReferenceUrl}" target="_blank" rel="noopener noreferrer">Lihat referensi kursi siswa di SIPLah <span>↗</span></a></div>`;
 }
 
 function createProductDetail(product) {
@@ -197,7 +203,8 @@ function createProductDetail(product) {
     ? `<div class="product-detail-visual"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}"><p>Visual inspirasi, bukan foto produk atau dokumentasi pekerjaan ADAS.</p></div>`
     : '<div class="product-photo-placeholder product-detail-placeholder"><span>Foto produk belum tersedia</span></div>';
   const description = `Informasi ${product.name} ADAS Interior: ruang lingkup, spesifikasi, ukuran, material, dan penawaran dibahas sesuai kebutuhan proyek.`;
-  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${product.group === 'school' ? 'Furniture Sekolah' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian'}</p><h1>${escapeHtml(product.name)}</h1><p>Perencanaan sesuai fungsi, ukuran ruang, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}<div class="page-card"><h2>Spesifikasi berdasarkan kebutuhan</h2><p>Jenis material, finishing, ukuran, jumlah, dan ketersediaan dibahas setelah kebutuhan serta kondisi lokasi dipahami.</p><p>Harga tidak dicantumkan sebelum spesifikasi dan ruang lingkup disepakati.</p><a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Ajukan konsultasi <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
+  const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${product.group === 'school' ? 'Furniture Sekolah' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian'}</p><h1>${escapeHtml(product.name)}</h1><p>Perencanaan sesuai fungsi, ukuran ruang, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}<div class="page-card"><h2>Spesifikasi berdasarkan kebutuhan</h2><p>Jenis material, finishing, ukuran, jumlah, dan ketersediaan dibahas setelah kebutuhan serta kondisi lokasi dipahami.</p><p>Harga tidak dicantumkan sebelum spesifikasi dan ruang lingkup disepakati.</p>${schoolReference}<a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Ajukan konsultasi <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
 }
 
 function createProjectDetail(project, siteData) {

@@ -341,6 +341,9 @@ footer, .footer {
 .product-detail-visual p { color: #74786f; font-size: 12px; }
 .product-detail-placeholder { min-height: 360px; }
 .product-detail-content .page-card { border-top: 0; padding: 24px; background: #fffdf9; }
+.external-product-reference { margin: 18px 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.external-product-reference p { margin: 0; font-size: 12px; }
+.external-product-reference .text-link { margin-top: 8px; }
 .placeholder-label { display: inline-block; background: var(--gold); color: white; padding: 5px 8px; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
 
 .project-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 34px 24px; }

@@ -32,6 +32,9 @@ test('builds root-relative pages for local preview', () => {
     assert.match(material, /fetch\('\/material-library\.json'\)/);
     assert.ok(fs.existsSync(path.join(result.outputDir, 'assets', 'projects', 'Matrial Taco', 'Essensial HPL', 'Pattern', 'TH 612 BR.jpg')));
     assert.ok(materialData.some((item) => item.foto === '/assets/projects/Matrial Taco/Essensial HPL/Pattern/TH 612 BR.jpg'));
+    const tacoItems = materialData.filter((item) => item.merek === 'TACO' && item.foto?.startsWith('/assets/projects/Matrial Taco/'));
+    assert.equal(tacoItems.length, 287);
+    assert.ok(tacoItems.every((item) => fs.existsSync(path.join(result.outputDir, decodeURIComponent(item.foto.slice(1))))), 'all TACO catalog images are copied with their source folder paths');
   } finally {
     fs.rmSync(temporaryDirectory, { recursive: true, force: true });
   }
@@ -54,6 +57,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     const contact = read(path.join('kontak', 'index.html'));
     const partnership = read(path.join('partnership', 'index.html'));
     const mebel = read(path.join('mebel', 'index.html'));
+    const studentChair = read(path.join('mebel', 'student-chair', 'index.html'));
     const booking = read(path.join('booking-survey', 'index.html'));
     const blog = read(path.join('blog', 'index.html'));
     const blogArticle = read(path.join('blog', 'memilih-material-tahan-lama', 'index.html'));
@@ -108,11 +112,15 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(stylesheet, /\.partnership-grid/);
     assert.match(stylesheet, /\.journal-grid/);
     assert.match(stylesheet, /\.material-reference-label/);
+    assert.match(stylesheet, /\.external-product-reference/);
     assert.match(stylesheet, /\.project-card\.project-large/);
     assert.match(product, /Kitchen Set/);
     assert.match(product, /Visual inspirasi, bukan foto produk/);
     assert.equal((mebel.match(/data-product-group=/g) || []).length, 16);
     assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 10);
+    assert.match(mebel, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
+    assert.match(studentChair, /Referensi pihak ketiga dari SIPLah Toko Ladang/);
+    assert.match(studentChair, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
     assert.match(rab, /Rumus estimasi/);
     assert.match(rab, /Harga satuan \(Rp\)/);
     assert.match(rab, /data-whatsapp="6288663363038"/);
@@ -157,17 +165,25 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.doesNotMatch(about, /data-site-header|data-site-footer/);
     assert.match(material, /fetch\('\/Adas-interior\/material-library\.json'\)/);
     assert.match(material, /materialBasePath/);
+    assert.match(material, /new URL\(baseHref, window\.location\.origin\)/);
+    assert.match(material, /material-folder-label/);
     assert.match(material, /<title>Material Interior: HPL, Plywood, Hardware &amp; Elektronik \| ADAS Interior<\/title>/);
     assert.match(material, /data-category="Plywood"/);
     assert.match(material, /belum dikonfirmasi sebagai merek yang digunakan ADAS Interior/);
     assert.match(material, /Marble &amp; Natural Stone/);
     assert.doesNotMatch(material, /property="og:title" content="Material Interior: HPL, Plywood, Hardware &amp;amp; Elektronik/);
-    assert.equal(officialReferences.length, 6);
-    assert.deepEqual([...new Set(officialReferences.map((item) => item.kategori))].sort(), ['Elektronik', 'Hardware', 'Plywood']);
-    assert.ok(officialReferences.every((item) => item.sumber.startsWith('https://') && item.foto.startsWith('/assets/material-references/')));
+    assert.equal(officialReferences.length, 10);
+    assert.deepEqual([...new Set(officialReferences.map((item) => item.kategori))].sort(), ['Elektronik', 'HPL', 'Hardware', 'Plywood']);
+    assert.ok(officialReferences.every((item) => item.sumber.startsWith('https://') && (!item.foto || item.foto.startsWith('/assets/material-references/'))));
     for (const item of officialReferences) {
-      assert.ok(fs.existsSync(path.join(outputDirectory, decodeURIComponent(item.foto.slice(1)))), `${item.foto} is copied to the static build`);
+      if (item.foto) {
+        assert.ok(fs.existsSync(path.join(outputDirectory, decodeURIComponent(item.foto.slice(1)))), `${item.foto} is copied to the static build`);
+      }
     }
+    assert.ok(officialReferences.some((item) => item.merek === 'HOMEGA' && item.kode === 'HZ 111 HD'));
+    assert.ok(officialReferences.some((item) => item.merek === 'Philips Hue' && item.kode === '8721103087836'));
+    assert.ok(officialReferences.some((item) => item.merek === 'MODENA' && item.kode === 'BO 1662 BABK'));
+    assert.ok(officialReferences.some((item) => item.merek === 'MODENA' && item.kode === 'MO 2305'));
     assert.match(materialData, /"foto":\s*"\/assets\//);
     assert.doesNotMatch(materialData, /"foto":\s*"\/Adas-interior\/assets\//);
     assert.doesNotThrow(() => new vm.Script(script));
@@ -177,7 +193,9 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     const materialGrid = { innerHTML: '' };
     const searchInput = {
       value: '',
-      addEventListener() {}
+      addEventListener(event, handler) {
+        if (event === 'input') this.input = handler;
+      }
     };
     const categories = ['Semua', 'Plywood'].map((value) => {
       const button = {
@@ -194,7 +212,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
       querySelector(selector) {
         if (selector === '#materialGrid') return materialGrid;
         if (selector === '#materialSearch') return searchInput;
-        if (selector === 'base') return { pathname: '/Adas-interior/' };
+        if (selector === 'base') return { href: 'https://adas.test/Adas-interior/' };
         return null;
       },
       querySelectorAll() {
@@ -207,17 +225,28 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
       fetch: () => Promise.resolve({
         json: () => Promise.resolve([
           { nama: 'Sample plywood', kategori: 'Plywood', merek: 'KTI', foto: 'https://www.kti.co.id/sample.jpg', sumber: 'https://www.kti.co.id/en/plywood/' },
-          { nama: 'Sample HPL', kategori: 'HPL', merek: 'TACO', foto: '/assets/sample.jpg' }
+          { nama: 'Sample HPL', kategori: 'HPL', merek: 'TACO', foto: '/assets/sample.jpg', source: { asset: '/assets/projects/Matrial Taco/Essensial HPL/Pattern/sample.jpg' } },
+          { nama: 'Sample strip light', kategori: 'Elektronik', merek: 'Philips Hue', foto: null, referensi: true, sumber: 'https://www.philips-hue.com/en-gb/products/smart-light-strips', sumber_nama: 'Situs resmi Philips Hue' }
         ])
-      })
+      }),
+      URL,
+      window: { location: { origin: 'https://adas.test' } }
     });
     await new Promise((resolve) => setImmediate(resolve));
     assert.match(materialGrid.innerHTML, /src="https:\/\/www\.kti\.co\.id\/sample\.jpg"/);
     assert.match(materialGrid.innerHTML, /href="https:\/\/www\.kti\.co\.id\/en\/plywood\/"/);
     assert.match(materialGrid.innerHTML, /src="\/Adas-interior\/assets\/sample\.jpg"/);
+    assert.match(materialGrid.innerHTML, /Folder katalog: Essensial HPL \/ Pattern/);
+    assert.match(materialGrid.innerHTML, /Sample strip light/);
+    assert.match(materialGrid.innerHTML, /href="https:\/\/www\.philips-hue\.com\/en-gb\/products\/smart-light-strips"/);
     categories.find((button) => button.dataset.category === 'Plywood').click();
     assert.match(materialGrid.innerHTML, /Sample plywood/);
     assert.doesNotMatch(materialGrid.innerHTML, /Sample HPL/);
+    categories.find((button) => button.dataset.category === 'Semua').click();
+    searchInput.value = 'Essensial HPL';
+    searchInput.input();
+    assert.match(materialGrid.innerHTML, /Sample HPL/);
+    assert.doesNotMatch(materialGrid.innerHTML, /Sample plywood/);
     assert.match(script, /window\.location\.pathname\.slice\(basePath\.length\)/);
     assert.equal((project.match(/class="project-detail-image"/g) || []).length, 4);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel-custom-bekasi', 'index.html')));

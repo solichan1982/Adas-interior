@@ -50,13 +50,14 @@
     fetch('/Adas-interior/material-library.json').then(response => response.json()).then(items => {
       const grid = document.querySelector('#materialGrid');
       const search = document.querySelector('#materialSearch');
-      const materialBasePath = document.querySelector('base')?.pathname.replace(/\/+$/, '') || '';
+      const baseHref = document.querySelector('base')?.href || window.location.origin;
+      const materialBasePath = new URL(baseHref, window.location.origin).pathname.replace(/\/+$/, '');
       let category = 'Semua';
 
       function render() {
         const query = search.value.toLowerCase();
         grid.innerHTML = items.filter(item => {
-          const searchable = `${item.nama || ''} ${item.merek || ''} ${item.kode || ''} ${item.deskripsi || ''}`.toLowerCase();
+          const searchable = `${item.nama || ''} ${item.merek || ''} ${item.kode || ''} ${item.deskripsi || ''} ${item.source?.asset || ''} ${item.source?.line || ''}`.toLowerCase();
           return (category === 'Semua' || item.kategori === category) && searchable.includes(query);
         }).map(item => {
           const photoUrl = item.foto
@@ -70,12 +71,16 @@
             ? '<p class="material-reference-label">Referensi resmi · belum terverifikasi digunakan ADAS</p>'
             : '';
           const description = item.deskripsi ? `<p>${item.deskripsi}</p>` : '';
+          const tacoFolder = item.merek === 'TACO' && item.source?.asset
+            ? item.source.asset.replace(/^\/assets\/projects\/Matrial Taco\//, '').split(String.fromCharCode(47)).slice(0, -1).join(' / ')
+            : '';
+          const folderLabel = tacoFolder ? `<p class="material-folder-label">Folder katalog: ${tacoFolder}</p>` : '';
           const sourceLink = item.sumber
             ? `<a class="text-link material-source-link" href="${item.sumber}" target="_blank" rel="noopener noreferrer">Lihat di ${item.sumber_nama || 'situs resmi'} <span>↗</span></a>`
             : '';
           const price = item.harga && !item.harga.startsWith('[') ? item.harga : 'Belum tersedia';
           const inquiry = `Halo ADAS Interior, saya tertarik dengan material ${item.nama || item.kode} (${item.kode || item.merek || 'material'})`;
-          return `<article class="page-card">${photo}${referenceLabel}<h2>${item.nama || item.kode}</h2><p>${item.kategori} · ${item.merek || 'TACO'}${item.kode ? ' · ' + item.kode : ''}${detail ? '<br>' + detail : ''}<br><strong>Harga:</strong> ${price}</p>${description}${sourceLink}<a class="text-link" href="https://wa.me/${document.body.dataset.whatsapp}?text=${encodeURIComponent(inquiry)}" target="_blank" rel="noopener noreferrer">Tanyakan via WhatsApp <span>→</span></a></article>`;
+          return `<article class="page-card">${photo}${referenceLabel}<h2>${item.nama || item.kode}</h2><p>${item.kategori} · ${item.merek || 'TACO'}${item.kode ? ' · ' + item.kode : ''}${detail ? '<br>' + detail : ''}<br><strong>Harga:</strong> ${price}</p>${description}${folderLabel}${sourceLink}<a class="text-link" href="https://wa.me/${document.body.dataset.whatsapp}?text=${encodeURIComponent(inquiry)}" target="_blank" rel="noopener noreferrer">Tanyakan via WhatsApp <span>→</span></a></article>`;
         }).join('') || '<p>Tidak ada material yang cocok.</p>';
       }
 

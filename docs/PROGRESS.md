@@ -35,8 +35,8 @@
 - Import ulang: `npm run import-data`; sebelum menimpa JSON, keluaran lama dicadangkan di `data/backups/<timestamp>/`. Tes: `npm test`.
 - Kalkulator publik HitungRAB menggunakan harga satuan yang dimasukkan pengguna dan rumus terbuka; daftar harga workbook tetap belum diaktifkan karena anomali sumber.
 - Katalog material TACO ditambahkan dari aset lampiran: 287 gambar; 215 HPL dan 72 Papan/Ultimate Wood. Data contoh lama di Material Library dihapus. Harga, ketebalan, ukuran, serta merek/kode yang tidak tersedia pada aset tetap placeholder atau tidak ditambahkan secara tebakan.
-- Material Library dilengkapi 6 produk referensi dari situs resmi: 2 plywood KTI, 2 engsel TACO, dan 2 elektronik MODENA. Semua ditandai sebagai referensi yang belum dikonfirmasi digunakan ADAS, memiliki tautan sumber produk resmi, dan tidak menampilkan harga tebakan.
-- Filter kategori Plywood ditambahkan; foto katalog lokal mengikuti base path GitHub Pages. Enam foto produk referensi disimpan di `assets/material-references/` agar tidak bergantung pada hotlink produsen, dengan tautan ke sumber resmi. Placeholder harga katalog diganti dengan keterangan “Belum tersedia”.
+- Material Library saat ini memiliki 10 produk referensi dari situs resmi: 2 plywood KTI, 2 engsel TACO, 1 HPL HOMEGA, 1 Philips Hue strip light, dan 4 produk MODENA (gas hob, hood, oven, dan microwave). Semua ditandai sebagai referensi yang belum dikonfirmasi digunakan ADAS, memiliki tautan sumber, dan tidak menampilkan harga tebakan.
+- Filter kategori Plywood dan HPL tersedia. Enam foto referensi produk disimpan di `assets/material-references/`; referensi tanpa aset resmi ditampilkan sebagai kartu teks, bukan hotlink gambar. Katalog TACO mempertahankan 287 aset pada folder asalnya dan menampilkan nama subfolder. Placeholder harga katalog diganti dengan keterangan “Belum tersedia”.
 - Preview lokal sebelumnya 404 karena keluaran build memakai base path `/Adas-interior`, sementara server lokal menyajikan situs dari `/`. Ditambahkan `npm run build:local` untuk membangun halaman root-relative; `npm run build` tetap menghasilkan path GitHub Pages.
 - Status RAB: nama mesin adalah **HitungRAB**. Kalkulator input pengguna tersedia tanpa harga default; kalkulasi harga dari workbook, pembuat RAB, unduh Excel/PDF, dan endpoint server tetap belum diaktifkan.
 
@@ -72,3 +72,10 @@
 - Draf WhatsApp memakai teks visual H1 agar baris yang dipisahkan `<br>` tetap memiliki spasi yang benar.
 - Verifikasi: `npm test` lulus 10/10; `npm run build` menghasilkan 47 route; browser mobile pada Kemitraan, Blog, artikel, dan Layanan menampilkan title, deskripsi, H1, serta tidak memiliki horizontal overflow. Form Kemitraan membuka draf ke nomor `6288663363038` dengan data yang diisi.
 - Deployment publik tidak dilakukan atau diverifikasi.
+
+## Pemulihan Material Library dan referensi produk
+- Memperbaiki pemuatan gambar pada base path GitHub Pages dengan membaca `base.href` melalui `URL`; regression test sekarang memakai bentuk `HTMLBaseElement.href`, bukan properti `pathname` yang tidak tersedia.
+- Memperlihatkan folder sumber pada kartu TACO (termasuk kategori dan subfolder), menambahkan nama folder ke pencarian, serta menguji bahwa semua 287 foto lokal tersalin sambil mempertahankan jalur folder.
+- Menambahkan kartu referensi HPL HOMEGA (HZ 111 HD Grey Maple), Philips Hue Flux Strip Light 3 m, MODENA BO 1662 BABK oven tanam 60 L, dan MODENA MO 2305 microwave. Detail dan tautan berasal dari situs resmi; harga tidak disalin, dan referensi Philips Hue UK diberi catatan untuk mengecek ketersediaan/garansi lokal.
+- Menambahkan tautan SIPLah Toko Ladang untuk kursi siswa pada daftar mebel dan detail produk. Tautan diberi label referensi pihak ketiga, tanpa klaim stok atau harga.
+- Status implementasi telah di-build dan diuji di `npm test`; status deployment publik perlu dicek setelah perubahan dipublikasikan.
