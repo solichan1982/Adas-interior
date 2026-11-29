@@ -7,7 +7,7 @@ fetch('/material-library.json').then(r=>r.json()).then(items=>{
   function render(){
     const q=search.value.toLowerCase();
     grid.innerHTML=items.filter(x=>(category==='Semua'||x.kategori===category)&&(`${x.nama||''} ${x.merek||''} ${x.kode||''}`.toLowerCase().includes(q))).map(x=>{
-      const photoUrl=x.foto?.startsWith('/')?`${materialBasePath}${x.foto}`:x.foto;
+      const photoUrl=x.foto?(materialBasePath?`${materialBasePath}${x.foto}`:x.foto):'';
       const photo=photoUrl?`<img class="material-card-image" src="${photoUrl}" alt="${(x.nama||'Material TACO')}" loading="lazy">`:'';
       const detail=[x.finishing,x.ketebalan,x.ukuran].filter(Boolean).join(' · ');
       return `<article class="page-card">${photo}<h2>${x.nama||x.kode}</h2><p>${x.kategori} · ${x.merek||'TACO'}${x.kode?' · '+x.kode:''}${detail?'<br>'+detail:''}<br><strong>Harga:</strong> ${x.harga||'[ISI HARGA]'}</p><a class="text-link" href="https://wa.me/6289663363038?text=${encodeURIComponent(`Halo ADAS Interior, saya tertarik dengan material ${x.nama||x.kode} (${x.kode||'TACO'})`)}" target="_blank" rel="noopener noreferrer">Tanyakan via WhatsApp <span>→</span></a></article>`;

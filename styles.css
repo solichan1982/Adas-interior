@@ -247,6 +247,28 @@ footer, .footer {
   background: var(--dark);
   color: white;
 }
+.page-hero.with-banner,
+.contact-hero.with-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.page-hero.with-banner::before,
+.contact-hero.with-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--banner-image) center / cover no-repeat;
+  opacity: .2;
+  pointer-events: none;
+}
+.page-hero.with-banner > *,
+.contact-hero.with-banner > * {
+  position: relative;
+  z-index: 1;
+}
+.contact-hero.with-banner::before { opacity: .1; }
 .page-hero h1 { margin: 20px 0 0; font-size: clamp(52px,7vw,88px); }
 .page-hero p:last-child { max-width: 560px; line-height: 1.7; color: #d4d6cf; }
 .page-content { padding: 100px 8.5%; }

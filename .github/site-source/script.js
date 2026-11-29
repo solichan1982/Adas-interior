@@ -25,7 +25,7 @@ document.querySelectorAll('[data-demo-form]').forEach((form) => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const site = await fetch('/site-data.json').then((response) => response.json());
+    const site = await fetch(`${basePath}/site-data.json`).then((response) => response.json());
     const fields = [...new FormData(form).entries()].map(([key, value]) => `${key}: ${value}`).join('\n');
     const context = form.closest('main')?.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ') || 'Konsultasi';
     const text = `Halo ADAS Interior, saya mengisi form ${context}\n${fields}`;

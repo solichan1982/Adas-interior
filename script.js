@@ -1,5 +1,5 @@
-const basePath = new URL(document.querySelector('base')?.href || '/Adas-interior/', window.location.origin).pathname.replace(/Adas-interior/\/+$/, '');
-const path = window.location.pathname.slice(basePath.length).replace(/Adas-interior/\/+$/, '') || '/Adas-interior/';
+const basePath = new URL(document.querySelector('base')?.href || '/Adas-interior/', window.location.origin).pathname.replace(/\/+$/, '');
+const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, '') || '/Adas-interior/';
 const header = document.querySelector('#header');
 const menuButton = document.querySelector('#menuButton');
 const nav = document.querySelector('#nav');
@@ -25,9 +25,9 @@ document.querySelectorAll('[data-demo-form]').forEach((form) => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const site = await fetch('/Adas-interior/site-data.json').then((response) => response.json());
+    const site = await fetch(`${basePath}/site-data.json`).then((response) => response.json());
     const fields = [...new FormData(form).entries()].map(([key, value]) => `${key}: ${value}`).join('\n');
-    const context = form.closest('main')?.querySelector('h1')?.textContent.trim().replace(/Adas-interior/\s+/g, ' ') || 'Konsultasi';
+    const context = form.closest('main')?.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ') || 'Konsultasi';
     const text = `Halo ADAS Interior, saya mengisi form ${context}\n${fields}`;
     const message = form.querySelector('[data-form-success]');
     if (message) {

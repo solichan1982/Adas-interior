@@ -8,6 +8,8 @@
 - Empat render dapur baru ditambahkan sebagai satu galeri proyek “Kitchen Set Abu-Abu dengan Countertop Hitam”.
 - Gambar banner kontak ditambahkan pada halaman `/kontak` dengan tata letak responsif.
 - Header dan footer dirender saat build statis, bukan oleh server saat pengunjung membuka halaman.
+- Banner delapan halaman utama memakai gambar lokal dengan opacity agar menyatu dengan warna dan teks tetap jelas.
+- Build statis tidak lagi mengubah sintaks JavaScript saat menambahkan base path; skrip navigasi dan URL data tetap valid.
 
 ## Validasi yang Dilakukan
 - `node --check scripts/build-static.js`: lulus.

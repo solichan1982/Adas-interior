@@ -28,6 +28,16 @@ const navigation = [
   ['/blog', 'Blog'],
   ['/kontak', 'Kontak']
 ];
+const bannerImages = {
+  '/tentang-kami': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg' },
+  '/layanan': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg' },
+  '/proyek': { selector: 'page-hero', image: '/assets/projects/kitchen-set-grey-wide.png' },
+  '/mebel': { selector: 'page-hero', image: '/assets/projects/wardrobe-dual-volume.jpeg' },
+  '/material': { selector: 'page-hero', image: '/assets/projects/kitchen-set-black-countertop-closeup.png' },
+  '/rab-online': { selector: 'page-hero', image: '/assets/projects/tim-adas-interior.jpeg' },
+  '/blog': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
+  '/kontak': { selector: 'contact-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg' }
+};
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -37,6 +47,14 @@ function escapeHtml(value) {
     '"': '&quot;',
     "'": '&#39;'
   })[character]);
+}
+
+function prefixRootPaths(source, basePath, type) {
+  if (!basePath) return source;
+  if (type === 'css') {
+    source = source.replace(/url\((\s*)\/(?!\/)/g, (_, spacing) => `url(${spacing}${basePath}/`);
+  }
+  return source.replace(/(["'=])\/(?!\/)/g, `$1${basePath}/`);
 }
 
 function normalizeBasePath(value) {
@@ -152,6 +170,16 @@ function renderHtml(html, sitePath, siteData, projects, basePath) {
   const whatsappButton = `<a class="whatsapp-float" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent('Halo ADAS Interior, saya ingin konsultasi layanan ADAS Interior')}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp ADAS Interior">WA</a>`;
   updated = updated.replace('</body>', `${whatsappButton}</body>`);
 
+  const banner = bannerImages[sitePath];
+  if (banner) {
+    const sectionStart = `<section class="${banner.selector}"`;
+    if (!updated.includes(sectionStart)) throw new Error(`Banner section not found for ${sitePath}`);
+    updated = updated.replace(
+      sectionStart,
+      `<section class="${banner.selector} with-banner" style="--banner-image: url('${banner.image}')"`
+    );
+  }
+
   if (!/<title>[\s\S]*<\/title>/i.test(updated) || !/<h1\b/i.test(updated)) {
     throw new Error(`Page ${sitePath} must have its own title and H1`);
   }
@@ -160,7 +188,7 @@ function renderHtml(html, sitePath, siteData, projects, basePath) {
   }
 
   if (basePath) {
-    updated = updated.replace(/(["'=(:])\/(?!\/)/g, `$1${basePath}/`);
+    updated = prefixRootPaths(updated, basePath, 'html');
     updated = updated.replace('<head>', `<head><base href="${basePath}/">`);
   }
   return updated;
@@ -215,12 +243,13 @@ function buildSite(options = {}) {
 
   for (const file of ['styles.css', 'material-catalog.css', 'script.js']) {
     const source = fs.readFileSync(path.join(sourceDirectory, file), 'utf8');
-    const output = basePath ? source.replace(/(["'=(:])\/(?!\/)/g, `$1${basePath}/`) : source;
+    const type = file.endsWith('.css') ? 'css' : 'js';
+    const output = prefixRootPaths(source, basePath, type);
     fs.writeFileSync(path.join(outputDir, file), output);
   }
   if (outputDir !== root) {
     const siteDataSource = fs.readFileSync(path.join(root, 'site-data.json'), 'utf8');
-    const siteDataOutput = basePath ? siteDataSource.replace(/(["'=(:])\/(?!\/)/g, `$1${basePath}/`) : siteDataSource;
+    const siteDataOutput = prefixRootPaths(siteDataSource, basePath, 'json');
     fs.writeFileSync(path.join(outputDir, 'site-data.json'), siteDataOutput);
     fs.copyFileSync(path.join(root, 'material-library.json'), path.join(outputDir, 'material-library.json'));
   }

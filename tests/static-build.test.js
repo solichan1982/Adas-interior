@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 const { test } = require('node:test');
 const { buildSite } = require('../scripts/build-static');
 
@@ -28,6 +29,8 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
     const home = read('index.html');
     const about = read(path.join('tentang-kami', 'index.html'));
     const material = read(path.join('material', 'index.html'));
+    const services = read(path.join('layanan', 'index.html'));
+    const contact = read(path.join('kontak', 'index.html'));
     const project = read(path.join('proyek', 'kitchen-set-abu-countertop-hitam', 'index.html'));
     const materialData = read('material-library.json');
     const script = read('script.js');
@@ -39,6 +42,22 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
     assert.match(about, /href="\/Adas-interior\/styles\.css"/);
     assert.match(home, /class="active" href="\/Adas-interior\/"/);
     assert.match(about, /Inspired by Nature, Designed with Purpose/);
+    assert.match(about, /class="page-hero with-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/bedroom-wardrobe-soft\.jpeg'\)"/);
+    assert.match(services, /class="page-hero with-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/tim-adas-konsultasi\.jpeg'\)"/);
+    assert.match(contact, /class="contact-hero with-banner"/);
+    const bannerCases = [
+      ['tentang-kami/index.html', 'bedroom-wardrobe-soft.jpeg'],
+      ['layanan/index.html', 'tim-adas-konsultasi.jpeg'],
+      ['proyek/index.html', 'kitchen-set-grey-wide.png'],
+      ['mebel/index.html', 'wardrobe-dual-volume.jpeg'],
+      ['material/index.html', 'kitchen-set-black-countertop-closeup.png'],
+      ['rab-online/index.html', 'tim-adas-interior.jpeg'],
+      ['blog/index.html', 'ruang-keluarga-hangat.png'],
+      ['kontak/index.html', 'tim-adas-konsultasi.jpeg']
+    ];
+    for (const [file, image] of bannerCases) {
+      assert.ok(read(file).includes(`--banner-image: url('/Adas-interior/assets/projects/${image}')`), `${file} has its local banner image`);
+    }
     assert.match(about, /class="active" href="\/Adas-interior\/tentang-kami"/);
     assert.match(about, /class="whatsapp-float"/);
     assert.doesNotMatch(about, /data-site-header|data-site-footer/);
@@ -46,6 +65,10 @@ test('builds static multi-page routes with the GitHub Pages base path', () => {
     assert.match(material, /materialBasePath/);
     assert.match(materialData, /"foto":\s*"\/assets\//);
     assert.doesNotMatch(materialData, /"foto":\s*"\/Adas-interior\/assets\//);
+    assert.doesNotThrow(() => new vm.Script(script));
+    const materialScript = [...material.matchAll(/<script>([\s\S]*?)<\/script>/g)][0]?.[1];
+    assert.ok(materialScript);
+    assert.doesNotThrow(() => new vm.Script(materialScript));
     assert.match(script, /window\.location\.pathname\.slice\(basePath\.length\)/);
     assert.equal((project.match(/class="project-detail-image"/g) || []).length, 4);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel-custom-bekasi', 'index.html')));

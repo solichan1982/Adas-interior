@@ -13,6 +13,7 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 ## Shared Components
 - `scripts/build-static.js` menghasilkan header dan footer bersama ke tiap halaman saat build.
 - Header dan footer membaca kontak bisnis dari `site-data.json`.
+- Banner Tentang, Layanan, Proyek, Mebel, Material, RAB, Blog, dan Kontak memakai gambar lokal dengan lapisan transparan agar teks tetap terbaca.
 - JavaScript digunakan untuk interaksi seperti menu, bukan untuk membuat konten halaman utama.
 
 ## Halaman Proyek
