@@ -72,7 +72,7 @@
             : '';
           const description = item.deskripsi ? `<p>${item.deskripsi}</p>` : '';
           const tacoFolder = item.merek === 'TACO' && item.source?.asset
-            ? item.source.asset.replace(/^\/assets\/projects\/Matrial Taco\//, '').split(String.fromCharCode(47)).slice(0, -1).join(' / ')
+            ? (item.source.asset.replace(/^\/assets\/projects\/Matrial Taco\//, '').split(String.fromCharCode(47)).slice(0, -1).join(' / ') || 'Katalog utama')
             : '';
           const folderLabel = tacoFolder ? `<p class="material-folder-label">Folder katalog: ${tacoFolder}</p>` : '';
           const sourceLink = item.sumber

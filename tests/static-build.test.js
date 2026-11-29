@@ -245,6 +245,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
         json: () => Promise.resolve([
           { nama: 'Sample plywood', kategori: 'Plywood', merek: 'KTI', foto: 'https://www.kti.co.id/sample.jpg', sumber: 'https://www.kti.co.id/en/plywood/' },
           { nama: 'Sample HPL', kategori: 'HPL', merek: 'TACO', foto: '/assets/sample.jpg', source: { asset: '/assets/projects/Matrial Taco/Essensial HPL/Pattern/sample.jpg' } },
+          { nama: 'Sample root TACO', kategori: 'HPL', merek: 'TACO', foto: '/assets/root-sample.jpg', source: { asset: '/assets/projects/Matrial Taco/TV 5524 SPC - Cocoa Oak.jpg' } },
           { nama: 'Sample strip light', kategori: 'Elektronik', merek: 'Philips Hue', foto: null, referensi: true, sumber: 'https://www.philips-hue.com/en-gb/products/smart-light-strips', sumber_nama: 'Situs resmi Philips Hue' }
         ])
       }),
@@ -256,6 +257,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(materialGrid.innerHTML, /href="https:\/\/www\.kti\.co\.id\/en\/plywood\/"/);
     assert.match(materialGrid.innerHTML, /src="\/Adas-interior\/assets\/sample\.jpg"/);
     assert.match(materialGrid.innerHTML, /Folder katalog: Essensial HPL \/ Pattern/);
+    assert.match(materialGrid.innerHTML, /Folder katalog: Katalog utama/);
     assert.match(materialGrid.innerHTML, /Sample strip light/);
     assert.match(materialGrid.innerHTML, /href="https:\/\/www\.philips-hue\.com\/en-gb\/products\/smart-light-strips"/);
     categories.find((button) => button.dataset.category === 'Plywood').click();

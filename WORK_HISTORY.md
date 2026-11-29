@@ -38,7 +38,7 @@
 ## Material Library and school-furniture references
 
 - Fixed Material Library image URL resolution for GitHub Pages by reading the `<base>` element's `href` through the URL API.
-- Preserved the original 287 TACO catalog assets and displayed their source subfolder on each matching material card; the folder path is also searchable.
+- Preserved the original 287 TACO catalog assets and displayed their source folder/subfolder on each matching material card (root-level image labeled “Katalog utama”); the folder path is also searchable.
 - Added official reference cards for HOMEGA HPL HZ 111 HD, Philips Hue Flux strip light 3 m, MODENA BO 1662 BABK oven, and MODENA MO 2305 microwave. No prices or ADAS product-use claims were added; Philips Hue's UK source is identified so local availability and warranty can be checked.
 - Added the user-provided SIPLah Toko Ladang student-chair reference link to the school-furniture listing and detail page, labeled as a third-party reference.
 - Validation is recorded in `docs/PROGRESS.md`; public deployment remains unverified until published and checked.
