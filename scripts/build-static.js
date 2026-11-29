@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { createRABCatalog } = require('../lib/rab-catalog');
 
 const root = path.resolve(__dirname, '..');
 const routes = {
@@ -382,12 +383,26 @@ function buildSite(options = {}) {
 
   if (outputDir === root) {
     const routeFolders = new Set(Object.keys(routes).filter((route) => route !== '/').map((route) => route.slice(1).split('/')[0]));
+    routeFolders.clear();
     for (const file of pageFiles) {
       if (file === '404.html') continue;
       const detail = /^(blog|mebel|proyek)-(.+)\.html$/.exec(file);
       const route = detail ? `/${detail[1]}/${detail[2]}` : `/${path.basename(file, '.html')}`;
       routeFolders.add(route.slice(1).split('/')[0]);
     }
+    for (const route of Object.keys(routes)) {
+      if (route !== '/') routeFolders.add(route.slice(1).split('/')[0]);
+    }
+    routeFolders.delete('data');
+    routeFolders.delete('vendor');
+    routeFolders.delete('assets');
+    routeFolders.delete('node_modules');
+    routeFolders.delete('scripts');
+    routeFolders.delete('tests');
+    routeFolders.delete('docs');
+    routeFolders.delete('lib');
+    routeFolders.delete('.github');
+    routeFolders.delete('downloads');
     for (const folder of routeFolders) {
       fs.rmSync(path.join(root, folder), { recursive: true, force: true });
     }
@@ -396,11 +411,18 @@ function buildSite(options = {}) {
   }
   fs.mkdirSync(outputDir, { recursive: true });
 
-  for (const file of ['styles.css', 'material-catalog.css', 'script.js', 'rab-estimator.js']) {
+  for (const file of ['styles.css', 'material-catalog.css', 'script.js', 'rab-estimator.js', 'rab-online.js']) {
     const source = fs.readFileSync(path.join(sourceDirectory, file), 'utf8');
     const type = file.endsWith('.css') ? 'css' : 'js';
     const output = prefixRootPaths(source, basePath, type);
     fs.writeFileSync(path.join(outputDir, file), output);
+  }
+  if (outputDir === root) {
+    for (const file of ['styles.css', 'material-catalog.css', 'script.js', 'rab-estimator.js', 'rab-online.js']) {
+      const source = fs.readFileSync(path.join(sourceDirectory, file), 'utf8');
+      const type = file.endsWith('.css') ? 'css' : 'js';
+      fs.writeFileSync(path.join(root, file), prefixRootPaths(source, basePath, type));
+    }
   }
   if (outputDir !== root) {
     const siteDataSource = fs.readFileSync(path.join(root, 'site-data.json'), 'utf8');
@@ -408,6 +430,13 @@ function buildSite(options = {}) {
     fs.writeFileSync(path.join(outputDir, 'site-data.json'), siteDataOutput);
     fs.copyFileSync(path.join(root, 'material-library.json'), path.join(outputDir, 'material-library.json'));
   }
+  const ahspData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'ahsp.json'), 'utf8'));
+  const baseRateData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'harga-dasar.json'), 'utf8'));
+  const importReport = JSON.parse(fs.readFileSync(path.join(root, 'data', 'import-report.json'), 'utf8'));
+  const catalogDirectory = path.join(outputDir, 'data');
+  fs.mkdirSync(catalogDirectory, { recursive: true });
+  fs.writeFileSync(path.join(catalogDirectory, 'rab-catalog.json'), `${JSON.stringify(createRABCatalog(ahspData, baseRateData, importReport))}\n`);
+  copyDirectory(path.join(sourceDirectory, 'vendor'), path.join(outputDir, 'vendor'));
   if (options.copyAssets !== false && outputDir !== root) copyDirectory(path.join(root, 'assets'), path.join(outputDir, 'assets'));
 
   const routeByFile = new Map(Object.entries(routes).map(([route, file]) => [file, route]));

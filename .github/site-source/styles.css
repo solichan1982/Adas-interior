@@ -408,6 +408,66 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
 .form-grid textarea { min-height: 130px; }
 .form-grid .wide { grid-column: 1 / -1; }
 .rab-rate { max-width: 460px; }
+
+/* RAB online workspace */
+.rab-workspace { display: grid; gap: 24px; }
+.rab-source-note { margin: 0; }
+.rab-project-card, .rab-picker, .rab-charge-card { padding: clamp(20px, 4vw, 32px); }
+.rab-project-card h2, .rab-picker h2, .rab-charge-card h2 { margin: 0 0 12px; }
+.rab-project-grid, .rab-picker-grid, .rab-charges-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rab-project-grid label, .rab-picker-grid label, .rab-charges-grid label, .rab-line-inputs label { display: grid; align-content: start; gap: 8px; color: var(--ink); font-size: 13px; }
+.rab-project-grid input, .rab-picker-grid input, .rab-picker-grid select, .rab-charges-grid input, .rab-line-inputs input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 2px; background: #fffdf9; padding: 12px; color: var(--ink); font: inherit; }
+.rab-project-grid input:focus, .rab-picker-grid input:focus, .rab-picker-grid select:focus, .rab-charges-grid input:focus, .rab-line-inputs input:focus { outline: 2px solid #a88960; outline-offset: 1px; }
+.rab-picker-grid .rab-search, .rab-picker-grid .rab-job-select { grid-column: 1 / -1; }
+.rab-selected-job { display: grid; gap: 6px; margin: 16px 0; padding: 14px; border-left: 3px solid #a88960; background: #f1eee7; }
+.rab-selected-job small, .rab-line-card small, .rab-charges-grid small { color: #686b64; line-height: 1.5; }
+.rab-picker-actions, .rab-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.rab-picker-actions { margin-top: 18px; }
+.rab-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 14px; }
+.rab-section-heading h2 { margin: 0; }
+.rab-lines { display: grid; gap: 16px; }
+.rab-line-card { padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); background: #fffdf9; }
+.rab-line-header { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 18px; }
+.rab-line-header h3 { margin: 9px 0 6px; font-size: 18px; }
+.rab-line-header p { margin: 0; color: #686b64; font-size: 12px; line-height: 1.5; }
+.rab-source-tag, .rab-manual-tag { color: #776044; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.rab-manual-tag { color: #815b36; }
+.rab-line-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.rab-line-inputs strong { display: block; padding: 10px 0; font-size: 15px; }
+.rab-component-details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.rab-component-details summary { cursor: pointer; font-weight: 600; }
+.rab-component-table-wrap { overflow-x: auto; margin-top: 12px; }
+.rab-component-table { width: 100%; min-width: 700px; border-collapse: collapse; }
+.rab-component-table th, .rab-component-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 12px; }
+.rab-component-table th { color: #555950; }
+.rab-component-table td small { display: block; }
+.rab-component-table input { width: 150px; max-width: 100%; border: 1px solid var(--line); padding: 9px; font: inherit; }
+.rab-source-warning, .rab-ahsp-overhead { padding: 12px; background: #f3efe7; color: #5d5141; font-size: 12px; line-height: 1.55; }
+.rab-charge-card > p { max-width: 820px; color: #676b63; line-height: 1.6; }
+.rab-charges-grid { margin: 18px 0; }
+.rab-totals { width: 100%; max-width: 680px; margin-left: auto; }
+.rab-totals p:last-child { font-weight: 700; }
+.rab-calculation-message, .rab-load-error { color: #9b3d31; }
+.rab-actions { padding-top: 4px; }
+.rab-actions button:disabled, .rab-picker-actions button:disabled { cursor: not-allowed; opacity: .5; }
+.rab-document-number { margin: 16px 0 0; color: #686b64; font-size: 12px; }
+.rab-preview-dialog { width: min(1000px, calc(100vw - 24px)); max-width: none; height: min(90vh, 900px); max-height: none; padding: 0; border: 0; box-shadow: 0 18px 70px #0005; }
+.rab-preview-dialog::backdrop { background: #171914bb; }
+.rab-preview-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; }
+.rab-preview-toolbar button { border: 1px solid var(--line); background: #fffdf9; padding: 8px 14px; font: inherit; cursor: pointer; }
+.rab-preview-dialog iframe { display: block; width: 100%; height: calc(100% - 54px); border: 0; }
+.rab-privacy-note { max-width: 850px; line-height: 1.65; }
+@media (max-width: 720px) {
+  .rab-project-grid, .rab-picker-grid, .rab-charges-grid { grid-template-columns: minmax(0, 1fr); }
+  .rab-picker-grid .rab-search, .rab-picker-grid .rab-job-select { grid-column: auto; }
+  .rab-line-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rab-section-heading { align-items: start; }
+}
+@media (max-width: 430px) {
+  .rab-line-inputs { grid-template-columns: minmax(0, 1fr); }
+  .rab-picker-actions, .rab-actions { align-items: stretch; flex-direction: column; }
+  .rab-picker-actions button, .rab-actions button { width: 100%; }
+}
 .form-success { margin-top: 16px; padding: 14px; background: #edf1e7; border: 1px solid #ccd5c1; }
 .location-copy { max-width: 720px; color: #62665f; line-height: 1.8; }
 .contact-hero { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 6%; padding: 64px 8.5%; background: var(--cream); }

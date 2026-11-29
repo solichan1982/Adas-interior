@@ -54,3 +54,10 @@
 - Added user-provided inspiration images to the Office Chair, Meeting Table, Filing Cabinet, and Reception Desk cards and their detail pages; updated the Area Workstation Kantor inspiration card with the new divider-workstation image.
 - Labeled the visuals as inspiration rather than ADAS product or project documentation. The two filing-cabinet attachments were byte-identical, so the duplicate was not copied.
 - Validation: `npm test` passed 10/10 and `npm run build` generated all 47 static routes. GitHub Pages deployment for these changes has not been verified.
+
+## RAB Online berbasis AHSP
+
+- Built a searchable hierarchical picker from 115 complete AHSP analyses, with 10 code-based categories, 13 subcategories, source coefficients, units, prices, and workbook row references.
+- Added editable component rates, manual lines, separate configurable charges, browser-local drafts, PDF preview/download, and WhatsApp Web Share/fallback flow.
+- Preserved the source anomalies and disclosed that workbook prices have no verified year, region, or date. Excluded 40 incomplete AHSP component rows.
+- Added catalog generation, vendored jsPDF, documentation, and calculator/build assertions. npm test passed 13/13 and npm run build generated 50 static routes; production browser and cross-device Web Share remain unverified.

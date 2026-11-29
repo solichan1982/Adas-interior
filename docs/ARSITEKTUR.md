@@ -38,7 +38,7 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 - `scripts/import-taco-assets.py` mengimpor 287 gambar katalog TACO dari `assets/projects/Matrial Taco/` ke `material-library.json` dan `data/material-library.json`. Harga, ketebalan, ukuran, serta data katalog yang tidak tersedia tetap ditandai placeholder, bukan dikarang.
 - Halaman `/material` memfilter kategori yang ada di katalog dan menyediakan panduan HPL, multipleks, blockboard, solid surface, quartz, marble, natural stone, finishing duco, hardware, serta elektronik. Sepuluh produk KTI, TACO Hardware, HOMEGA HPL, Philips Hue strip light, dan MODENA ditampilkan sebagai referensi dari situs resmi dengan tautan sumber; produk tersebut belum diverifikasi sebagai merek yang digunakan ADAS. Harga dan stok tidak ditebak; detail pasar/garansi regional harus diperiksa pada sumber.
 - Halaman `/mebel` dan detail `/mebel/student-chair` menyediakan tautan referensi kursi siswa ke SIPLah Toko Ladang. Tautan pihak ketiga diberi label referensi dan tidak dianggap sebagai produk ADAS.
-- Halaman `/mebel` menampilkan sembilan visual inspirasi pada filter Hunian (4 gambar) dan Kantor (5 gambar). Visual workstation terbaru serta empat gambar kategori kantor (kursi, meeting table, filing cabinet, dan reception desk) dilabeli sebagai inspirasi, bukan bukti produk atau proyek yang telah dikerjakan.
+- Halaman `/mebel` menampilkan sembilan visual inspirasi dari pengguna pada filter Hunian (4 gambar) dan Kantor (5 gambar). Semuanya dilabeli sebagai inspirasi, bukan bukti produk atau proyek yang telah dikerjakan.
 - `data/backups/<timestamp>/`: salinan JSON keluaran lama yang dibuat sebelum impor ulang.
 
 ## RAB
@@ -46,10 +46,13 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 - Wilayah/tanggal harga dan tarif PPN yang tidak tercantum tetap `null`/tidak dihitung. Data yang gagal divalidasi ditampilkan dalam laporan, bukan ditimpa dengan nilai tebakan.
 - `lib/rab-calc.js` memuat fungsi hitung murni harga satuan pekerjaan dan rekap per divisi.
 - `tests/rab-calc.test.js` membandingkan lima pekerjaan dengan nilai formula workbook, termasuk mencatat satu perbedaan sumber yang diketahui.
-- Jalankan uji dengan `npm test`. Halaman `/rab-online` memakai kalkulator browser dengan input harga dari pengguna: subtotal baris = volume × harga satuan, biaya tambahan = subtotal × persentase pengguna, total = subtotal + biaya tambahan. Kalkulator tidak menggunakan harga asumsi maupun mengklaim harga resmi; tidak ada penyimpanan backend.
+- `lib/rab-catalog.js` membangun katalog statis dari 115 analisis AHSP lengkap beserta koefisien, referensi sumber, dan daftar harga 152 bahan/23 upah. Kategori/subkategori diturunkan dari prefix kode workbook. `npm run build` menghasilkan `data/rab-catalog.json` dan menyalin jsPDF lokal untuk fitur PDF.
+- Halaman `/rab-online` menggunakan katalog AHSP: harga satuan = jumlah koefisien × harga dasar + OH&P sumber; pekerjaan manual tetap tersedia dan ditandai. Harga awal workbook harus diverifikasi karena wilayah/tanggal harga tidak diketahui. Pajak, overhead tambahan, keuntungan tambahan, dan biaya langsung dihitung sebagai pos terpisah. Draft disimpan pada browser, tanpa backend.
+- PDF di-preview/diunduh pada perangkat. Web Share API dapat membagikan file jika tersedia; fallback membuka WhatsApp dengan pesan yang terisi setelah unduhan, sehingga pelanggan melampirkan PDF sendiri. Nomor dokumen bersufiks acak dan tersimpan pada browser perangkat, bukan registry server lintas perangkat.
+- Jalankan uji dengan `npm test`.
 - Keputusan biaya: RAB gratis untuk sementara; skema komersial ditunda. Login dan sistem transaksi tidak dibuat.
 - Nama produk estimator RAB: **HitungRAB**.
-- Kalkulator berbasis harga workbook dan penyusunan RAB lengkap masih ditahan sampai anomali AHSP sumber diperbaiki atau dikonfirmasi. Endpoint server, unduh Excel/PDF, dan `/rab-online/buat` belum dibuat.
+- Tiga anomali jumlah komponen dan 40 baris komponen yang tidak lengkap tetap didokumentasikan dan tidak dikoreksi diam-diam. Ini estimator lokal, bukan dokumen penawaran final; validitas harga harus dikonfirmasi. Tidak ada endpoint server atau API WhatsApp berbayar.
 
 ## Rute Utama
 - `/`

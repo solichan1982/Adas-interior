@@ -1,0 +1,632 @@
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'adas-interior-rab-draft-v1';
+  const NUMBER_KEY = 'adas-interior-rab-numbers-v1';
+  const form = document.querySelector('#rabForm');
+  if (!form) return;
+
+  const byId = (id) => document.getElementById(id);
+  const catalogUrl = new URL('data/rab-catalog.json', document.baseURI);
+  const logoUrl = new URL('assets/adas-interior-logo.png', document.baseURI);
+  const currency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 2 });
+  const linesElement = byId('rabLines');
+  const categorySelect = byId('rabCategory');
+  const subcategorySelect = byId('rabSubcategory');
+  const jobSelect = byId('rabJob');
+  const searchInput = byId('rabSearch');
+  const selectedJobElement = byId('rabSelectedJob');
+  const noticeElement = byId('rabSourceNotice');
+  const calculationMessage = byId('rabCalculationMessage');
+  const actionNotice = byId('rabActionNotice');
+  const documentNumberElement = byId('rabDocumentNumber');
+  let catalog = null;
+  let jobsById = new Map();
+  let selectedJobId = '';
+  let result = null;
+  let documentNumber = '';
+  let documentDate = '';
+  let logoDataUrl = '';
+  let logoReady = false;
+  let pdfUrl = '';
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function money(value) { return currency.format(Number(value) || 0); }
+
+  function pdfText(value) {
+    return String(value ?? '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u2010-\u2015\u2212]/g, '-')
+      .replace(/[\u00d7]/g, 'x')
+      .replace(/[\uFFFD]/g, '?')
+      .replace(/[^\x20-\xFF]/g, '?');
+  }
+
+  function basePriceData(job, component) {
+    const pool = component.categoryCode === 'A' ? catalog.baseRates.labor
+      : component.categoryCode === 'B' ? catalog.baseRates.materials
+        : catalog.baseRates.equipment;
+    const normalizedName = String(component.description).trim().toLowerCase().replace(/\s+/g, ' ');
+    const normalizedUnit = String(component.unit).trim().toLowerCase();
+    return pool.find((item) => String(item.name).trim().toLowerCase().replace(/\s+/g, ' ') === normalizedName
+      && String(item.unit).trim().toLowerCase() === normalizedUnit);
+  }
+
+  function populateCategories() {
+    categorySelect.innerHTML = '<option value="">Semua kategori</option>' + catalog.categories
+      .map((category) => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.name)} (${category.subcategories.reduce((count, subcategory) => count + subcategory.jobIds.length, 0)})</option>`)
+      .join('');
+  }
+
+  function populateSubcategories() {
+    const category = catalog.categories.find((item) => item.id === categorySelect.value);
+    const options = category?.subcategories || [];
+    subcategorySelect.innerHTML = '<option value="">Semua subkategori</option>' + options
+      .map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)} (${item.jobIds.length})</option>`)
+      .join('');
+    subcategorySelect.disabled = !category;
+    refreshJobResults();
+  }
+
+  function refreshJobResults() {
+    const query = searchInput.value.trim().toLowerCase();
+    const categoryId = categorySelect.value;
+    const subcategoryId = subcategorySelect.value;
+    const hasFilter = Boolean(query || categoryId || subcategoryId);
+    const matches = !hasFilter ? [] : catalog.jobs.filter((job) => {
+      if (categoryId && job.categoryId !== categoryId) return false;
+      if (subcategoryId && job.subcategoryId !== subcategoryId) return false;
+      if (!query) return true;
+      return `${job.code} ${job.description} ${job.unit}`.toLowerCase().includes(query);
+    });
+    const shown = matches.slice(0, 30);
+    jobSelect.innerHTML = shown.length
+      ? '<option value="">Pilih pekerjaan</option>' + shown.map((job) => `<option value="${escapeHtml(job.id)}">${escapeHtml(job.code)} - ${escapeHtml(job.description)} · ${escapeHtml(job.unit)}</option>`).join('')
+      : `<option value="">${hasFilter ? 'Tidak ada hasil yang cocok' : 'Pilih kategori atau cari pekerjaan'}</option>`;
+    selectedJobId = '';
+    byId('addAhspJob').disabled = true;
+    selectedJobElement.hidden = true;
+    if (matches.length > 30) {
+      selectedJobElement.hidden = false;
+      selectedJobElement.textContent = `Menampilkan 30 dari ${matches.length} hasil. Tambahkan kata pencarian untuk mempersempit daftar.`;
+    }
+  }
+
+  function showSelectedJob() {
+    const job = jobsById.get(jobSelect.value);
+    selectedJobId = job?.id || '';
+    byId('addAhspJob').disabled = !job;
+    if (!job) {
+      selectedJobElement.hidden = true;
+      return;
+    }
+    selectedJobElement.hidden = false;
+    const ahspRate = job.overheadProfitKind === 'percent' ? job.overheadProfit : job.overheadProfit * 100;
+    selectedJobElement.innerHTML = `<strong>${escapeHtml(job.code)} · ${escapeHtml(job.unit)}</strong><span>${escapeHtml(job.description)}</span><small>${job.components.length} komponen analisis · Overhead &amp; profit AHSP ${ahspRate.toLocaleString('id-ID')}% · harga sumber perlu diverifikasi</small>`;
+  }
+
+  function addAhspRow(job, quantity = '', overrides = {}) {
+    const ahspRate = job.overheadProfitKind === 'percent' ? job.overheadProfit : job.overheadProfit * 100;
+    const componentRows = job.components.map((component) => {
+      const matchedBase = basePriceData(job, component);
+      const rateSource = matchedBase
+        ? `Daftar ${component.categoryCode === 'A' ? 'Upah' : component.categoryCode === 'B' ? 'Bahan' : 'Alat'} · baris ${matchedBase.source?.row ?? '?'}`
+        : `AHSP2016 · baris ${component.source?.row ?? '?'}`;
+      const initialPrice = Object.prototype.hasOwnProperty.call(overrides, component.id)
+        ? overrides[component.id]
+        : component.sourceUnitPrice;
+      return `<tr data-rab-component><td>${escapeHtml(component.category)}</td><td><strong>${escapeHtml(component.description)}</strong><small>${escapeHtml(component.coefficient)} ${escapeHtml(component.unit)} × harga dasar <span>${escapeHtml(rateSource)}</span></small></td><td><input data-component-rate data-component-id="${escapeHtml(component.id)}" aria-label="Harga dasar ${escapeHtml(component.description)}" type="number" min="0" step="any" value="${escapeHtml(initialPrice)}" required></td><td data-component-amount>—</td></tr>`;
+    }).join('');
+    const row = document.createElement('article');
+    row.className = 'rab-line-card';
+    row.dataset.rabLine = '';
+    row.dataset.mode = 'ahsp';
+    row.dataset.jobId = job.id;
+    row.innerHTML = `<header class="rab-line-header"><div><span class="rab-source-tag">PILIHAN AHSP · HARGA SUMBER PERLU DIVERIFIKASI</span><h3>${escapeHtml(job.description)}</h3><p>${escapeHtml(job.code)} · Sumber ${escapeHtml(job.source?.file)} / ${escapeHtml(job.source?.sheet)} baris ${escapeHtml(job.source?.row)} · satuan ${escapeHtml(job.unit)}</p></div><button type="button" class="rab-remove" data-remove-line aria-label="Hapus ${escapeHtml(job.description)}">×</button></header><div class="rab-line-inputs"><label>Volume pekerjaan<input data-line-quantity type="number" min="0" step="any" value="${escapeHtml(quantity)}" required></label><label>Satuan<input data-line-unit value="${escapeHtml(job.unit)}" readonly></label><label>Harga satuan pekerjaan<strong class="rab-line-unit-price" data-line-unit-price>—</strong><small>Koefisien × harga dasar + OH&amp;P AHSP</small></label><label>Jumlah biaya pekerjaan<strong data-line-total>—</strong><small>Volume × harga satuan</small></label></div><details class="rab-component-details"><summary>Rincian koefisien dan harga dasar (${job.components.length} komponen)</summary><div class="rab-component-table-wrap"><table class="rab-component-table"><thead><tr><th>Jenis</th><th>Komponen AHSP &amp; koefisien</th><th>Harga dasar dapat diubah (Rp)</th><th>Jumlah komponen (Rp)</th></tr></thead><tbody>${componentRows}</tbody></table></div><p class="rab-source-warning">Harga awal berasal dari workbook. Wilayah dan tanggal harga tidak tersedia; verifikasi harga sebelum memakai hasil untuk penawaran.</p><p class="rab-ahsp-overhead">AHSP menyimpan OH&amp;P ${ahspRate.toLocaleString('id-ID')}% pada analisis pekerjaan ini; nilai tersebut sudah masuk ke harga satuan dan tidak dihitung ulang pada overhead tambahan RAB.</p></details>`;
+    linesElement.append(row);
+    byId('rabEmptyState').hidden = true;
+    refresh();
+  }
+
+  function addManualRow(data = {}) {
+    const row = document.createElement('article');
+    row.className = 'rab-line-card rab-manual-line';
+    row.dataset.rabLine = '';
+    row.dataset.mode = 'manual';
+    row.innerHTML = `<header class="rab-line-header"><div><span class="rab-manual-tag">PEKERJAAN MANUAL · BUKAN PILIHAN LANGSUNG DATABASE AHSP</span><h3>Pekerjaan khusus/manual</h3></div><button type="button" class="rab-remove" data-remove-line aria-label="Hapus pekerjaan manual">×</button></header><div class="rab-line-inputs rab-manual-inputs"><label>Uraian pekerjaan<input data-manual-description value="${escapeHtml(data.description || '')}" required></label><label>Volume<input data-line-quantity type="number" min="0" step="any" value="${escapeHtml(data.quantity ?? '')}" required></label><label>Satuan<input data-line-unit value="${escapeHtml(data.unit || '')}" maxlength="20" required></label><label>Harga satuan input Anda (Rp)<input data-manual-price type="number" min="0" step="any" value="${escapeHtml(data.unitPrice ?? '')}" required></label><label>Jumlah biaya pekerjaan<strong data-line-total>—</strong><small>Volume × harga satuan input</small></label></div>`;
+    linesElement.append(row);
+    byId('rabEmptyState').hidden = true;
+    refresh();
+  }
+
+  function readLines() {
+    return [...linesElement.querySelectorAll('[data-rab-line]')].map((row, index) => {
+      const quantityField = row.querySelector('[data-line-quantity]');
+      const quantityRaw = quantityField?.value.trim() ?? '';
+      if (quantityRaw === '') throw new TypeError(`Isi volume pekerjaan ${index + 1}.`);
+      const quantity = Number(quantityRaw);
+      if (!Number.isFinite(quantity) || quantity < 0) throw new RangeError(`Volume pekerjaan ${index + 1} harus nol atau lebih.`);
+      if (row.dataset.mode === 'manual') {
+        const description = row.querySelector('[data-manual-description]').value.trim();
+        const unit = row.querySelector('[data-line-unit]').value.trim();
+        const priceRaw = row.querySelector('[data-manual-price]').value.trim();
+        if (!description || !unit || priceRaw === '') throw new TypeError(`Lengkapi uraian, satuan, dan harga pekerjaan manual ke-${index + 1}.`);
+        const unitPrice = Number(priceRaw);
+        if (!Number.isFinite(unitPrice) || unitPrice < 0) throw new RangeError(`Harga pekerjaan manual ke-${index + 1} harus nol atau lebih.`);
+        return { row, mode: 'manual', description, unit, quantity, unitPrice, jobId: null };
+      }
+      const job = jobsById.get(row.dataset.jobId);
+      if (!job) throw new Error('Pilihan pekerjaan AHSP tidak ditemukan di katalog.');
+      const priceOverrides = {};
+      row.querySelectorAll('[data-component-rate]').forEach((input) => {
+        const raw = input.value.trim();
+        if (raw === '') throw new TypeError(`Isi harga dasar ${input.getAttribute('aria-label')}.`);
+        const value = Number(raw);
+        if (!Number.isFinite(value) || value < 0) throw new RangeError(`Harga dasar ${input.getAttribute('aria-label')} harus nol atau lebih.`);
+        priceOverrides[input.dataset.componentId] = value;
+      });
+      const analysis = ADASRAB.calculateAhspUnitPrice(job, priceOverrides);
+      const description = job.description;
+      return { row, mode: 'ahsp', description, unit: job.unit, quantity, unitPrice: analysis.unitPrice, jobId: job.id, job, analysis };
+    });
+  }
+
+  function currentCharges() {
+    const values = {};
+    form.querySelectorAll('[data-charge]').forEach((input) => { values[input.dataset.charge] = input.value.trim() === '' ? '' : Number(input.value); });
+    return values;
+  }
+
+  function updateDocumentNumber() {
+    if (!documentNumber) return;
+    documentNumberElement.textContent = `Nomor dokumen: ${documentNumber} · ${documentDate}`;
+  }
+
+  function getDocumentIdentity() {
+    if (!documentNumber) {
+      const now = new Date();
+      documentDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(now);
+      const year = now.getFullYear();
+      let suffix = '';
+      try { suffix = crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase(); }
+      catch { suffix = `${now.getTime().toString(36)}${Math.random().toString(36).slice(2, 9)}`.toUpperCase(); }
+      let used = [];
+      try { used = JSON.parse(localStorage.getItem(NUMBER_KEY) || '[]'); } catch { used = []; }
+      let candidate = '';
+      let attempts = 0;
+      do {
+        const sequence = String(used.length + 1).padStart(4, '0');
+        candidate = `ADAS/RAB/${year}/${sequence}-${suffix}`;
+        if (used.includes(candidate)) {
+          try { suffix = crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase(); }
+          catch { suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 9)}`.toUpperCase(); }
+        }
+        attempts += 1;
+      } while (used.includes(candidate) && attempts < 10);
+      if (used.includes(candidate)) throw new Error('Nomor dokumen unik tidak dapat dibuat. Muat ulang halaman dan coba lagi.');
+      documentNumber = candidate;
+      used.push(documentNumber);
+      try { localStorage.setItem(NUMBER_KEY, JSON.stringify(used)); }
+      catch { throw new Error('Penyimpanan nomor dokumen lokal penuh/tidak tersedia; hapus data situs atau gunakan perangkat/browser lain sebelum membuat RAB.'); }
+      updateDocumentNumber();
+      saveDraft();
+    }
+    return { number: documentNumber, date: documentDate };
+  }
+
+  function readIdentityFields() {
+    const fields = {};
+    document.querySelectorAll('[data-project-field]').forEach((input) => { fields[input.dataset.projectField] = input.value.trim(); });
+    if (!fields.customer || !fields.project) throw new TypeError('Isi nama pelanggan dan nama proyek sebelum membuat dokumen.');
+    return fields;
+  }
+
+  function readDocumentData() {
+    const identityFields = readIdentityFields();
+    const read = readLines();
+    if (!read.length) throw new TypeError('Tambahkan minimal satu pekerjaan sebelum membuat RAB.');
+    const charges = currentCharges();
+    const calculation = ADASRAB.calculateDetailedRAB(read, charges);
+    return { identityFields, rows: read, charges, calculation, identity: getDocumentIdentity() };
+  }
+
+  function refresh() {
+    byId('rabLineCount').textContent = `${linesElement.querySelectorAll('[data-rab-line]').length} pekerjaan`;
+    byId('rabEmptyState').hidden = linesElement.querySelectorAll('[data-rab-line]').length > 0;
+    calculationMessage.textContent = '';
+    result = null;
+    let rows;
+    try {
+      rows = readLines();
+      const calculation = ADASRAB.calculateDetailedRAB(rows, currentCharges());
+      result = { rows, calculation };
+      calculation.items.forEach((item, index) => {
+        const row = rows[index].row;
+        const unitPrice = row.querySelector('[data-line-unit-price]');
+        if (unitPrice) unitPrice.textContent = money(item.unitPrice);
+        row.querySelector('[data-line-total]').textContent = money(item.subtotal);
+        row.querySelectorAll('[data-component-rate]').forEach((input) => {
+          const component = rows[index].analysis.components.find((part) => part.id === input.dataset.componentId);
+          if (component) input.closest('tr').querySelector('[data-component-amount]').textContent = money(component.amount);
+        });
+      });
+      byId('rabSubtotal').textContent = money(calculation.subtotal);
+      byId('rabOverhead').textContent = `${money(calculation.overhead)} (${calculation.overheadRate}%)`;
+      byId('rabProfit').textContent = `${money(calculation.profit)} (${calculation.profitRate}%)`;
+      byId('rabDirectCost').textContent = money(calculation.directAdditionalCost);
+      byId('rabTax').textContent = `${money(calculation.tax)} (${calculation.taxRate}%)`;
+      byId('rabTotal').textContent = money(calculation.total);
+    } catch (problem) {
+      calculationMessage.textContent = problem.message;
+      if (!linesElement.querySelector('[data-rab-line]')) {
+        ['rabSubtotal', 'rabOverhead', 'rabProfit', 'rabDirectCost', 'rabTax', 'rabTotal'].forEach((id) => { byId(id).textContent = '—'; });
+      } else {
+        byId('rabTotal').textContent = '—';
+      }
+    }
+    const ready = Boolean(result && document.querySelector('[data-project-field="customer"]').value.trim() && document.querySelector('[data-project-field="project"]').value.trim());
+    byId('previewRab').disabled = !ready;
+    byId('downloadRab').disabled = !ready;
+    byId('shareRab').disabled = !ready;
+    saveDraft();
+  }
+
+  function saveDraft() {
+    const draft = {
+      documentNumber,
+      documentDate,
+      identity: Object.fromEntries([...document.querySelectorAll('[data-project-field]')].map((input) => [input.dataset.projectField, input.value])),
+      charges: Object.fromEntries([...form.querySelectorAll('[data-charge]')].map((input) => [input.dataset.charge, input.value])),
+      lines: [...linesElement.querySelectorAll('[data-rab-line]')].map((row) => row.dataset.mode === 'manual'
+        ? { mode: 'manual', description: row.querySelector('[data-manual-description]').value, quantity: row.querySelector('[data-line-quantity]').value, unit: row.querySelector('[data-line-unit]').value, unitPrice: row.querySelector('[data-manual-price]').value }
+        : { mode: 'ahsp', jobId: row.dataset.jobId, quantity: row.querySelector('[data-line-quantity]').value, priceOverrides: Object.fromEntries([...row.querySelectorAll('[data-component-rate]')].map((input) => [input.dataset.componentId, input.value])) })
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(draft)); } catch { /* Keep active values in the page if storage is unavailable. */ }
+  }
+
+  function getPdfFileName(number) {
+    return `${number.replace(/[^A-Z0-9-]+/gi, '-')}.pdf`;
+  }
+
+  function drawPdf(data) {
+    const { jsPDF } = window.jspdf || {};
+    if (!jsPDF) throw new Error('Pemuat PDF tidak tersedia. Muat ulang halaman dan coba kembali.');
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+    const pageWidth = 210;
+    const left = 14;
+    const right = 196;
+    const bottom = 278;
+    const accent = [143, 112, 71];
+    const charcoal = [39, 42, 36];
+    const muted = [103, 107, 99];
+    const identity = data.identity;
+    const calculation = data.calculation;
+
+    doc.setFillColor(37, 40, 35);
+    doc.rect(0, 0, pageWidth, 4, 'F');
+    if (logoDataUrl) {
+      try { doc.addImage(logoDataUrl, 'PNG', left, 10, 26, 26); }
+      catch { doc.setTextColor(...accent); doc.setFontSize(13); doc.setFont('helvetica', 'bold'); doc.text('ADAS INTERIOR', left, 22); }
+    } else {
+      doc.setTextColor(...accent); doc.setFontSize(13); doc.setFont('helvetica', 'bold'); doc.text('ADAS INTERIOR', left, 22);
+    }
+    doc.setTextColor(...charcoal);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(17);
+    doc.text('RENCANA ANGGARAN BIAYA', 48, 17);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...muted);
+    doc.text('Estimasi pekerjaan berbasis analisis AHSP dan harga yang perlu diverifikasi', 48, 23);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...accent);
+    doc.text(pdfText(data.identity.number), 48, 31);
+    doc.setDrawColor(...accent);
+    doc.setLineWidth(.45);
+    doc.line(left, 40, right, 40);
+
+    let y = 47;
+    doc.setTextColor(...charcoal);
+    doc.setFontSize(8.5);
+    doc.setFont('helvetica', 'bold');
+    doc.text('PELANGGAN', left, y);
+    doc.text('PROYEK', 107, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.text(pdfText(identity.customer), left, y + 5);
+    doc.text(pdfText(identity.phone || '-'), left, y + 10);
+    doc.text(pdfText(identity.project), 107, y + 5, { maxWidth: 88 });
+    doc.text(pdfText(identity.location || '-'), 107, y + 10, { maxWidth: 88 });
+    doc.setFontSize(8);
+    doc.setTextColor(...muted);
+    doc.text(`Tanggal: ${pdfText(data.identity.date)}`, left, y + 17);
+    y += 26;
+
+    const columns = { no: 15, code: 23, description: 56, volume: 121, unit: 135, price: 149, amount: 175 };
+    const drawTableHeader = () => {
+      doc.setFillColor(239, 235, 226);
+      doc.rect(left, y - 4, right - left, 8, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.2);
+      doc.setTextColor(...charcoal);
+      doc.text('NO', columns.no, y + 1);
+      doc.text('KODE AHSP / SUMBER', columns.code, y + 1);
+      doc.text('URAIAN PEKERJAAN', columns.description, y + 1);
+      doc.text('VOLUME', columns.volume, y + 1);
+      doc.text('SAT.', columns.unit, y + 1);
+      doc.text('HARGA SATUAN', columns.price, y + 1);
+      doc.text('JUMLAH', columns.amount, y + 1);
+      y += 9;
+    };
+    drawTableHeader();
+    calculation.items.forEach((item, index) => {
+      const sourceRow = data.rows[index];
+      const code = sourceRow.mode === 'ahsp' ? sourceRow.job.code : 'MANUAL';
+      const description = pdfText(item.description);
+      const descriptionLines = doc.splitTextToSize(description, 62);
+      const codeLines = doc.splitTextToSize(pdfText(code), 30);
+      const rowHeight = Math.max(descriptionLines.length, codeLines.length, 1) * 4 + 5;
+      if (y + rowHeight > bottom) {
+        doc.addPage();
+        y = 17;
+        drawTableHeader();
+      }
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.1);
+      doc.setTextColor(...charcoal);
+      doc.text(String(index + 1), columns.no, y);
+      doc.text(codeLines, columns.code, y);
+      doc.text(descriptionLines, columns.description, y);
+      doc.text(pdfText(item.quantity), columns.volume, y, { maxWidth: 12 });
+      doc.text(pdfText(item.unit), columns.unit, y, { maxWidth: 12 });
+      doc.text(pdfText(money(item.unitPrice)), columns.price, y, { maxWidth: 24 });
+      doc.text(pdfText(money(item.subtotal)), columns.amount, y, { maxWidth: 24 });
+      y += rowHeight;
+      doc.setDrawColor(226, 224, 217);
+      doc.line(left, y - 2, right, y - 2);
+    });
+
+    const summary = [
+      ['Subtotal pekerjaan', calculation.subtotal],
+      [`Overhead tambahan (${calculation.overheadRate}%)`, calculation.overhead],
+      [`Keuntungan tambahan (${calculation.profitRate}%)`, calculation.profit],
+      ['Biaya langsung tambahan', calculation.directAdditionalCost],
+      [`Pajak (${calculation.taxRate}%)`, calculation.tax]
+    ];
+    if (y + summary.length * 6 + 26 > bottom) { doc.addPage(); y = 20; }
+    y += 4;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    summary.forEach(([label, amount]) => {
+      doc.setTextColor(...muted);
+      doc.text(pdfText(label), 119, y);
+      doc.setTextColor(...charcoal);
+      doc.text(pdfText(money(amount)), right, y, { align: 'right' });
+      y += 6;
+    });
+    doc.setFillColor(37, 40, 35);
+    doc.roundedRect(111, y, right - 111, 11, 1.2, 1.2, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(255, 255, 255);
+    doc.text('TOTAL ESTIMASI', 115, y + 7);
+    doc.text(pdfText(money(calculation.total)), right - 3, y + 7, { align: 'right' });
+    y += 18;
+    if (y + 35 > bottom) { doc.addPage(); y = 20; }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(...accent);
+    doc.text('CATATAN & KETENTUAN', left, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.4);
+    doc.setTextColor(...muted);
+    const notes = [
+      'Dokumen ini adalah estimasi awal berdasarkan data dan harga yang dimasukkan atau dipilih pelanggan.',
+      'Data harga dari workbook tidak mencantumkan tanggal maupun wilayah; verifikasi ulang sebelum menjadi penawaran.',
+      'Pajak dan biaya tambahan hanya diterapkan sesuai persentase/nilai yang dimasukkan pada form.',
+      'Pekerjaan berlabel MANUAL bukan pilihan langsung dari database AHSP.',
+      'Konfirmasi spesifikasi, ketersediaan, lingkup pekerjaan, dan harga akhir bersama ADAS Interior.'
+    ];
+    const noteLines = doc.splitTextToSize(pdfText(notes.join(' ')), right - left);
+    doc.text(noteLines, left, y + 5);
+    y += 7 + noteLines.length * 3.5;
+    if (y + 22 > bottom) { doc.addPage(); y = 20; }
+    const totalPages = doc.getNumberOfPages();
+    for (let page = 1; page <= totalPages; page += 1) {
+      doc.setPage(page);
+      doc.setDrawColor(...accent);
+      doc.line(left, 283, right, 283);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(...charcoal);
+      doc.text('ADAS INTERIOR · Design · Plan · Build.', left, 289);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...muted);
+      doc.text('WhatsApp 088663363038 · www.adasinterior.com', left, 293);
+      doc.text(`Dokumen ${pdfText(data.identity.number)} · ${page}/${totalPages}`, right, 293, { align: 'right' });
+    }
+    return doc;
+  }
+
+  function createPdfBlob(data) { return drawPdf(data).output('blob'); }
+
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.style.display = 'none';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function makeWhatsAppMessage(data) {
+    const summary = data.calculation.items.slice(0, 6).map((item, index) => `${index + 1}. ${item.description} — ${item.quantity} ${item.unit} = ${money(item.subtotal)}`);
+    if (data.calculation.items.length > 6) summary.push(`… dan ${data.calculation.items.length - 6} pekerjaan lainnya`);
+    return [
+      'Halo ADAS Interior, saya ingin konsultasi RAB berikut.',
+      `Pelanggan: ${data.identityFields.customer}`,
+      `No. RAB: ${data.identity.number}`,
+      `Proyek: ${data.identityFields.project}`,
+      `Lokasi: ${data.identityFields.location || '-'}`,
+      `Total estimasi: ${money(data.calculation.total)}`,
+      'Ringkasan pekerjaan:',
+      ...summary,
+      'PDF RAB sudah dibuat. Jika lampiran belum ikut terbagi, saya akan melampirkan file PDF yang telah diunduh.'
+    ].join('\n');
+  }
+
+  function showPdfPreview() {
+    const data = readDocumentData();
+    const blob = createPdfBlob(data);
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(blob);
+    byId('rabPdfPreview').src = pdfUrl;
+    byId('rabPreviewDialog').showModal();
+    actionNotice.textContent = 'Preview PDF siap. Nomor dokumen ini akan dipakai untuk unduhan dan berbagi.';
+  }
+
+  function downloadPdf() {
+    const data = readDocumentData();
+    downloadBlob(createPdfBlob(data), getPdfFileName(data.identity.number));
+    actionNotice.textContent = 'PDF RAB berhasil dibuat dan diunduh ke perangkat ini.';
+  }
+
+  function shareOrSendWhatsApp() {
+    const data = readDocumentData();
+    const blob = createPdfBlob(data);
+    const fileName = getPdfFileName(data.identity.number);
+    const file = new File([blob], fileName, { type: 'application/pdf' });
+    const message = makeWhatsAppMessage(data);
+    const shareSupported = typeof navigator.share === 'function'
+      && typeof navigator.canShare === 'function'
+      && navigator.canShare({ files: [file] });
+    if (shareSupported) {
+      navigator.share({ title: `RAB ${data.identity.number}`, text: message, files: [file] })
+        .then(() => { actionNotice.textContent = 'Menu berbagi perangkat dibuka. Pilih WhatsApp untuk membagikan PDF dan ringkasannya.'; })
+        .catch((error) => {
+          if (error.name !== 'AbortError') actionNotice.textContent = 'Berbagi dibatalkan atau tidak tersedia. Gunakan Download PDF, lalu kirim melalui WhatsApp.';
+        });
+      return;
+    }
+    downloadBlob(blob, fileName);
+    const whatsapp = document.body.dataset.whatsapp || '6288663363038';
+    const link = `https://wa.me/${encodeURIComponent(whatsapp)}?text=${encodeURIComponent(message)}`;
+    actionNotice.textContent = 'PDF sudah diunduh. WhatsApp akan dibuka dengan pesan siap kirim; lampirkan PDF hasil unduhan sebelum menekan Kirim.';
+    window.open(link, '_blank', 'noopener,noreferrer');
+  }
+
+  function hydrateDraftLines(draft) {
+    (draft.lines || []).forEach((line) => {
+      if (line.mode === 'manual') addManualRow(line);
+      else {
+        const job = jobsById.get(line.jobId);
+        if (job) addAhspRow(job, line.quantity, line.priceOverrides || {});
+      }
+    });
+  }
+
+  function initializeLogo() {
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        canvas.getContext('2d').drawImage(image, 0, 0);
+        logoDataUrl = canvas.toDataURL('image/png');
+      } catch { logoDataUrl = ''; }
+      logoReady = true;
+      refresh();
+    };
+    image.onerror = () => { logoReady = true; refresh(); };
+    image.src = logoUrl.href;
+  }
+
+  categorySelect.addEventListener('change', populateSubcategories);
+  subcategorySelect.addEventListener('change', refreshJobResults);
+  searchInput.addEventListener('input', refreshJobResults);
+  jobSelect.addEventListener('change', showSelectedJob);
+  byId('addAhspJob').addEventListener('click', () => {
+    const job = jobsById.get(selectedJobId);
+    if (job) addAhspRow(job);
+  });
+  byId('addManualJob').addEventListener('click', () => addManualRow());
+  linesElement.addEventListener('input', refresh);
+  linesElement.addEventListener('change', refresh);
+  linesElement.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-remove-line]');
+    if (button) { button.closest('[data-rab-line]').remove(); refresh(); }
+  });
+  form.querySelectorAll('[data-charge]').forEach((input) => {
+    input.addEventListener('input', refresh);
+    input.addEventListener('change', refresh);
+  });
+  document.querySelectorAll('[data-project-field]').forEach((input) => {
+    input.addEventListener('input', refresh);
+    input.addEventListener('change', refresh);
+  });
+  byId('previewRab').addEventListener('click', () => {
+    try { showPdfPreview(); } catch (error) { actionNotice.textContent = error.message; }
+  });
+  byId('downloadRab').addEventListener('click', () => {
+    try { downloadPdf(); } catch (error) { actionNotice.textContent = error.message; }
+  });
+  byId('shareRab').addEventListener('click', () => {
+    try { shareOrSendWhatsApp(); } catch (error) { actionNotice.textContent = error.message; }
+  });
+  byId('closeRabPreview').addEventListener('click', () => byId('rabPreviewDialog').close());
+  byId('rabPreviewDialog').addEventListener('close', () => {
+    byId('rabPdfPreview').removeAttribute('src');
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = '';
+  });
+  byId('rabPreviewDialog').addEventListener('click', (event) => {
+    if (event.target === byId('rabPreviewDialog')) byId('rabPreviewDialog').close();
+  });
+
+  fetch(catalogUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Katalog AHSP gagal dimuat (${response.status}).`);
+      return response.json();
+    })
+    .then((data) => {
+      catalog = data;
+      jobsById = new Map(data.jobs.map((job) => [job.id, job]));
+      populateCategories();
+      noticeElement.textContent = `Data sumber: ${data.source.file} · ${data.source.ahspSheet}. ${data.jobs.length} uraian analisis pada ${data.categories.length} kategori dan ${data.categories.reduce((sum, category) => sum + category.subcategories.length, 0)} subkategori. Daftar harga: ${data.baseRates.materials.length} bahan, ${data.baseRates.labor.length} upah, ${data.baseRates.equipment.length} alat. ${data.source.notice}`;
+      let draft;
+      try { draft = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch { draft = null; }
+      if (draft) {
+        Object.entries(draft.identity || {}).forEach(([key, value]) => {
+          const input = document.querySelector(`[data-project-field="${key}"]`);
+          if (input) input.value = value;
+        });
+        Object.entries(draft.charges || {}).forEach(([key, value]) => {
+          const input = document.querySelector(`[data-charge="${key}"]`);
+          if (input) input.value = value;
+        });
+        documentNumber = draft.documentNumber || '';
+        documentDate = draft.documentDate || '';
+        updateDocumentNumber();
+        hydrateDraftLines(draft);
+      }
+      refreshJobResults();
+      refresh();
+    })
+    .catch((error) => {
+      noticeElement.textContent = `${error.message} Pekerjaan berbasis AHSP belum tersedia; coba muat ulang halaman.`;
+      noticeElement.classList.add('rab-load-error');
+    });
+
+  initializeLogo();
+})();

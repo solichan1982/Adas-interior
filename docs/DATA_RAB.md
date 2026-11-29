@@ -78,3 +78,13 @@ Perbedaan pada sampel kelima dilaporkan sebagai anomali sumber, bukan disembunyi
 - Membutuhkan Python dan `openpyxl` (versi uji ada di `scripts/requirements-import.txt`); script membaca salinan di `data/sumber/Ahsp 2024.xlsx`.
 - Sebelum mengganti file JSON keluaran yang sudah ada, script menyalinnya ke `data/backups/<timestamp>/`.
 - Nilai formula dibaca dari nilai tersimpan workbook. Hasil yang kosong/error tidak dihitung ulang diam-diam; barisnya masuk laporan validasi.
+
+## Katalog RAB Online
+
+`lib/rab-catalog.js` membentuk katalog publik terpisah (`data/rab-catalog.json`) saat `npm run build`. Katalog ini memisahkan 10 kategori berdasarkan tiga segmen kode AHSP, 13 subkategori berdasarkan empat segmen kode, 115 analisis pekerjaan dengan komponen lengkap, dan daftar harga dasar (152 bahan, 23 upah, 0 alat). Ada 40 baris komponen AHSP2016 yang tidak lengkap; baris itu tidak disajikan sebagai pilihan pekerjaan. Tiga baris lain yang jumlah tersimpannya berbeda dari koefisien × harga tetap berada di komponen analisis dan ditandai oleh `data/import-report.json` sebagai anomali sumber.
+
+Setiap pekerjaan mempertahankan kode, uraian, satuan, koefisien, harga sumber per komponen, formula pembulatan, overhead/profit AHSP, serta lokasi workbook/sheet/baris. Nama file workbook memuat “2024”, tetapi sheet yang digunakan bernama `AHSP2016`; tahun harga, wilayah, dan tanggal harga tidak diketahui. Perubahan harga di formulir berlaku hanya untuk draft di browser dan tidak menulis balik data sumber. Katalog publik mewarisi harga workbook yang harus diverifikasi sebelum dijadikan penawaran.
+
+Halaman RAB menghitung `koefisien × harga dasar` untuk tiap komponen, menjumlahkannya menurut kategori, menerapkan OH&P AHSP sebagai faktor sesuai workbook, lalu menerapkan formula pembulatan yang tersedia. Overhead tambahan, keuntungan tambahan, biaya langsung, dan pajak yang dimasukkan pengguna ditampilkan sebagai pos terpisah. Nilai OH&P workbook yang dipakai kalkulator telah dibandingkan dengan kalkulator sumber pada sampel: terdapat satu sampel cocok dan satu pekerjaan yang tercatat sebagai mismatch sumber.
+
+PDF dibuat lokal menggunakan jsPDF 3.0.3 yang disimpan di `.github/site-source/vendor/`. WhatsApp menyiapkan pesan ke 088663363038; berbagi PDF melalui Web Share API bergantung pada dukungan browser. Jika berbagi file tidak didukung, PDF diunduh dan pengguna harus melampirkannya sendiri. Nomor dokumen menggabungkan urutan dan sufiks acak, dengan daftar nomor tersimpan di browser perangkat ini. Ini mencegah penggunaan ulang dalam daftar lokal, tetapi tidak menjamin keunikan lintas perangkat dan tidak menggantikan registry dokumen terpusat.

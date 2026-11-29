@@ -80,5 +80,10 @@
 - Menambahkan tautan SIPLah Toko Ladang untuk kursi siswa pada daftar mebel dan detail produk. Tautan diberi label referensi pihak ketiga, tanpa klaim stok atau harga.
 - Verifikasi publik: GitHub Pages deployment run 12 untuk commit `97c8293` berstatus sukses. Browser publik menampilkan 297 kartu material, 10 referensi resmi, dan 287 label folder TACO; semua 9 visual Mebel berhasil dimuat, dengan filter menampilkan 4 gambar Hunian dan 5 Kantor. Semua 9 aset gambar merespons HTTP 200; halaman detail kursi siswa memuat tautan SIPLah.
 - Sembilan gambar baru dari pengguna ditambahkan ke katalog Mebel sebagai visual inspirasi: empat pada filter Hunian dan lima pada filter Kantor. Semua ditandai bukan dokumentasi proyek ADAS.
-- Menambahkan gambar inspirasi kantor untuk kategori Meeting Table, Office Chair, Filing Cabinet, dan Reception Desk; visual Area Workstation Kantor diperbarui dengan gambar bersekat. Dua lampiran lemari arsip identik, sehingga aset duplikat hanya digunakan satu kali.
-- Verifikasi lokal: `npm test` lulus 10/10 dan `npm run build` menghasilkan 47 route. Tes memastikan gambar, alt text, label inspirasi, halaman detail kategori, dan salinan aset; deployment GitHub Pages untuk perubahan ini belum diverifikasi.
+
+## RAB Online berbasis AHSP — 2026-11-30
+- Menambahkan katalog statis dari workbook AHSP: 10 kategori, 13 subkategori, 115 analisis lengkap dengan koefisien dan jejak file/sheet/baris; terpisah dari 152 bahan, 23 upah, dan 0 alat. Tahun harga, wilayah, dan tanggal harga tetap tidak diketahui.
+- RAB sekarang memiliki pilihan bertingkat kategori/subkategori/kode/uraian/satuan, pencarian, rincian komponen dan override harga dasar, draft lokal, baris manual, serta rekap overhead/keuntungan/biaya langsung/pajak terpisah. Formula AHSP mempertahankan OH&P dan pembulatan sumber.
+- Ditambahkan preview/unduh PDF lokal dengan logo dan kontak ADAS, serta Web Share file jika tersedia; fallback WhatsApp menginstruksikan pengguna untuk melampirkan file unduhan. Nomor dokumen memakai sufiks acak dan pencatatan lokal, tanpa jaminan registri global lintas perangkat.
+- 40 baris komponen AHSP2016 tidak lengkap dikecualikan dari katalog; tiga anomali jumlah komponen sumber tetap dipertahankan dan dicatat. Harga tidak diverifikasi secara regional.
+- Status pengujian fitur dicatat setelah `npm test`, build, serta pemeriksaan browser: belum diverifikasi di browser produksi; dukungan Web Share bergantung perangkat.

@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
 const { buildSite } = require('../scripts/build-static');
+const { createRABCatalog } = require('../lib/rab-catalog');
 
 const root = path.resolve(__dirname, '..');
 
@@ -142,14 +143,21 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(mebel, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
     assert.match(studentChair, /Referensi pihak ketiga dari SIPLah Toko Ladang/);
     assert.match(studentChair, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
-    assert.match(rab, /Rumus estimasi/);
-    assert.match(rab, /Harga satuan \(Rp\)/);
-    assert.match(rab, /data-whatsapp="6288663363038"/);
-    assert.match(rab, /Subtotal RAB = jumlah seluruh subtotal pekerjaan/);
+    assert.match(rab, /Pilih uraian pekerjaan AHSP/);
+    assert.match(fs.readFileSync(path.join(outputDirectory, 'rab-online.js'), 'utf8'), /Harga dasar dapat diubah/);
+    assert.match(rab, /data-charge="taxRate"/);
+    assert.match(rab, /Web Share/);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'rab-estimator.js')));
-    const rabInlineScript = [...rab.matchAll(/<script>([\s\S]*?)<\/script>/g)][0]?.[1];
-    assert.ok(rabInlineScript);
-    assert.doesNotThrow(() => new vm.Script(rabInlineScript));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'rab-online.js')));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'vendor', 'jspdf.umd.min.js')));
+    const rabCatalog = JSON.parse(fs.readFileSync(path.join(outputDirectory, 'data', 'rab-catalog.json'), 'utf8'));
+    assert.equal(rabCatalog.jobs.length, 115);
+    assert.equal(rabCatalog.categories.length, 10);
+    assert.equal(rabCatalog.jobs.reduce((sum, job) => sum + job.components.length, 0), createRABCatalog(
+      JSON.parse(fs.readFileSync(path.join(root, 'data', 'ahsp.json'), 'utf8')),
+      JSON.parse(fs.readFileSync(path.join(root, 'data', 'harga-dasar.json'), 'utf8'))
+    ).jobs.reduce((sum, job) => sum + job.components.length, 0));
+    assert.match(rab, /\/Adas-interior\/vendor\/jspdf\.umd\.min\.js/);
     assert.equal((services.match(/<article class="page-card"><h2>\d{2}\./g) || []).length, 9);
     assert.match(home, /href="\/Adas-interior\/mebel\/kitchen-set"/);
     assert.match(home, /<link rel="canonical" href="https:\/\/solichan1982\.github\.io\/Adas-interior\/">/);
