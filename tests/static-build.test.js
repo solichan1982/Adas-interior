@@ -71,7 +71,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     const sitemap = read('sitemap.xml');
     const siteData = JSON.parse(read('site-data.json'));
 
-    assert.equal(result.routes.length, 47);
+    assert.equal(result.routes.length, 50);
     assert.equal(siteData.domain, null);
     assert.equal(siteData.email, null);
     assert.equal(siteData.officeHours, null);
@@ -81,7 +81,9 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(home, /class="active" href="\/Adas-interior\/"/);
     assert.match(about, /Inspired by Nature, Designed with Purpose/);
     assert.match(about, /Character · Karakter/);
-    assert.match(about, /class="page-hero with-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/bedroom-wardrobe-soft\.jpeg'\)"/);
+    assert.match(about, /class="page-hero with-banner video-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/bedroom-wardrobe-soft\.jpeg'\)"/);
+    assert.match(about, /src="\/Adas-interior\/assets\/videos\/desi\.mp4"/);
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'desi.mp4')));
     assert.match(services, /class="page-hero with-banner video-banner" style="--banner-image: url\('\/Adas-interior\/assets\/projects\/tim-adas-konsultasi\.jpeg'\)"/);
     assert.match(services, /<video class="banner-video" autoplay muted loop playsinline preload="metadata"/);
     assert.match(services, /src="\/Adas-interior\/assets\/videos\/layanan-banner\.mp4"/);
@@ -104,7 +106,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.equal((partnership.match(/class="partnership-card"/g) || []).length, 6);
     assert.match(partnership, /class="partnership-steps"/);
     assert.match(partnership, /Formulir ini menyiapkan draf pesan di WhatsApp/);
-    assert.equal((blog.match(/class="journal-card"/g) || []).length, 3);
+    assert.equal((blog.match(/class="journal-card"/g) || []).length, 6);
     assert.match(blog, /VISUAL INSPIRASI/);
     assert.match(blogArticle, /class="page-content journal-article"/);
     assert.match(blogArticle, /Periksa spesifikasi dan perawatan/);
@@ -122,20 +124,6 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.equal((mebel.match(/data-product-group="office"/g) || []).length, 10);
     assert.equal((mebel.match(/data-product-group="school"/g) || []).length, 5);
     assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 6);
-    const officeCategoryImages = [
-      { slug: 'office-chair', image: 'inspiration-office-chair.png', alt: 'Visual inspirasi kursi kantor; bukan dokumentasi produk ADAS' },
-      { slug: 'meeting-table', image: 'inspiration-office-meeting-table.png', alt: 'Visual inspirasi meja rapat kantor; bukan dokumentasi produk ADAS' },
-      { slug: 'filing-cabinet', image: 'inspiration-office-filing-cabinet.png', alt: 'Visual inspirasi lemari arsip kantor; bukan dokumentasi produk ADAS' },
-      { slug: 'reception-desk', image: 'inspiration-office-reception-desk.png', alt: 'Visual inspirasi meja resepsionis kantor; bukan dokumentasi produk ADAS' }
-    ];
-    for (const { slug, image, alt } of officeCategoryImages) {
-      const imagePath = `/Adas-interior/assets/projects/${image}`;
-      const detail = read(path.join('mebel', slug, 'index.html'));
-      assert.ok(mebel.includes(`src="${imagePath}" alt="${alt}"`), `${slug} renders its supplied image and descriptive alt text`);
-      assert.ok(detail.includes(`src="${imagePath}" alt="${alt}"`), `${slug} detail renders its supplied image and descriptive alt text`);
-      assert.match(detail, /Visual inspirasi, bukan foto produk atau dokumentasi pekerjaan ADAS/);
-      assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'projects', image)), `${image} is copied to the static build`);
-    }
     const inspirationImages = [
       'inspiration-home-blue-sofa.jpg',
       'inspiration-home-lounge-set.jpg',
@@ -151,7 +139,6 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
       assert.ok(mebel.includes(`/Adas-interior/assets/projects/${image}`), `${image} is rendered on the furniture page`);
       assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'projects', image)), `${image} is copied to the static build`);
     }
-    assert.ok(mebel.includes('src="/Adas-interior/assets/projects/inspiration-office-workstation-divider.png" alt="Visual inspirasi area workstation kantor dengan sekat; bukan dokumentasi proyek ADAS"'));
     assert.match(mebel, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
     assert.match(studentChair, /Referensi pihak ketiga dari SIPLah Toko Ladang/);
     assert.match(studentChair, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);

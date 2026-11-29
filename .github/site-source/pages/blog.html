@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Blog Desain Interior | ADAS Interior</title>
-  <meta name="description" content="Artikel dan inspirasi desain interior, material, furnitur, serta perencanaan ruang.">
+  <meta name="description" content="Artikel dan inspirasi desain interior, material, furnitur, tata ruang, pencahayaan, dan perawatan untuk membantu Anda memulai perencanaan ruang.">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -13,11 +13,34 @@
     <section class="page-hero">
       <p class="eyebrow"><span></span> Jurnal ADAS</p>
       <h1>Wawasan untuk<br><em>ruang yang lebih baik.</em></h1>
-      <p>Panduan umum seputar tata ruang, pilihan material, dan pertimbangan desain untuk membantu Anda memulai perencanaan.</p>
+      <p>Panduan umum seputar tata ruang, pilihan material, pencahayaan, dan pertimbangan desain untuk membantu Anda memulai perencanaan interior.</p>
     </section>
-    <section class="page-content">
-      <div class="journal-grid">
-        <article class="journal-card">
+
+    <section class="page-content journal-listing">
+      <article class="journal-featured">
+        <div class="journal-featured-visual" style="--banner-image: url('/assets/projects/ruang-keluarga-hangat.png')">
+          <img src="/assets/projects/ruang-keluarga-hangat.png" alt="Visual inspirasi ruang keluarga bernuansa hangat" loading="lazy">
+        </div>
+        <div class="journal-featured-body">
+          <div class="journal-meta"><span>Tata ruang</span><span>10 Nov 2026 · 5 menit</span></div>
+          <h2><a href="/blog/ruangan-lembut-hunian-modern">Ruangan Lembut untuk Hunian Modern</a></h2>
+          <p>Gunakan palet, tekstur, pencahayaan, dan tata letak secara seimbang untuk membangun suasana yang tenang di setiap sudut rumah.</p>
+          <a class="journal-read" href="/blog/ruangan-lembut-hunian-modern">Baca artikel <span>→</span></a>
+        </div>
+      </article>
+
+      <div class="journal-categories">
+        <span class="placeholder-label">Kategori</span>
+        <button class="category-filter active" data-category="Semua">Semua</button>
+        <button class="category-filter" data-category="Tata ruang">Tata ruang</button>
+        <button class="category-filter" data-category="Panduan material">Panduan material</button>
+        <button class="category-filter" data-category="Ruang &amp; gaya">Ruang &amp; gaya</button>
+        <button class="category-filter" data-category="Perawatan">Perawatan</button>
+        <button class="category-filter" data-category="Pencahayaan">Pencahayaan</button>
+      </div>
+
+      <div class="journal-grid" id="journalGrid">
+        <article class="journal-card" data-category="Ruang &amp; gaya">
           <a class="journal-card-visual" href="/blog/ruangan-lembut-hunian-modern" aria-label="Baca Ruangan Lembut untuk Hunian Modern">
             <img src="/assets/projects/ruang-keluarga-hangat.png" alt="Visual inspirasi ruang keluarga bernuansa hangat, bukan dokumentasi proyek ADAS" loading="lazy">
             <span>VISUAL INSPIRASI</span>
@@ -29,7 +52,7 @@
             <a class="journal-read" href="/blog/ruangan-lembut-hunian-modern">Baca artikel <span>→</span></a>
           </div>
         </article>
-        <article class="journal-card">
+        <article class="journal-card" data-category="Panduan material">
           <a class="journal-card-visual" href="/blog/memilih-material-tahan-lama" aria-label="Baca Memilih Material Tahan Lama">
             <img src="/assets/projects/kitchen-set-counter-worktop-view.png" alt="Visual inspirasi permukaan dan material dapur, bukan dokumentasi proyek ADAS" loading="lazy">
             <span>VISUAL INSPIRASI</span>
@@ -41,7 +64,7 @@
             <a class="journal-read" href="/blog/memilih-material-tahan-lama">Baca artikel <span>→</span></a>
           </div>
         </article>
-        <article class="journal-card">
+        <article class="journal-card" data-category="Tata ruang">
           <a class="journal-card-visual" href="/blog/tata-ruang-yang-nyaman" aria-label="Baca Menyusun Tata Ruang yang Nyaman">
             <img src="/assets/projects/ruang-keluarga-dapur-terbuka.png" alt="Visual inspirasi ruang keluarga dengan sirkulasi terbuka, bukan dokumentasi proyek ADAS" loading="lazy">
             <span>VISUAL INSPIRASI</span>
@@ -53,10 +76,60 @@
             <a class="journal-read" href="/blog/tata-ruang-yang-nyaman">Baca artikel <span>→</span></a>
           </div>
         </article>
+        <article class="journal-card" data-category="Perawatan">
+          <a class="journal-card-visual" href="/blog/tips-perawatan-mebel-kayu" aria-label="Baca Tips Perawatan Mebel Kayu di Rumah">
+            <img src="/assets/projects/wardrobe-dual-volume.jpeg" alt="Visual inspirasi wardrobe kayu, bukan dokumentasi proyek ADAS" loading="lazy">
+            <span>VISUAL INSPIRASI</span>
+          </a>
+          <div class="journal-card-body">
+            <div class="journal-meta"><span>Perawatan</span><span>15 Des 2026 · 4 menit</span></div>
+            <h2><a href="/blog/tips-perawatan-mebel-kayu">Tips Perawatan Mebel Kayu di Rumah</a></h2>
+            <p>Panduan praktis merawat furnitur kayu agar awet dan tahan lama, mulai dari pembersihan, perlindungan permukaan, hingga pengaturan kelembapan.</p>
+            <a class="journal-read" href="/blog/tips-perawatan-mebel-kayu">Baca artikel <span>→</span></a>
+          </div>
+        </article>
+        <article class="journal-card" data-category="Pencahayaan">
+          <a class="journal-card-visual" href="/blog/pencahayaan-interior-untuk-setiap-ruang" aria-label="Baca Pencahayaan Interior yang Tepat untuk Setiap Ruang">
+            <img src="/assets/projects/kitchen-island-modern.jpeg" alt="Visual inspirasi pencahayaan dapur modern, bukan dokumentasi proyek ADAS" loading="lazy">
+            <span>VISUAL INSPIRASI</span>
+          </a>
+          <div class="journal-card-body">
+            <div class="journal-meta"><span>Pencahayaan</span><span>5 Jan 2027 · 4 menit</span></div>
+            <h2><a href="/blog/pencahayaan-interior-untuk-setiap-ruang">Pencahayaan Interior yang Tepat untuk Setiap Ruang</a></h2>
+            <p>Kombinasikan tiga lapis cahaya — umum, tugas, dan aksen — untuk suasana yang nyaman dan mendukung aktivitas penghuni.</p>
+            <a class="journal-read" href="/blog/pencahayaan-interior-untuk-setiap-ruang">Baca artikel <span>→</span></a>
+          </div>
+        </article>
+        <article class="journal-card" data-category="Tata ruang">
+          <a class="journal-card-visual" href="/blog/tata-ruang-kamar-tidur-nyaman" aria-label="Baca Tata Ruang Kamar Tidur untuk Tidur Nyaman">
+            <img src="/assets/projects/master-bedroom-custom.jpeg" alt="Visual inspirasi kamar tidur dengan furnitur custom, bukan dokumentasi proyek ADAS" loading="lazy">
+            <span>VISUAL INSPIRASI</span>
+          </a>
+          <div class="journal-card-body">
+            <div class="journal-meta"><span>Tata ruang</span><span>12 Jan 2027 · 5 menit</span></div>
+            <h2><a href="/blog/tata-ruang-kamar-tidur-nyaman">Tata Ruang Kamar Tidur untuk Tidur Nyaman</a></h2>
+            <p>Penyusunan tempat tidur, sirkulasi, penyimpanan, dan pencahayaan yang mendukung kualitas istirahat harian.</p>
+            <a class="journal-read" href="/blog/tata-ruang-kamar-tidur-nyaman">Baca artikel <span>→</span></a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
   <footer data-site-footer></footer>
   <script src="/script.js"></script>
+  <script>
+    const filters = document.querySelectorAll('.category-filter');
+    const cards = document.querySelectorAll('.journal-card');
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        const cat = button.dataset.category;
+        cards.forEach(card => {
+          card.style.display = (cat === 'Semua' || card.dataset.category === cat) ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
