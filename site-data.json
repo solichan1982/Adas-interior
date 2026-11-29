@@ -1,0 +1,29 @@
+{
+  "brand": "ADAS Interior",
+  "tagline": "Design · Plan · Build",
+  "whatsapp": "6289663363038",
+  "whatsappDisplay": "089663363038",
+  "facebook": "https://web.facebook.com/profile.php?id=61589252511729",
+  "youtube": "http://www.youtube.com/@adasinterior",
+  "instagram": "https://www.instagram.com/adasinterior?hvrq=bm94MXNzd3ZxeWN6",
+  "youtubeHandle": "@adasinterior",
+  "instagramHandle": "@adasinterior",
+  "domain": "[DOMAIN FINAL]",
+  "email": "[ISI EMAIL]",
+  "officeHours": "[ISI JAM KERJA]",
+  "locations": {
+    "bogor": {
+      "label": "Kantor Pusat (Bogor)",
+      "address": "Tlajung Udik, Gunung Putri, Bogor Regency, West Java",
+      "map": "https://maps.app.goo.gl/xBhxARken6JHw8E18?g_st=awb",
+      "postalCode": null
+    },
+    "purbalingga": {
+      "label": "Cabang (Purbalingga)",
+      "address": "Wirasana, Purbalingga, Purbalingga Regency, Central Java 53318",
+      "map": "https://maps.app.goo.gl/6R3gN7paXvKD9NK49?g_st=awb",
+      "postalCode": "53318"
+    }
+  },
+  "serviceAreas": ["Bogor", "Jakarta", "Tangerang", "Bekasi", "Purwokerto", "Purbalingga"]
+}

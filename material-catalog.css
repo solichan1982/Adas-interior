@@ -1,0 +1,32 @@
+.material-card-image {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: #eee;
+  border: 1px solid var(--line);
+}
+
+#materialGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#materialGrid .page-card h2 {
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  #materialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #materialGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .material-card-image {
+    height: 220px;
+  }
+}

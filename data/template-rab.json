@@ -1,0 +1,654 @@
+{
+  "source": {
+    "file": "Ahsp 2024.xlsx",
+    "path": "data/sumber/Ahsp 2024.xlsx"
+  },
+  "sheets": [
+    {
+      "nama": "AHSP2016",
+      "fungsi": "Analisis harga satuan pekerjaan: komponen upah, bahan, alat, overhead dan harga hasil.",
+      "headerRow": 21,
+      "kolom": [
+        {
+          "column": "G",
+          "name": "No."
+        },
+        {
+          "column": "I",
+          "name": "Uraian"
+        },
+        {
+          "column": "L",
+          "name": "Kode"
+        },
+        {
+          "column": "M",
+          "name": "Satuan"
+        },
+        {
+          "column": "N",
+          "name": "Koefisien"
+        },
+        {
+          "column": "O",
+          "name": "Harga Satuan"
+        },
+        {
+          "column": "P",
+          "name": "Jumlah Harga"
+        }
+      ],
+      "contohBaris": [
+        {
+          "code": "AHSP A.2.2.1.2",
+          "uraian": "Pagar Sementara Dari Seng Gelombang Tinggi 2 Meter (K3)",
+          "satuan": "m2",
+          "hargaSatuanExcel": 466839,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "AHSP2016",
+            "row": 17
+          }
+        },
+        {
+          "code": "AHSP A.2.2.1.4",
+          "uraian": "Pengukuran dan Pemasangan Bouwplank",
+          "satuan": "m1",
+          "hargaSatuanExcel": 122047,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "AHSP2016",
+            "row": 50
+          }
+        },
+        {
+          "code": "AHSP A.2.2.1.9",
+          "uraian": "Pembersihan Lapangan dan Perataan",
+          "satuan": "m2",
+          "hargaSatuanExcel": 18876,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "AHSP2016",
+            "row": 81
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "AHSP2016"
+      }
+    },
+    {
+      "nama": "Bahan",
+      "fungsi": "Daftar harga dasar bahan; kolom O memuat harga dasar, Q tambahan 5%, dan J harga setelah tambahan.",
+      "headerRow": 6,
+      "kolom": [
+        {
+          "column": "C",
+          "name": "No."
+        },
+        {
+          "column": "E",
+          "name": "Tenaga Kerja (header workbook)"
+        },
+        {
+          "column": "I",
+          "name": "Satuan"
+        },
+        {
+          "column": "J",
+          "name": "Harga Satuan"
+        },
+        {
+          "column": "K",
+          "name": "Keterangan"
+        },
+        {
+          "column": "O",
+          "name": "Harga dasar"
+        },
+        {
+          "column": "Q",
+          "name": "Tambahan"
+        }
+      ],
+      "contohBaris": [
+        {
+          "nama": "Air",
+          "satuan": "Liter",
+          "hargaDasar": 65.0,
+          "hargaSatuan": 68.25,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "Bahan",
+            "row": 9
+          }
+        },
+        {
+          "nama": "Alluminium Foil DS",
+          "satuan": "m2",
+          "hargaDasar": 16000.0,
+          "hargaSatuan": 16800,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "Bahan",
+            "row": 10
+          }
+        },
+        {
+          "nama": "Atap Aspal Bitumen CT3",
+          "satuan": "Lembar",
+          "hargaDasar": 172000.0,
+          "hargaSatuan": 180600,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "Bahan",
+            "row": 11
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan"
+      }
+    },
+    {
+      "nama": "Upah",
+      "fungsi": "Daftar upah kerja dengan kode, satuan OH, tarif per jam dan per hari.",
+      "headerRow": 5,
+      "kolom": [
+        {
+          "column": "C",
+          "name": "No."
+        },
+        {
+          "column": "E",
+          "name": "Tenaga Kerja"
+        },
+        {
+          "column": "I",
+          "name": "Kode"
+        },
+        {
+          "column": "J",
+          "name": "Satuan"
+        },
+        {
+          "column": "K",
+          "name": "Harga per jam"
+        },
+        {
+          "column": "L",
+          "name": "Harga per hari"
+        }
+      ],
+      "contohBaris": [
+        {
+          "nama": "Pekerja",
+          "kode": "L.01",
+          "hargaPerJam": 13000,
+          "hargaPerHari": 104400,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "Upah",
+            "row": 8
+          }
+        },
+        {
+          "nama": "Tukang",
+          "kode": "L.02",
+          "hargaPerJam": 14700,
+          "hargaPerHari": 117600,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "Upah",
+            "row": 9
+          }
+        },
+        {
+          "nama": "Tukang Gali",
+          "kode": "L.02",
+          "hargaPerJam": 13000,
+          "hargaPerHari": 104400,
+          "source": {
+            "file": "Ahsp 2024.xlsx",
+            "sheet": "Upah",
+            "row": 10
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah"
+      }
+    },
+    {
+      "nama": "RAB",
+      "fungsi": "Contoh RAB berisi info proyek, rincian pekerjaan, volume, harga satuan, jumlah, bobot dan subtotal.",
+      "headerRow": 6,
+      "kolom": [
+        {
+          "column": "A",
+          "name": "No./Divisi"
+        },
+        {
+          "column": "C",
+          "name": "Uraian Pekerjaan"
+        },
+        {
+          "column": "D",
+          "name": "Satuan"
+        },
+        {
+          "column": "E",
+          "name": "Volume"
+        },
+        {
+          "column": "F",
+          "name": "Harga Satuan"
+        },
+        {
+          "column": "G",
+          "name": "Jumlah Harga"
+        },
+        {
+          "column": "H",
+          "name": "Bobot %"
+        }
+      ],
+      "contohBaris": [
+        {
+          "row": 11,
+          "values": {
+            "no": 1.0,
+            "uraian": "Sondir ( penegecekan kualitas tanah )",
+            "satuan": "ttk",
+            "volume": 1.0,
+            "hargaSatuan": 2000000.0,
+            "jumlahHarga": 2000000
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "no": 1.0,
+            "uraian": "Bouplang",
+            "satuan": "m¹",
+            "volume": 1.0,
+            "hargaSatuan": 122047,
+            "jumlahHarga": 122047
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "no": 2.0,
+            "uraian": "Pek. Galian Tanah sedalam 1 m",
+            "satuan": "m²",
+            "volume": 1.0,
+            "hargaSatuan": 89826,
+            "jumlahHarga": 89826
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "RAB"
+      }
+    },
+    {
+      "nama": "Sheet3",
+      "fungsi": "Lembar tanpa judul/kolom header jelas; mengandung hitungan harga per unit dengan formula H/I.",
+      "headerRow": null,
+      "kolom": [
+        {
+          "column": "H",
+          "name": "Nilai (header tidak tercantum)"
+        },
+        {
+          "column": "I",
+          "name": "Pembagi/kuantitas (header tidak tercantum)"
+        },
+        {
+          "column": "K",
+          "name": "Hasil formula H/I"
+        }
+      ],
+      "contohBaris": [
+        {
+          "row": 7,
+          "values": {
+            "nilai": 136000.0,
+            "pembagi": 12.0,
+            "hasil": 11333.33333
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "nilai": 60000.0,
+            "pembagi": 12.0,
+            "hasil": 5000
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "nilai": 150000.0,
+            "pembagi": 3.0,
+            "hasil": 50000
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Sheet3"
+      }
+    },
+    {
+      "nama": "REKAPITULASI",
+      "fungsi": "Rekap per divisi yang mereferensikan uraian dan jumlah dari sheet RAB.",
+      "headerRow": 9,
+      "kolom": [
+        {
+          "column": "A",
+          "name": "No./Divisi"
+        },
+        {
+          "column": "C",
+          "name": "Uraian Pekerjaan"
+        },
+        {
+          "column": "D",
+          "name": "Jumlah Harga"
+        }
+      ],
+      "contohBaris": [
+        {
+          "row": 11,
+          "values": {
+            "divisi": "A",
+            "uraian": "PENGUKURAN LOKASI",
+            "jumlahHarga": 2000000
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "divisi": "B",
+            "uraian": "PEKERJAAN PONDASI"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "divisi": "C",
+            "uraian": "PEKEERJAAN BETON m3"
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "REKAPITULASI"
+      }
+    },
+    {
+      "nama": "RAP",
+      "fungsi": "Template Rencana Anggaran Pekerjaan; bagian baris rincian belum terisi pada workbook.",
+      "headerRow": 8,
+      "kolom": [
+        {
+          "column": "A",
+          "name": "No."
+        },
+        {
+          "column": "C",
+          "name": "Uraian Pekerjaan"
+        },
+        {
+          "column": "D",
+          "name": "Quantity"
+        },
+        {
+          "column": "E",
+          "name": "Volume"
+        },
+        {
+          "column": "F",
+          "name": "Harga Satuan"
+        },
+        {
+          "column": "G",
+          "name": "Jumlah Harga"
+        },
+        {
+          "column": "H",
+          "name": "Bobot %"
+        }
+      ],
+      "contohBaris": [],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "RAP"
+      }
+    },
+    {
+      "nama": "Time Schedule",
+      "fungsi": "Template jadwal pekerjaan rumah satu lantai, dengan rentang Bulan 1 sampai Bulan 12.",
+      "headerRow": 8,
+      "kolom": [
+        {
+          "column": "A",
+          "name": "No."
+        },
+        {
+          "column": "C",
+          "name": "Uraian Pekerjaan"
+        },
+        {
+          "column": "D",
+          "name": "Satuan"
+        },
+        {
+          "column": "E",
+          "name": "Volume"
+        },
+        {
+          "column": "F",
+          "name": "Bobot %"
+        },
+        {
+          "column": "G",
+          "name": "Durasi"
+        },
+        {
+          "column": "H:S",
+          "name": "Bulan 1-12"
+        }
+      ],
+      "contohBaris": [],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Time Schedule"
+      }
+    },
+    {
+      "nama": "Daftar Besi Beton Ulir",
+      "fungsi": "Tabel referensi geometri, luas penampang, parameter dan berat jenis baja/besi ulir.",
+      "headerRow": 5,
+      "kolom": [
+        {
+          "column": "B",
+          "name": "Ukuran Besi"
+        },
+        {
+          "column": "C",
+          "name": "Kode No."
+        },
+        {
+          "column": "D",
+          "name": "Diameter nominal (mm)"
+        },
+        {
+          "column": "E",
+          "name": "Luas penampang (mm2)"
+        },
+        {
+          "column": "F:G",
+          "name": "Diameter (cm/m)"
+        },
+        {
+          "column": "H:I",
+          "name": "Luas penampang (cm2/m2)"
+        },
+        {
+          "column": "J:K",
+          "name": "Parameter nominal (cm/m)"
+        },
+        {
+          "column": "L",
+          "name": "Berat jenis (kg/m3)"
+        }
+      ],
+      "contohBaris": [
+        {
+          "row": 7,
+          "values": {
+            "B": 6.0,
+            "C": 6,
+            "D": 6,
+            "E": 28.27433388,
+            "F": 0.6,
+            "G": 0.006,
+            "H": 0.2827433388,
+            "I": 2.827433388e-05,
+            "J": 2,
+            "K": 0.01884955592,
+            "L": 7850.0
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "B": 8.0,
+            "C": 8,
+            "D": 8,
+            "E": 50.26548246,
+            "F": 0.8,
+            "G": 0.008,
+            "H": 0.5026548246,
+            "I": 5.026548246e-05,
+            "J": 3,
+            "K": 0.02513274123,
+            "L": 7850.0
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "B": 10.0,
+            "C": 10,
+            "D": 10,
+            "E": 78.53981634,
+            "F": 1,
+            "G": 0.01,
+            "H": 0.7853981634,
+            "I": 7.853981634e-05,
+            "J": 3,
+            "K": 0.03141592654,
+            "L": 7850.0
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Daftar Besi Beton Ulir"
+      }
+    },
+    {
+      "nama": "Daftar Besi Beton Polos",
+      "fungsi": "Tabel referensi geometri dan berat jenis untuk penampang persegi serta batang bulat.",
+      "headerRow": 7,
+      "kolom": [
+        {
+          "column": "C",
+          "name": "Ukuran/diameter mm"
+        },
+        {
+          "column": "D:E",
+          "name": "Luas penampang batang persegi"
+        },
+        {
+          "column": "F:G",
+          "name": "Berat jenis/berat kg/m"
+        },
+        {
+          "column": "H:I",
+          "name": "Luas penampang batang bulat"
+        },
+        {
+          "column": "J:K",
+          "name": "Berat jenis/berat kg/m"
+        }
+      ],
+      "contohBaris": [
+        {
+          "row": 8,
+          "values": {
+            "C": 5.0,
+            "D": 0.25,
+            "E": 25,
+            "F": 7850.0,
+            "G": 0.19625,
+            "H": 0.1963495408,
+            "I": 19.63495408,
+            "J": 7850.0,
+            "K": 0.1541343896
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "C": 6,
+            "D": 0.36,
+            "E": 36,
+            "F": 7850.0,
+            "G": 0.2826,
+            "H": 0.2827433388,
+            "I": 28.27433388,
+            "J": 7850.0,
+            "K": 0.221953521
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "C": 7,
+            "D": 0.49,
+            "E": 49,
+            "F": 7850.0,
+            "G": 0.38465,
+            "H": 0.3848451001,
+            "I": 38.48451001,
+            "J": 7850.0,
+            "K": 0.3021034036
+          }
+        }
+      ],
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Daftar Besi Beton Polos"
+      }
+    }
+  ],
+  "templateSections": [
+    "Kop dan identitas proyek (field Nama, Lokasi, Proyek di RAB/REKAPITULASI/RAP/Time Schedule)",
+    "Rekapitulasi",
+    "RAB",
+    "AHSP",
+    "Harga dasar bahan dan upah",
+    "RAP",
+    "Time Schedule",
+    "Tabel referensi besi beton ulir dan polos"
+  ]
+}

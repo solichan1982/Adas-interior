@@ -1,0 +1,3574 @@
+{
+  "source": {
+    "file": "Ahsp 2024.xlsx"
+  },
+  "wilayah": null,
+  "catatanWilayah": "Wilayah harga tidak dicantumkan dalam workbook.",
+  "tanggalHarga": null,
+  "bahan": [
+    {
+      "id": "bahan-0009",
+      "nama": "Air",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 65.0,
+      "tambahan": 3.25,
+      "hargaSatuan": 68.25,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O9*5%",
+        "hargaSatuan": "=Q9+O9"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 9
+      }
+    },
+    {
+      "id": "bahan-0010",
+      "nama": "Alluminium Foil DS",
+      "kode": null,
+      "satuan": "m2",
+      "hargaDasar": 16000.0,
+      "tambahan": 800,
+      "hargaSatuan": 16800,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O10*5%",
+        "hargaSatuan": "=Q10+O10"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 10
+      }
+    },
+    {
+      "id": "bahan-0011",
+      "nama": "Atap Aspal Bitumen CT3",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 172000.0,
+      "tambahan": 8600,
+      "hargaSatuan": 180600,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O11*5%",
+        "hargaSatuan": "=Q11+O11"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 11
+      }
+    },
+    {
+      "id": "bahan-0012",
+      "nama": "Underlayment Anti Bocor Atap",
+      "kode": null,
+      "satuan": "m2",
+      "hargaDasar": 64000.0,
+      "tambahan": 3200,
+      "hargaSatuan": 67200,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O12*5%",
+        "hargaSatuan": "=Q12+O12"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 12
+      }
+    },
+    {
+      "id": "bahan-0013",
+      "nama": "Bambu",
+      "kode": null,
+      "satuan": "Batang",
+      "hargaDasar": 123000.0,
+      "tambahan": 6150,
+      "hargaSatuan": 129150,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O13*5%",
+        "hargaSatuan": "=Q13+O13"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 13
+      }
+    },
+    {
+      "id": "bahan-0014",
+      "nama": "Batu Bata",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 700.0,
+      "tambahan": 35,
+      "hargaSatuan": 735,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O14*5%",
+        "hargaSatuan": "=Q14+O14"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 14
+      }
+    },
+    {
+      "id": "bahan-0015",
+      "nama": "Bata Ringan Tebal 7.5 cm",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 9000.0,
+      "tambahan": 450,
+      "hargaSatuan": 9450,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O15*5%",
+        "hargaSatuan": "=Q15+O15"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 15
+      }
+    },
+    {
+      "id": "bahan-0016",
+      "nama": "Bata Ringan Tebal 10 cm",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 12000.0,
+      "tambahan": 600,
+      "hargaSatuan": 12600,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O16*5%",
+        "hargaSatuan": "=Q16+O16"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 16
+      }
+    },
+    {
+      "id": "bahan-0017",
+      "nama": "Batu Kali / Batu Belah (Sungai / Gunung)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 185000.0,
+      "tambahan": 9250,
+      "hargaSatuan": 194250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O17*5%",
+        "hargaSatuan": "=Q17+O17"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 17
+      }
+    },
+    {
+      "id": "bahan-0018",
+      "nama": "Batang Kelapa",
+      "kode": null,
+      "satuan": "Batang",
+      "hargaDasar": 307500.0,
+      "tambahan": 15375,
+      "hargaSatuan": 322875,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O18*5%",
+        "hargaSatuan": "=Q18+O18"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 18
+      }
+    },
+    {
+      "id": "bahan-0019",
+      "nama": "Batu pecah 2-3 cm (1350 Kg/m3)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 330000.0,
+      "tambahan": 16500,
+      "hargaSatuan": 346500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O19*5%",
+        "hargaSatuan": "=Q19+O19"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 19
+      }
+    },
+    {
+      "id": "bahan-0020",
+      "nama": "Batu pecah 2-3 cm",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 244.44444444444446,
+      "tambahan": 12.22222222,
+      "hargaSatuan": 256.6666667,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O20*5%",
+        "hargaSatuan": "=Q20+O20"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 20
+      }
+    },
+    {
+      "id": "bahan-0021",
+      "nama": "Batu Granit",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 16000.0,
+      "tambahan": 800,
+      "hargaSatuan": 16800,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O21*5%",
+        "hargaSatuan": "=Q21+O21"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 21
+      }
+    },
+    {
+      "id": "bahan-0022",
+      "nama": "Batu Tempel",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 16500.0,
+      "tambahan": 825,
+      "hargaSatuan": 17325,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O22*5%",
+        "hargaSatuan": "=Q22+O22"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 22
+      }
+    },
+    {
+      "id": "bahan-0023",
+      "nama": "Baut Kap Ø 1/2 - 8",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 5535.0,
+      "tambahan": 276.75,
+      "hargaSatuan": 5811.75,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O23*5%",
+        "hargaSatuan": "=Q23+O23"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 23
+      }
+    },
+    {
+      "id": "bahan-0024",
+      "nama": "Bensin (Industri)",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 12300.0,
+      "tambahan": 615,
+      "hargaSatuan": 12915,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O24*5%",
+        "hargaSatuan": "=Q24+O24"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 24
+      }
+    },
+    {
+      "id": "bahan-0025",
+      "nama": "Besi Beton Polos",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 12000.0,
+      "tambahan": 600,
+      "hargaSatuan": 12600,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O25*5%",
+        "hargaSatuan": "=Q25+O25"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 25
+      }
+    },
+    {
+      "id": "bahan-0026",
+      "nama": "Besi Beton Ulir",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 14000.0,
+      "tambahan": 700,
+      "hargaSatuan": 14700,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O26*5%",
+        "hargaSatuan": "=Q26+O26"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 26
+      }
+    },
+    {
+      "id": "bahan-0027",
+      "nama": "Besi Hollow 40.40.2 mm",
+      "kode": null,
+      "satuan": "m",
+      "hargaDasar": 22000.0,
+      "tambahan": 1100,
+      "hargaSatuan": 23100,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O27*5%",
+        "hargaSatuan": "=Q27+O27"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 27
+      }
+    },
+    {
+      "id": "bahan-0028",
+      "nama": "Besi Profil",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 16700.0,
+      "tambahan": 835,
+      "hargaSatuan": 17535,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O28*5%",
+        "hargaSatuan": "=Q28+O28"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 28
+      }
+    },
+    {
+      "id": "bahan-0029",
+      "nama": "Besi Siku L 30.30.3",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 12500.0,
+      "tambahan": 625,
+      "hargaSatuan": 13125,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O29*5%",
+        "hargaSatuan": "=Q29+O29"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 29
+      }
+    },
+    {
+      "id": "bahan-0030",
+      "nama": "Beton Rooster / Kerawang",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 4000.0,
+      "tambahan": 200,
+      "hargaSatuan": 4200,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O30*5%",
+        "hargaSatuan": "=Q30+O30"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 30
+      }
+    },
+    {
+      "id": "bahan-0031",
+      "nama": "Bubungan Atap Aspal Bitumen",
+      "kode": null,
+      "satuan": "M'",
+      "hargaDasar": 51950.0,
+      "tambahan": 2597.5,
+      "hargaSatuan": 54547.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O31*5%",
+        "hargaSatuan": "=Q31+O31"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 31
+      }
+    },
+    {
+      "id": "bahan-0032",
+      "nama": "Cat Dasar",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 28000.0,
+      "tambahan": 1400,
+      "hargaSatuan": 29400,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O32*5%",
+        "hargaSatuan": "=Q32+O32"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 32
+      }
+    },
+    {
+      "id": "bahan-0033",
+      "nama": "Cat Kayu Mengkilat",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 71340.0,
+      "tambahan": 3567,
+      "hargaSatuan": 74907,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O33*5%",
+        "hargaSatuan": "=Q33+O33"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 33
+      }
+    },
+    {
+      "id": "bahan-0034",
+      "nama": "Cat Menie",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 30750.0,
+      "tambahan": 1537.5,
+      "hargaSatuan": 32287.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O34*5%",
+        "hargaSatuan": "=Q34+O34"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 34
+      }
+    },
+    {
+      "id": "bahan-0035",
+      "nama": "Cat Penutup Exterior Setara Jotun",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 35000.0,
+      "tambahan": 1750,
+      "hargaSatuan": 36750,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O35*5%",
+        "hargaSatuan": "=Q35+O35"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 35
+      }
+    },
+    {
+      "id": "bahan-0036",
+      "nama": "Cat Penutup Interior Setara Jotun",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 65000.0,
+      "tambahan": 3250,
+      "hargaSatuan": 68250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O36*5%",
+        "hargaSatuan": "=Q36+O36"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 36
+      }
+    },
+    {
+      "id": "bahan-0037",
+      "nama": "Dempul",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 30750.0,
+      "tambahan": 1537.5,
+      "hargaSatuan": 32287.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O37*5%",
+        "hargaSatuan": "=Q37+O37"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 37
+      }
+    },
+    {
+      "id": "bahan-0038",
+      "nama": "Floor Drain Setara Toto",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 280000.0,
+      "tambahan": 14000,
+      "hargaSatuan": 294000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O38*5%",
+        "hargaSatuan": "=Q38+O38"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 38
+      }
+    },
+    {
+      "id": "bahan-0039",
+      "nama": "Gypsum ( 120 x 240 cm )",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 116850.0,
+      "tambahan": 5842.5,
+      "hargaSatuan": 122692.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O39*5%",
+        "hargaSatuan": "=Q39+O39"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 39
+      }
+    },
+    {
+      "id": "bahan-0040",
+      "nama": "Gravel",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 160000.0,
+      "tambahan": 8000,
+      "hargaSatuan": 168000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O40*5%",
+        "hargaSatuan": "=Q40+O40"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 40
+      }
+    },
+    {
+      "id": "bahan-0041",
+      "nama": "Granit Uk. 60 x 60 cm Polished",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 86400.0,
+      "tambahan": 4320,
+      "hargaSatuan": 90720,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O41*5%",
+        "hargaSatuan": "=Q41+O41"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 41
+      }
+    },
+    {
+      "id": "bahan-0042",
+      "nama": "Granit Uk. 60 x 60 cm Unpolished",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 115200.0,
+      "tambahan": 5760,
+      "hargaSatuan": 120960,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O42*5%",
+        "hargaSatuan": "=Q42+O42"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 42
+      }
+    },
+    {
+      "id": "bahan-0043",
+      "nama": "Granit Uk. 40 x 40 cm",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 56000.0,
+      "tambahan": 2800,
+      "hargaSatuan": 58800,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O43*5%",
+        "hargaSatuan": "=Q43+O43"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 43
+      }
+    },
+    {
+      "id": "bahan-0044",
+      "nama": "Granit Uk. 60 x 120 cm",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 380000.0,
+      "tambahan": 19000,
+      "hargaSatuan": 399000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O44*5%",
+        "hargaSatuan": "=Q44+O44"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 44
+      }
+    },
+    {
+      "id": "bahan-0045",
+      "nama": "I j u k",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 12300.0,
+      "tambahan": 615,
+      "hargaSatuan": 12915,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O45*5%",
+        "hargaSatuan": "=Q45+O45"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 45
+      }
+    },
+    {
+      "id": "bahan-0046",
+      "nama": "I j u k",
+      "kode": null,
+      "satuan": "m3",
+      "hargaDasar": 400000.0,
+      "tambahan": 20000,
+      "hargaSatuan": 420000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O46*5%",
+        "hargaSatuan": "=Q46+O46"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 46
+      }
+    },
+    {
+      "id": "bahan-0047",
+      "nama": "Kawat Beton",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 22000.0,
+      "tambahan": 1100,
+      "hargaSatuan": 23100,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O47*5%",
+        "hargaSatuan": "=Q47+O47"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 47
+      }
+    },
+    {
+      "id": "bahan-0048",
+      "nama": "Kawat Las",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 18700.0,
+      "tambahan": 935,
+      "hargaSatuan": 19635,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O48*5%",
+        "hargaSatuan": "=Q48+O48"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 48
+      }
+    },
+    {
+      "id": "bahan-0049",
+      "nama": "Kayu Kelas I (Seumantok/Ulin/dll)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 6765000.0,
+      "tambahan": 338250,
+      "hargaSatuan": 7103250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O49*5%",
+        "hargaSatuan": "=Q49+O49"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 49
+      }
+    },
+    {
+      "id": "bahan-0050",
+      "nama": "Kayu Kelas II (Kamper/Kruing/dll)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 5500000.0,
+      "tambahan": 275000,
+      "hargaSatuan": 5775000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O50*5%",
+        "hargaSatuan": "=Q50+O50"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 50
+      }
+    },
+    {
+      "id": "bahan-0051",
+      "nama": "Kayu Kelas III (Borneo/dll)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 4500000.0,
+      "tambahan": 225000,
+      "hargaSatuan": 4725000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O51*5%",
+        "hargaSatuan": "=Q51+O51"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 51
+      }
+    },
+    {
+      "id": "bahan-0052",
+      "nama": "Kayu Kelas IV (Sengon/dll)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 3500000.0,
+      "tambahan": 175000,
+      "hargaSatuan": 3675000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O52*5%",
+        "hargaSatuan": "=Q52+O52"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 52
+      }
+    },
+    {
+      "id": "bahan-0053",
+      "nama": "Kayu Dolken Ø 8-10/400 cm",
+      "kode": null,
+      "satuan": "Batang",
+      "hargaDasar": 17000.0,
+      "tambahan": 850,
+      "hargaSatuan": 17850,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O53*5%",
+        "hargaSatuan": "=Q53+O53"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 53
+      }
+    },
+    {
+      "id": "bahan-0054",
+      "nama": "Kayu 5 x 7, Kayu Kelas II",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 6765000.0,
+      "tambahan": 338250,
+      "hargaSatuan": 7103250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O54*5%",
+        "hargaSatuan": "=Q54+O54"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 54
+      }
+    },
+    {
+      "id": "bahan-0055",
+      "nama": "Kayu Reng, Kayu Kelas II",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 6765000.0,
+      "tambahan": 338250,
+      "hargaSatuan": 7103250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O55*5%",
+        "hargaSatuan": "=Q55+O55"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 55
+      }
+    },
+    {
+      "id": "bahan-0056",
+      "nama": "Keramik Uk. 20 x 20 cm (Polished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 2853.6,
+      "tambahan": 142.68,
+      "hargaSatuan": 2996.28,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O56*5%",
+        "hargaSatuan": "=Q56+O56"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 56
+      }
+    },
+    {
+      "id": "bahan-0057",
+      "nama": "Keramik Uk. 30 x 30 cm (Polished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 6641.999999999999,
+      "tambahan": 332.1,
+      "hargaSatuan": 6974.1,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O57*5%",
+        "hargaSatuan": "=Q57+O57"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 57
+      }
+    },
+    {
+      "id": "bahan-0058",
+      "nama": "Keramik Uk. 33 x 33 cm (Polished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 8036.820000000001,
+      "tambahan": 401.841,
+      "hargaSatuan": 8438.661,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O58*5%",
+        "hargaSatuan": "=Q58+O58"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 58
+      }
+    },
+    {
+      "id": "bahan-0059",
+      "nama": "Keramik Uk. 40 x 40 cm (Polished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 12792.0,
+      "tambahan": 639.6,
+      "hargaSatuan": 13431.6,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O59*5%",
+        "hargaSatuan": "=Q59+O59"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 59
+      }
+    },
+    {
+      "id": "bahan-0060",
+      "nama": "Keramik Uk. 20 x 20 cm (Unpolished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 3198.0,
+      "tambahan": 159.9,
+      "hargaSatuan": 3357.9,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O60*5%",
+        "hargaSatuan": "=Q60+O60"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 60
+      }
+    },
+    {
+      "id": "bahan-0061",
+      "nama": "Keramik Uk. 30 x 30 cm (Unpolished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 7195.499999999999,
+      "tambahan": 359.775,
+      "hargaSatuan": 7555.275,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O61*5%",
+        "hargaSatuan": "=Q61+O61"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 61
+      }
+    },
+    {
+      "id": "bahan-0062",
+      "nama": "Keramik Uk. 33 x 33 cm (Unpolished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 8706.555,
+      "tambahan": 435.32775,
+      "hargaSatuan": 9141.88275,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O62*5%",
+        "hargaSatuan": "=Q62+O62"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 62
+      }
+    },
+    {
+      "id": "bahan-0063",
+      "nama": "Keramik Uk. 40 x 40 cm (Unpolished)",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 12792.0,
+      "tambahan": 639.6,
+      "hargaSatuan": 13431.6,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O63*5%",
+        "hargaSatuan": "=Q63+O63"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 63
+      }
+    },
+    {
+      "id": "bahan-0064",
+      "nama": "Kerosen / Minyak Tanah (Industri)",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 15375.0,
+      "tambahan": 768.75,
+      "hargaSatuan": 16143.75,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O64*5%",
+        "hargaSatuan": "=Q64+O64"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 64
+      }
+    },
+    {
+      "id": "bahan-0065",
+      "nama": "Kerosen / Minyak Tanah (Subsidi)",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 11070.0,
+      "tambahan": 553.5,
+      "hargaSatuan": 11623.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O65*5%",
+        "hargaSatuan": "=Q65+O65"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 65
+      }
+    },
+    {
+      "id": "bahan-0066",
+      "nama": "Kertas Amplas",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 6150.0,
+      "tambahan": 307.5,
+      "hargaSatuan": 6457.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O66*5%",
+        "hargaSatuan": "=Q66+O66"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 66
+      }
+    },
+    {
+      "id": "bahan-0067",
+      "nama": "Kerikil (1350 kg/m3)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 217000.0,
+      "tambahan": 10850,
+      "hargaSatuan": 227850,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O67*5%",
+        "hargaSatuan": "=Q67+O67"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 67
+      }
+    },
+    {
+      "id": "bahan-0068",
+      "nama": "Kerikil",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 160.7407407,
+      "tambahan": 8.037037037,
+      "hargaSatuan": 168.7777778,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O68*5%",
+        "hargaSatuan": "=Q68+O68"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 68
+      }
+    },
+    {
+      "id": "bahan-0069",
+      "nama": "Kloset Duduk Keramik",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 3280000.0,
+      "tambahan": 164000,
+      "hargaSatuan": 3444000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O69*5%",
+        "hargaSatuan": "=Q69+O69"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 69
+      }
+    },
+    {
+      "id": "bahan-0070",
+      "nama": "Kloset Jongkok Keramik",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 860000.0,
+      "tambahan": 43000,
+      "hargaSatuan": 903000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O70*5%",
+        "hargaSatuan": "=Q70+O70"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 70
+      }
+    },
+    {
+      "id": "bahan-0071",
+      "nama": "Koral Beton",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 140000.0,
+      "tambahan": 7000,
+      "hargaSatuan": 147000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O71*5%",
+        "hargaSatuan": "=Q71+O71"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 71
+      }
+    },
+    {
+      "id": "bahan-0072",
+      "nama": "Kran Air Dia. 1/2\" - 3/4\"",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 512000.0,
+      "tambahan": 25600,
+      "hargaSatuan": 537600,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O72*5%",
+        "hargaSatuan": "=Q72+O72"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 72
+      }
+    },
+    {
+      "id": "bahan-0073",
+      "nama": "Minyak Cat",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 30000.0,
+      "tambahan": 1500,
+      "hargaSatuan": 31500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O73*5%",
+        "hargaSatuan": "=Q73+O73"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 73
+      }
+    },
+    {
+      "id": "bahan-0074",
+      "nama": "Minyak Bekesting",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 6500.0,
+      "tambahan": 325,
+      "hargaSatuan": 6825,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O74*5%",
+        "hargaSatuan": "=Q74+O74"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 74
+      }
+    },
+    {
+      "id": "bahan-0075",
+      "nama": "Minyak Pelumas",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 12400.0,
+      "tambahan": 620,
+      "hargaSatuan": 13020,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O75*5%",
+        "hargaSatuan": "=Q75+O75"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 75
+      }
+    },
+    {
+      "id": "bahan-0076",
+      "nama": "Mortar Siap Pakai (MSP)",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 6000.0,
+      "tambahan": 300,
+      "hargaSatuan": 6300,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O76*5%",
+        "hargaSatuan": "=Q76+O76"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 76
+      }
+    },
+    {
+      "id": "bahan-0077",
+      "nama": "Mortar Utama 380 ( 40 kg )",
+      "kode": null,
+      "satuan": "Zak",
+      "hargaDasar": 28000.0,
+      "tambahan": 1400,
+      "hargaSatuan": 29400,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O77*5%",
+        "hargaSatuan": "=Q77+O77"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 77
+      }
+    },
+    {
+      "id": "bahan-0078",
+      "nama": "Multipleks 3 mm",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 55350.0,
+      "tambahan": 2767.5,
+      "hargaSatuan": 58117.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O78*5%",
+        "hargaSatuan": "=Q78+O78"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 78
+      }
+    },
+    {
+      "id": "bahan-0079",
+      "nama": "Multipleks 4 mm",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 79950.0,
+      "tambahan": 3997.5,
+      "hargaSatuan": 83947.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O79*5%",
+        "hargaSatuan": "=Q79+O79"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 79
+      }
+    },
+    {
+      "id": "bahan-0080",
+      "nama": "Multipleks 6 mm",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 104550.0,
+      "tambahan": 5227.5,
+      "hargaSatuan": 109777.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O80*5%",
+        "hargaSatuan": "=Q80+O80"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 80
+      }
+    },
+    {
+      "id": "bahan-0081",
+      "nama": "Multipleks 9 mm",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 135000.0,
+      "tambahan": 6750,
+      "hargaSatuan": 141750,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O81*5%",
+        "hargaSatuan": "=Q81+O81"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 81
+      }
+    },
+    {
+      "id": "bahan-0082",
+      "nama": "Paku Tripleks",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 22140.0,
+      "tambahan": 1107,
+      "hargaSatuan": 23247,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O82*5%",
+        "hargaSatuan": "=Q82+O82"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 82
+      }
+    },
+    {
+      "id": "bahan-0083",
+      "nama": "Paku Beton 8\"",
+      "kode": null,
+      "satuan": "Kotak",
+      "hargaDasar": 18400.0,
+      "tambahan": 920,
+      "hargaSatuan": 19320,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O83*5%",
+        "hargaSatuan": "=Q83+O83"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 83
+      }
+    },
+    {
+      "id": "bahan-0084",
+      "nama": "Paku Beton 4\"",
+      "kode": null,
+      "satuan": "Kotak",
+      "hargaDasar": 24000.0,
+      "tambahan": 1200,
+      "hargaSatuan": 25200,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O84*5%",
+        "hargaSatuan": "=Q84+O84"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 84
+      }
+    },
+    {
+      "id": "bahan-0085",
+      "nama": "Paku 12 cm",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 150.0,
+      "tambahan": 7.5,
+      "hargaSatuan": 157.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O85*5%",
+        "hargaSatuan": "=Q85+O85"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 85
+      }
+    },
+    {
+      "id": "bahan-0086",
+      "nama": "Paku Kayu 2\" - 3\"",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 20000.0,
+      "tambahan": 1000,
+      "hargaSatuan": 21000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O86*5%",
+        "hargaSatuan": "=Q86+O86"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 86
+      }
+    },
+    {
+      "id": "bahan-0087",
+      "nama": "Paku Biasa 1/2\" - 1\"",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 20000.0,
+      "tambahan": 1000,
+      "hargaSatuan": 21000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O87*5%",
+        "hargaSatuan": "=Q87+O87"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 87
+      }
+    },
+    {
+      "id": "bahan-0088",
+      "nama": "Paku Biasa 5 cm - 10 cm",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 20000.0,
+      "tambahan": 1000,
+      "hargaSatuan": 21000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O88*5%",
+        "hargaSatuan": "=Q88+O88"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 88
+      }
+    },
+    {
+      "id": "bahan-0089",
+      "nama": "Paku Biasa 5 cm - 12 cm",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 20000.0,
+      "tambahan": 1000,
+      "hargaSatuan": 21000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O89*5%",
+        "hargaSatuan": "=Q89+O89"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 89
+      }
+    },
+    {
+      "id": "bahan-0090",
+      "nama": "Paku Kayu",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 20000.0,
+      "tambahan": 1000,
+      "hargaSatuan": 21000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O90*5%",
+        "hargaSatuan": "=Q90+O90"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 90
+      }
+    },
+    {
+      "id": "bahan-0091",
+      "nama": "Paku Reng",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 15498.0,
+      "tambahan": 774.9,
+      "hargaSatuan": 16272.9,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O91*5%",
+        "hargaSatuan": "=Q91+O91"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 91
+      }
+    },
+    {
+      "id": "bahan-0092",
+      "nama": "Paku Seng",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 18450.0,
+      "tambahan": 922.5,
+      "hargaSatuan": 19372.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O92*5%",
+        "hargaSatuan": "=Q92+O92"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 92
+      }
+    },
+    {
+      "id": "bahan-0093",
+      "nama": "Paku skrup 10 cm",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 35000.0,
+      "tambahan": 1750,
+      "hargaSatuan": 36750,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O93*5%",
+        "hargaSatuan": "=Q93+O93"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 93
+      }
+    },
+    {
+      "id": "bahan-0094",
+      "nama": "Papan Kayu Kelas I",
+      "kode": null,
+      "satuan": "m3",
+      "hargaDasar": 6400000.0,
+      "tambahan": 320000,
+      "hargaSatuan": 6720000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O94*5%",
+        "hargaSatuan": "=Q94+O94"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 94
+      }
+    },
+    {
+      "id": "bahan-0095",
+      "nama": "Papan Kayu Kelas II",
+      "kode": null,
+      "satuan": "m3",
+      "hargaDasar": 5500000.0,
+      "tambahan": 275000,
+      "hargaSatuan": 5775000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O95*5%",
+        "hargaSatuan": "=Q95+O95"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 95
+      }
+    },
+    {
+      "id": "bahan-0096",
+      "nama": "Papan Kayu Kelas III",
+      "kode": null,
+      "satuan": "m3",
+      "hargaDasar": 4000000.0,
+      "tambahan": 200000,
+      "hargaSatuan": 4200000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O96*5%",
+        "hargaSatuan": "=Q96+O96"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 96
+      }
+    },
+    {
+      "id": "bahan-0097",
+      "nama": "Papan Kayu Plafond Kelas II",
+      "kode": null,
+      "satuan": "m3",
+      "hargaDasar": 5640000.0,
+      "tambahan": 282000,
+      "hargaSatuan": 5922000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O97*5%",
+        "hargaSatuan": "=Q97+O97"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 97
+      }
+    },
+    {
+      "id": "bahan-0098",
+      "nama": "Pasir Batu (Sirtu)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 280000.0,
+      "tambahan": 14000,
+      "hargaSatuan": 294000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O98*5%",
+        "hargaSatuan": "=Q98+O98"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 98
+      }
+    },
+    {
+      "id": "bahan-0099",
+      "nama": "Pasir Beton (1400 kg/m3)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 217000.0,
+      "tambahan": 10850,
+      "hargaSatuan": 227850,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O99*5%",
+        "hargaSatuan": "=Q99+O99"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 99
+      }
+    },
+    {
+      "id": "bahan-0100",
+      "nama": "Pasir Beton",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 155,
+      "tambahan": 7.75,
+      "hargaSatuan": 162.75,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O100*5%",
+        "hargaSatuan": "=Q100+O100"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 100
+      }
+    },
+    {
+      "id": "bahan-0101",
+      "nama": "Pasir Pasang (1400 kg/m3)",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 217000.0,
+      "tambahan": 10850,
+      "hargaSatuan": 227850,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O101*5%",
+        "hargaSatuan": "=Q101+O101"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 101
+      }
+    },
+    {
+      "id": "bahan-0102",
+      "nama": "Pasir Pasang",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 155,
+      "tambahan": 7.75,
+      "hargaSatuan": 162.75,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O102*5%",
+        "hargaSatuan": "=Q102+O102"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 102
+      }
+    },
+    {
+      "id": "bahan-0103",
+      "nama": "Pasir Urug",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 124000.0,
+      "tambahan": 6200,
+      "hargaSatuan": 130200,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O103*5%",
+        "hargaSatuan": "=Q103+O103"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 103
+      }
+    },
+    {
+      "id": "bahan-0104",
+      "nama": "Paving Block",
+      "kode": null,
+      "satuan": "M2",
+      "hargaDasar": 98400.0,
+      "tambahan": 4920,
+      "hargaSatuan": 103320,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O104*5%",
+        "hargaSatuan": "=Q104+O104"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 104
+      }
+    },
+    {
+      "id": "bahan-0105",
+      "nama": "Penjaga Jarak Bekesting (Spacer)",
+      "kode": null,
+      "satuan": "bh",
+      "hargaDasar": 25000.0,
+      "tambahan": 1250,
+      "hargaSatuan": 26250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O105*5%",
+        "hargaSatuan": "=Q105+O105"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 105
+      }
+    },
+    {
+      "id": "bahan-0106",
+      "nama": "Pipa Leiding Ø 1\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 50225.0,
+      "tambahan": 2511.25,
+      "hargaSatuan": 52736.25,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O106*5%",
+        "hargaSatuan": "=Q106+O106"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 106
+      }
+    },
+    {
+      "id": "bahan-0107",
+      "nama": "Pipa Leiding Ø 3/4\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 38333.333333333336,
+      "tambahan": 1916.666667,
+      "hargaSatuan": 40250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O107*5%",
+        "hargaSatuan": "=Q107+O107"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 107
+      }
+    },
+    {
+      "id": "bahan-0108",
+      "nama": "Pipa Leiding Ø 1/2\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 30750.0,
+      "tambahan": 1537.5,
+      "hargaSatuan": 32287.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O108*5%",
+        "hargaSatuan": "=Q108+O108"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 108
+      }
+    },
+    {
+      "id": "bahan-0109",
+      "nama": "Pipa Leiding Ø 1 1/2\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 69700.0,
+      "tambahan": 3485,
+      "hargaSatuan": 73185,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O109*5%",
+        "hargaSatuan": "=Q109+O109"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 109
+      }
+    },
+    {
+      "id": "bahan-0110",
+      "nama": "Pipa Leiding Ø 2\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 88150.0,
+      "tambahan": 4407.5,
+      "hargaSatuan": 92557.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O110*5%",
+        "hargaSatuan": "=Q110+O110"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 110
+      }
+    },
+    {
+      "id": "bahan-0111",
+      "nama": "Pipa Leiding Ø 3\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 112750.0,
+      "tambahan": 5637.5,
+      "hargaSatuan": 118387.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O111*5%",
+        "hargaSatuan": "=Q111+O111"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 111
+      }
+    },
+    {
+      "id": "bahan-0112",
+      "nama": "Pipa Leiding Ø 4\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 176300.0,
+      "tambahan": 8815,
+      "hargaSatuan": 185115,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O112*5%",
+        "hargaSatuan": "=Q112+O112"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 112
+      }
+    },
+    {
+      "id": "bahan-0113",
+      "nama": "Pipa Leiding Ø 6\" Galvanis Tebal 3.2 mm",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 291100.0,
+      "tambahan": 14555,
+      "hargaSatuan": 305655,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O113*5%",
+        "hargaSatuan": "=Q113+O113"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 113
+      }
+    },
+    {
+      "id": "bahan-0114",
+      "nama": "Pipa PVC Ø 1\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 11200.0,
+      "tambahan": 560,
+      "hargaSatuan": 11760,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O114*5%",
+        "hargaSatuan": "=Q114+O114"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 114
+      }
+    },
+    {
+      "id": "bahan-0115",
+      "nama": "Pipa PVC Ø 1/2\" Kualitas AWE (United)",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 6300.0,
+      "tambahan": 315,
+      "hargaSatuan": 6615,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O115*5%",
+        "hargaSatuan": "=Q115+O115"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 115
+      }
+    },
+    {
+      "id": "bahan-0116",
+      "nama": "Pipa PVC Ø 1 1/2\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 19500.0,
+      "tambahan": 975,
+      "hargaSatuan": 20475,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O116*5%",
+        "hargaSatuan": "=Q116+O116"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 116
+      }
+    },
+    {
+      "id": "bahan-0117",
+      "nama": "Pipa PVC Ø 2\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 25000.0,
+      "tambahan": 1250,
+      "hargaSatuan": 26250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O117*5%",
+        "hargaSatuan": "=Q117+O117"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 117
+      }
+    },
+    {
+      "id": "bahan-0118",
+      "nama": "Pipa PVC Ø 2 1/2\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 36500.0,
+      "tambahan": 1825,
+      "hargaSatuan": 38325,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O118*5%",
+        "hargaSatuan": "=Q118+O118"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 118
+      }
+    },
+    {
+      "id": "bahan-0119",
+      "nama": "Pipa PVC Ø 3\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 50000.0,
+      "tambahan": 2500,
+      "hargaSatuan": 52500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O119*5%",
+        "hargaSatuan": "=Q119+O119"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 119
+      }
+    },
+    {
+      "id": "bahan-0120",
+      "nama": "Pipa PVC Ø 3/4\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 8300.0,
+      "tambahan": 415,
+      "hargaSatuan": 8715,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O120*5%",
+        "hargaSatuan": "=Q120+O120"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 120
+      }
+    },
+    {
+      "id": "bahan-0121",
+      "nama": "Pipa PVC Ø 4\"",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 66000.0,
+      "tambahan": 3300,
+      "hargaSatuan": 69300,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O121*5%",
+        "hargaSatuan": "=Q121+O121"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 121
+      }
+    },
+    {
+      "id": "bahan-0122",
+      "nama": "Plamur",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 22000.0,
+      "tambahan": 1100,
+      "hargaSatuan": 23100,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O122*5%",
+        "hargaSatuan": "=Q122+O122"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 122
+      }
+    },
+    {
+      "id": "bahan-0123",
+      "nama": "Plint Keramik Granit 10 x 40",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 8600.0,
+      "tambahan": 430,
+      "hargaSatuan": 9030,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O123*5%",
+        "hargaSatuan": "=Q123+O123"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 123
+      }
+    },
+    {
+      "id": "bahan-0124",
+      "nama": "Plint Keramik Granit 10 x 60",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 12800.0,
+      "tambahan": 640,
+      "hargaSatuan": 13440,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O124*5%",
+        "hargaSatuan": "=Q124+O124"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 124
+      }
+    },
+    {
+      "id": "bahan-0125",
+      "nama": "Plywood 4 mm ( Ukuran 90 x 220 cm )",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 78000.0,
+      "tambahan": 3900,
+      "hargaSatuan": 81900,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O125*5%",
+        "hargaSatuan": "=Q125+O125"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 125
+      }
+    },
+    {
+      "id": "bahan-0126",
+      "nama": "Plywood 6 mm",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 86000.0,
+      "tambahan": 4300,
+      "hargaSatuan": 90300,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O126*5%",
+        "hargaSatuan": "=Q126+O126"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 126
+      }
+    },
+    {
+      "id": "bahan-0127",
+      "nama": "Plywood 9 mm",
+      "kode": null,
+      "satuan": "Lembar",
+      "hargaDasar": 135000.0,
+      "tambahan": 6750,
+      "hargaSatuan": 141750,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O127*5%",
+        "hargaSatuan": "=Q127+O127"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 127
+      }
+    },
+    {
+      "id": "bahan-0128",
+      "nama": "Ramset",
+      "kode": null,
+      "satuan": "Buah",
+      "hargaDasar": 350.0,
+      "tambahan": 17.5,
+      "hargaSatuan": 367.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O128*5%",
+        "hargaSatuan": "=Q128+O128"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 128
+      }
+    },
+    {
+      "id": "bahan-0129",
+      "nama": "Rangka Baja Ringan C75",
+      "kode": null,
+      "satuan": "kg",
+      "hargaDasar": 12000.0,
+      "tambahan": 600,
+      "hargaSatuan": 12600,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O129*5%",
+        "hargaSatuan": "=Q129+O129"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 129
+      }
+    },
+    {
+      "id": "bahan-0130",
+      "nama": "Rangka Baja Ringan C125",
+      "kode": null,
+      "satuan": "m'",
+      "hargaDasar": 122000.0,
+      "tambahan": 6100,
+      "hargaSatuan": 128100,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O130*5%",
+        "hargaSatuan": "=Q130+O130"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 130
+      }
+    },
+    {
+      "id": "bahan-0131",
+      "nama": "R e s i d u",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 8500.0,
+      "tambahan": 425,
+      "hargaSatuan": 8925,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O131*5%",
+        "hargaSatuan": "=Q131+O131"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 131
+      }
+    },
+    {
+      "id": "bahan-0132",
+      "nama": "Roof Light Fibreglass 90 x 180 cm",
+      "kode": null,
+      "satuan": "Lbr",
+      "hargaDasar": 260000.0,
+      "tambahan": 13000,
+      "hargaSatuan": 273000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O132*5%",
+        "hargaSatuan": "=Q132+O132"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 132
+      }
+    },
+    {
+      "id": "bahan-0133",
+      "nama": "Seal Tape",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 3500.0,
+      "tambahan": 175,
+      "hargaSatuan": 3675,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O133*5%",
+        "hargaSatuan": "=Q133+O133"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 133
+      }
+    },
+    {
+      "id": "bahan-0134",
+      "nama": "Seng BJLS 0.20",
+      "kode": null,
+      "satuan": "Lbr",
+      "hargaDasar": 34000.0,
+      "tambahan": 1700,
+      "hargaSatuan": 35700,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O134*5%",
+        "hargaSatuan": "=Q134+O134"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 134
+      }
+    },
+    {
+      "id": "bahan-0135",
+      "nama": "Semen @ 40 Kg",
+      "kode": null,
+      "satuan": "Zak",
+      "hargaDasar": 58000.0,
+      "tambahan": 2900,
+      "hargaSatuan": 60900,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O135*5%",
+        "hargaSatuan": "=Q135+O135"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 135
+      }
+    },
+    {
+      "id": "bahan-0136",
+      "nama": "Semen @ 40 Kg",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 1450.0,
+      "tambahan": 72.5,
+      "hargaSatuan": 1522.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O136*5%",
+        "hargaSatuan": "=Q136+O136"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 136
+      }
+    },
+    {
+      "id": "bahan-0137",
+      "nama": "Semen @ 50 Kg",
+      "kode": null,
+      "satuan": "Zak",
+      "hargaDasar": 150000.0,
+      "tambahan": 7500,
+      "hargaSatuan": 157500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O137*5%",
+        "hargaSatuan": "=Q137+O137"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 137
+      }
+    },
+    {
+      "id": "bahan-0138",
+      "nama": "Semen @ 50 Kg",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 3000.0,
+      "tambahan": 150,
+      "hargaSatuan": 3150,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O138*5%",
+        "hargaSatuan": "=Q138+O138"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 138
+      }
+    },
+    {
+      "id": "bahan-0139",
+      "nama": "Semen Warna @ 50 Kg",
+      "kode": null,
+      "satuan": "Zak",
+      "hargaDasar": 150000.0,
+      "tambahan": 7500,
+      "hargaSatuan": 157500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O139*5%",
+        "hargaSatuan": "=Q139+O139"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 139
+      }
+    },
+    {
+      "id": "bahan-0140",
+      "nama": "Semen Warna @ 50 Kg",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 3000.0,
+      "tambahan": 150,
+      "hargaSatuan": 3150,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O140*5%",
+        "hargaSatuan": "=Q140+O140"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 140
+      }
+    },
+    {
+      "id": "bahan-0141",
+      "nama": "Sirap Kayu",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 12000.0,
+      "tambahan": 600,
+      "hargaSatuan": 12600,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O141*5%",
+        "hargaSatuan": "=Q141+O141"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 141
+      }
+    },
+    {
+      "id": "bahan-0142",
+      "nama": "Skrup Fixer",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 200.0,
+      "tambahan": 10,
+      "hargaSatuan": 210,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O142*5%",
+        "hargaSatuan": "=Q142+O142"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 142
+      }
+    },
+    {
+      "id": "bahan-0143",
+      "nama": "Solar (Industri)",
+      "kode": null,
+      "satuan": "Liter",
+      "hargaDasar": 9000.0,
+      "tambahan": 450,
+      "hargaSatuan": 9450,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O143*5%",
+        "hargaSatuan": "=Q143+O143"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 143
+      }
+    },
+    {
+      "id": "bahan-0144",
+      "nama": "Stop Kontak + Instalasi",
+      "kode": null,
+      "satuan": "Titik",
+      "hargaDasar": 73800.0,
+      "tambahan": 3690,
+      "hargaSatuan": 77490,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O144*5%",
+        "hargaSatuan": "=Q144+O144"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 144
+      }
+    },
+    {
+      "id": "bahan-0145",
+      "nama": "Storox - 100",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 120000.0,
+      "tambahan": 6000,
+      "hargaSatuan": 126000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O145*5%",
+        "hargaSatuan": "=Q145+O145"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 145
+      }
+    },
+    {
+      "id": "bahan-0146",
+      "nama": "Stut Werk",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 2890500.0,
+      "tambahan": 144525,
+      "hargaSatuan": 3035025,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O146*5%",
+        "hargaSatuan": "=Q146+O146"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 146
+      }
+    },
+    {
+      "id": "bahan-0147",
+      "nama": "Tanah Liat",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 40000.0,
+      "tambahan": 2000,
+      "hargaSatuan": 42000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O147*5%",
+        "hargaSatuan": "=Q147+O147"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 147
+      }
+    },
+    {
+      "id": "bahan-0148",
+      "nama": "Tanah Timbun",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 70000.0,
+      "tambahan": 3500,
+      "hargaSatuan": 73500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O148*5%",
+        "hargaSatuan": "=Q148+O148"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 148
+      }
+    },
+    {
+      "id": "bahan-0149",
+      "nama": "Tanah Timbun Pilihan - Material Jalan",
+      "kode": null,
+      "satuan": "M3",
+      "hargaDasar": 140000.0,
+      "tambahan": 7000,
+      "hargaSatuan": 147000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O149*5%",
+        "hargaSatuan": "=Q149+O149"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 149
+      }
+    },
+    {
+      "id": "bahan-0150",
+      "nama": "Wastafel",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 380000.0,
+      "tambahan": 19000,
+      "hargaSatuan": 399000,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O150*5%",
+        "hargaSatuan": "=Q150+O150"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 150
+      }
+    },
+    {
+      "id": "bahan-0151",
+      "nama": "Waterdrain",
+      "kode": null,
+      "satuan": "Bh",
+      "hargaDasar": 45000.0,
+      "tambahan": 2250,
+      "hargaSatuan": 47250,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O151*5%",
+        "hargaSatuan": "=Q151+O151"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 151
+      }
+    },
+    {
+      "id": "bahan-0152",
+      "nama": "Waterstop PVC Lebar 150 mm",
+      "kode": null,
+      "satuan": "m",
+      "hargaDasar": 24500.0,
+      "tambahan": 1225,
+      "hargaSatuan": 25725,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O152*5%",
+        "hargaSatuan": "=Q152+O152"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 152
+      }
+    },
+    {
+      "id": "bahan-0153",
+      "nama": "Waterstop PVC Lebar 200 mm",
+      "kode": null,
+      "satuan": "m",
+      "hargaDasar": 30500.0,
+      "tambahan": 1525,
+      "hargaSatuan": 32025,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O153*5%",
+        "hargaSatuan": "=Q153+O153"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 153
+      }
+    },
+    {
+      "id": "bahan-0154",
+      "nama": "Waterstop Lebar 230 mm - 320 mm",
+      "kode": null,
+      "satuan": "m",
+      "hargaDasar": 38500.0,
+      "tambahan": 1925,
+      "hargaSatuan": 40425,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O154*5%",
+        "hargaSatuan": "=Q154+O154"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 154
+      }
+    },
+    {
+      "id": "bahan-0155",
+      "nama": "Wiremesh (Ulir) Dia. 5.0",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 10000.0,
+      "tambahan": 500,
+      "hargaSatuan": 10500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O155*5%",
+        "hargaSatuan": "=Q155+O155"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 155
+      }
+    },
+    {
+      "id": "bahan-0156",
+      "nama": "Wiremesh (Ulir) Dia. 6.0",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 10450.0,
+      "tambahan": 522.5,
+      "hargaSatuan": 10972.5,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O156*5%",
+        "hargaSatuan": "=Q156+O156"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 156
+      }
+    },
+    {
+      "id": "bahan-0157",
+      "nama": "Besi Strip tebal 5 mm",
+      "kode": null,
+      "satuan": "Kg",
+      "hargaDasar": 12500.0,
+      "tambahan": 625,
+      "hargaSatuan": 13125,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O157*5%",
+        "hargaSatuan": "=Q157+O157"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 157
+      }
+    },
+    {
+      "id": "bahan-0158",
+      "nama": "Seng Plat 3 x kk bjls 30",
+      "kode": null,
+      "satuan": "Lbr",
+      "hargaDasar": 84000.0,
+      "tambahan": 4200,
+      "hargaSatuan": 88200,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O158*5%",
+        "hargaSatuan": "=Q158+O158"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 158
+      }
+    },
+    {
+      "id": "bahan-0159",
+      "nama": "Atap Apandek 0.30 mm",
+      "kode": null,
+      "satuan": "M2",
+      "hargaDasar": 70000.0,
+      "tambahan": 3500,
+      "hargaSatuan": 73500,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O159*5%",
+        "hargaSatuan": "=Q159+O159"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 159
+      }
+    },
+    {
+      "id": "bahan-0160",
+      "nama": "Paku skrup + Mur",
+      "kode": null,
+      "satuan": "bh",
+      "hargaDasar": 1000.0,
+      "tambahan": 50,
+      "hargaSatuan": 1050,
+      "keterangan": null,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "formula": {
+        "tambahan": "=O160*5%",
+        "hargaSatuan": "=Q160+O160"
+      },
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Bahan",
+        "row": 160
+      }
+    }
+  ],
+  "upah": [
+    {
+      "id": "upah-0008",
+      "nama": "Pekerja",
+      "kode": "L.01",
+      "satuan": "OH",
+      "hargaPerJam": 13000,
+      "hargaPerHari": 104400,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 8
+      }
+    },
+    {
+      "id": "upah-0009",
+      "nama": "Tukang",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 9
+      }
+    },
+    {
+      "id": "upah-0010",
+      "nama": "Tukang Gali",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 13000,
+      "hargaPerHari": 104400,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 10
+      }
+    },
+    {
+      "id": "upah-0011",
+      "nama": "Tukang Batu",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 11
+      }
+    },
+    {
+      "id": "upah-0012",
+      "nama": "Tukang Kayu",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 12
+      }
+    },
+    {
+      "id": "upah-0013",
+      "nama": "Tukang Besi",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 13
+      }
+    },
+    {
+      "id": "upah-0014",
+      "nama": "Tukang Cat / Pelitur",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 14
+      }
+    },
+    {
+      "id": "upah-0015",
+      "nama": "Tukang Pipa / Operator Pompa",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 15
+      }
+    },
+    {
+      "id": "upah-0016",
+      "nama": "Tukang Pengayam Bronjong",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 14700,
+      "hargaPerHari": 117600,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 16
+      }
+    },
+    {
+      "id": "upah-0017",
+      "nama": "Tukang Tebas",
+      "kode": "L.02",
+      "satuan": "OH",
+      "hargaPerJam": 13000,
+      "hargaPerHari": 104400,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 17
+      }
+    },
+    {
+      "id": "upah-0018",
+      "nama": "Kepala Tukang",
+      "kode": "L.03",
+      "satuan": "OH",
+      "hargaPerJam": 19500,
+      "hargaPerHari": 156000,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 18
+      }
+    },
+    {
+      "id": "upah-0019",
+      "nama": "Mandor",
+      "kode": "L.04",
+      "satuan": "OH",
+      "hargaPerJam": 16800,
+      "hargaPerHari": 134400,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 19
+      }
+    },
+    {
+      "id": "upah-0020",
+      "nama": "Juru Ukur",
+      "kode": "L.05",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 20
+      }
+    },
+    {
+      "id": "upah-0021",
+      "nama": "Pembantu Juru Ukur",
+      "kode": "L.06",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 21
+      }
+    },
+    {
+      "id": "upah-0022",
+      "nama": "Ahli Alat Berat ( Mekanik )",
+      "kode": "L.07",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 22
+      }
+    },
+    {
+      "id": "upah-0023",
+      "nama": "Operator",
+      "kode": "L.08",
+      "satuan": "OH",
+      "hargaPerJam": 19500,
+      "hargaPerHari": 156000,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 23
+      }
+    },
+    {
+      "id": "upah-0024",
+      "nama": "Pembantu Operator",
+      "kode": "L.09",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 24
+      }
+    },
+    {
+      "id": "upah-0025",
+      "nama": "Sopir Truck",
+      "kode": "L.10",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 25
+      }
+    },
+    {
+      "id": "upah-0026",
+      "nama": "Kenek Truk",
+      "kode": "L.11",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 26
+      }
+    },
+    {
+      "id": "upah-0027",
+      "nama": "Penjaga Malam",
+      "kode": "L.12",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 27
+      }
+    },
+    {
+      "id": "upah-0028",
+      "nama": "Juru Gambar (Drafter)",
+      "kode": "L.13",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 28
+      }
+    },
+    {
+      "id": "upah-0029",
+      "nama": "Design Engineer",
+      "kode": "L.15",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 29
+      }
+    },
+    {
+      "id": "upah-0030",
+      "nama": "Operator Printer/Plotter",
+      "kode": "L.16",
+      "satuan": "OH",
+      "hargaPerJam": 15900,
+      "hargaPerHari": 127440,
+      "wilayah": null,
+      "tanggalHarga": null,
+      "jamPerHari": 8.0,
+      "source": {
+        "file": "Ahsp 2024.xlsx",
+        "sheet": "Upah",
+        "row": 30
+      }
+    }
+  ],
+  "alat": [],
+  "catatanAlat": "Tidak ada sheet harga dasar alat tersendiri. Koefisien/biaya alat yang muncul dalam analisis AHSP tersimpan pada data komponen AHSP."
+}

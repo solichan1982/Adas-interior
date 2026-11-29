@@ -1,0 +1,1032 @@
+{
+  "source": {
+    "file": "Ahsp 2024.xlsx",
+    "path": "data/sumber/Ahsp 2024.xlsx"
+  },
+  "importedCounts": {
+    "materialLibraryByCategory": {
+      "HPL": 0,
+      "Solid Surface": 0,
+      "Papan": 8,
+      "Hardware": 0,
+      "Elektronik": 0
+    },
+    "hargaDasarBahan": 152,
+    "hargaDasarUpah": 23,
+    "hargaDasarAlat": 0,
+    "ahsp": 115,
+    "templateSheets": 10
+  },
+  "unclassifiedMaterialRows": [
+    {
+      "row": 9,
+      "name": "Air",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 10,
+      "name": "Alluminium Foil DS",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 11,
+      "name": "Atap Aspal Bitumen CT3",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 12,
+      "name": "Underlayment Anti Bocor Atap",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 13,
+      "name": "Bambu",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 14,
+      "name": "Batu Bata",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 15,
+      "name": "Bata Ringan Tebal 7.5 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 16,
+      "name": "Bata Ringan Tebal 10 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 17,
+      "name": "Batu Kali / Batu Belah (Sungai / Gunung)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 18,
+      "name": "Batang Kelapa",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 19,
+      "name": "Batu pecah 2-3 cm (1350 Kg/m3)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 20,
+      "name": "Batu pecah 2-3 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 21,
+      "name": "Batu Granit",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 22,
+      "name": "Batu Tempel",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 23,
+      "name": "Baut Kap Ø 1/2 - 8",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 24,
+      "name": "Bensin (Industri)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 25,
+      "name": "Besi Beton Polos",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 26,
+      "name": "Besi Beton Ulir",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 27,
+      "name": "Besi Hollow 40.40.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 28,
+      "name": "Besi Profil",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 29,
+      "name": "Besi Siku L 30.30.3",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 30,
+      "name": "Beton Rooster / Kerawang",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 31,
+      "name": "Bubungan Atap Aspal Bitumen",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 32,
+      "name": "Cat Dasar",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 33,
+      "name": "Cat Kayu Mengkilat",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 34,
+      "name": "Cat Menie",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 35,
+      "name": "Cat Penutup Exterior Setara Jotun",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 36,
+      "name": "Cat Penutup Interior Setara Jotun",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 37,
+      "name": "Dempul",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 38,
+      "name": "Floor Drain Setara Toto",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 39,
+      "name": "Gypsum ( 120 x 240 cm )",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 40,
+      "name": "Gravel",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 41,
+      "name": "Granit Uk. 60 x 60 cm Polished",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 42,
+      "name": "Granit Uk. 60 x 60 cm Unpolished",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 43,
+      "name": "Granit Uk. 40 x 40 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 44,
+      "name": "Granit Uk. 60 x 120 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 45,
+      "name": "I j u k",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 46,
+      "name": "I j u k",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 47,
+      "name": "Kawat Beton",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 48,
+      "name": "Kawat Las",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 49,
+      "name": "Kayu Kelas I (Seumantok/Ulin/dll)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 50,
+      "name": "Kayu Kelas II (Kamper/Kruing/dll)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 51,
+      "name": "Kayu Kelas III (Borneo/dll)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 52,
+      "name": "Kayu Kelas IV (Sengon/dll)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 53,
+      "name": "Kayu Dolken Ø 8-10/400 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 54,
+      "name": "Kayu 5 x 7, Kayu Kelas II",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 55,
+      "name": "Kayu Reng, Kayu Kelas II",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 56,
+      "name": "Keramik Uk. 20 x 20 cm (Polished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 57,
+      "name": "Keramik Uk. 30 x 30 cm (Polished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 58,
+      "name": "Keramik Uk. 33 x 33 cm (Polished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 59,
+      "name": "Keramik Uk. 40 x 40 cm (Polished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 60,
+      "name": "Keramik Uk. 20 x 20 cm (Unpolished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 61,
+      "name": "Keramik Uk. 30 x 30 cm (Unpolished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 62,
+      "name": "Keramik Uk. 33 x 33 cm (Unpolished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 63,
+      "name": "Keramik Uk. 40 x 40 cm (Unpolished)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 64,
+      "name": "Kerosen / Minyak Tanah (Industri)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 65,
+      "name": "Kerosen / Minyak Tanah (Subsidi)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 66,
+      "name": "Kertas Amplas",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 67,
+      "name": "Kerikil (1350 kg/m3)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 68,
+      "name": "Kerikil",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 69,
+      "name": "Kloset Duduk Keramik",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 70,
+      "name": "Kloset Jongkok Keramik",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 71,
+      "name": "Koral Beton",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 72,
+      "name": "Kran Air Dia. 1/2\" - 3/4\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 73,
+      "name": "Minyak Cat",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 74,
+      "name": "Minyak Bekesting",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 75,
+      "name": "Minyak Pelumas",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 76,
+      "name": "Mortar Siap Pakai (MSP)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 77,
+      "name": "Mortar Utama 380 ( 40 kg )",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 82,
+      "name": "Paku Tripleks",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 83,
+      "name": "Paku Beton 8\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 84,
+      "name": "Paku Beton 4\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 85,
+      "name": "Paku 12 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 86,
+      "name": "Paku Kayu 2\" - 3\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 87,
+      "name": "Paku Biasa 1/2\" - 1\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 88,
+      "name": "Paku Biasa 5 cm - 10 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 89,
+      "name": "Paku Biasa 5 cm - 12 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 90,
+      "name": "Paku Kayu",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 91,
+      "name": "Paku Reng",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 92,
+      "name": "Paku Seng",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 93,
+      "name": "Paku skrup 10 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 98,
+      "name": "Pasir Batu (Sirtu)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 99,
+      "name": "Pasir Beton (1400 kg/m3)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 100,
+      "name": "Pasir Beton",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 101,
+      "name": "Pasir Pasang (1400 kg/m3)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 102,
+      "name": "Pasir Pasang",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 103,
+      "name": "Pasir Urug",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 104,
+      "name": "Paving Block",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 105,
+      "name": "Penjaga Jarak Bekesting (Spacer)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 106,
+      "name": "Pipa Leiding Ø 1\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 107,
+      "name": "Pipa Leiding Ø 3/4\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 108,
+      "name": "Pipa Leiding Ø 1/2\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 109,
+      "name": "Pipa Leiding Ø 1 1/2\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 110,
+      "name": "Pipa Leiding Ø 2\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 111,
+      "name": "Pipa Leiding Ø 3\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 112,
+      "name": "Pipa Leiding Ø 4\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 113,
+      "name": "Pipa Leiding Ø 6\" Galvanis Tebal 3.2 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 114,
+      "name": "Pipa PVC Ø 1\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 115,
+      "name": "Pipa PVC Ø 1/2\" Kualitas AWE (United)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 116,
+      "name": "Pipa PVC Ø 1 1/2\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 117,
+      "name": "Pipa PVC Ø 2\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 118,
+      "name": "Pipa PVC Ø 2 1/2\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 119,
+      "name": "Pipa PVC Ø 3\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 120,
+      "name": "Pipa PVC Ø 3/4\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 121,
+      "name": "Pipa PVC Ø 4\"",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 122,
+      "name": "Plamur",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 123,
+      "name": "Plint Keramik Granit 10 x 40",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 124,
+      "name": "Plint Keramik Granit 10 x 60",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 125,
+      "name": "Plywood 4 mm ( Ukuran 90 x 220 cm )",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 126,
+      "name": "Plywood 6 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 127,
+      "name": "Plywood 9 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 128,
+      "name": "Ramset",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 129,
+      "name": "Rangka Baja Ringan C75",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 130,
+      "name": "Rangka Baja Ringan C125",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 131,
+      "name": "R e s i d u",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 132,
+      "name": "Roof Light Fibreglass 90 x 180 cm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 133,
+      "name": "Seal Tape",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 134,
+      "name": "Seng BJLS 0.20",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 135,
+      "name": "Semen @ 40 Kg",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 136,
+      "name": "Semen @ 40 Kg",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 137,
+      "name": "Semen @ 50 Kg",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 138,
+      "name": "Semen @ 50 Kg",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 139,
+      "name": "Semen Warna @ 50 Kg",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 140,
+      "name": "Semen Warna @ 50 Kg",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 141,
+      "name": "Sirap Kayu",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 142,
+      "name": "Skrup Fixer",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 143,
+      "name": "Solar (Industri)",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 144,
+      "name": "Stop Kontak + Instalasi",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 145,
+      "name": "Storox - 100",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 146,
+      "name": "Stut Werk",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 147,
+      "name": "Tanah Liat",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 148,
+      "name": "Tanah Timbun",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 149,
+      "name": "Tanah Timbun Pilihan - Material Jalan",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 150,
+      "name": "Wastafel",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 151,
+      "name": "Waterdrain",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 152,
+      "name": "Waterstop PVC Lebar 150 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 153,
+      "name": "Waterstop PVC Lebar 200 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 154,
+      "name": "Waterstop Lebar 230 mm - 320 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 155,
+      "name": "Wiremesh (Ulir) Dia. 5.0",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 156,
+      "name": "Wiremesh (Ulir) Dia. 6.0",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 157,
+      "name": "Besi Strip tebal 5 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 158,
+      "name": "Seng Plat 3 x kk bjls 30",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 159,
+      "name": "Atap Apandek 0.30 mm",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    },
+    {
+      "row": 160,
+      "name": "Paku skrup + Mur",
+      "reason": "Tidak cocok dengan kategori material interior yang diminta"
+    }
+  ],
+  "failedRows": [
+    {
+      "sheet": "Bahan",
+      "row": 46,
+      "value": "I j u k",
+      "reason": "Nama duplikat setelah trim; baris pertama 45"
+    },
+    {
+      "sheet": "Bahan",
+      "row": 136,
+      "value": "Semen @ 40 Kg",
+      "reason": "Nama duplikat setelah trim; baris pertama 135"
+    },
+    {
+      "sheet": "Bahan",
+      "row": 138,
+      "value": "Semen @ 50 Kg",
+      "reason": "Nama duplikat setelah trim; baris pertama 137"
+    },
+    {
+      "sheet": "Bahan",
+      "row": 140,
+      "value": "Semen Warna @ 50 Kg",
+      "reason": "Nama duplikat setelah trim; baris pertama 139"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 1744,
+      "value": "Peralatan",
+      "reason": "Nilai P tersimpan 3861.9 berbeda dari koefisien x harga satuan (386190.0)"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 1782,
+      "value": "Peralatan",
+      "reason": "Nilai P tersimpan 13194.3 berbeda dari koefisien x harga satuan (1319430.0)"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 1816,
+      "value": "Peralatan",
+      "reason": "Nilai P tersimpan 5103 berbeda dari koefisien x harga satuan (510300.0)"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3014,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3042,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3069,
+      "value": "Lem Kayu",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3097,
+      "value": "Lem Kayu",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3125,
+      "value": "Lem Kayu",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3154,
+      "value": "Lem Kayu",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3182,
+      "value": "Lem Kayu",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3237,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3265,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3293,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3490,
+      "value": "Plywood 4 mm (120 x 240 cm)",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3491,
+      "value": "Lem Kayu",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3544,
+      "value": "Plywood 4 mm",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3574,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3602,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3630,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3658,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3686,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3714,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3742,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3770,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3798,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3826,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3854,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3882,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3910,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3938,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3966,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3967,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3994,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 3995,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4022,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4023,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4050,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4051,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4078,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4106,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4134,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4162,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    },
+    {
+      "sheet": "AHSP2016",
+      "row": 4163,
+      "value": "#ERROR!",
+      "reason": "Komponen tidak memiliki kategori, uraian, atau harga satuan numerik tersimpan"
+    }
+  ],
+  "backupDirectory": "data\\backups\\20261129-194047-058853",
+  "notes": [
+    "Wilayah harga dan tanggal harga tidak ditemukan di workbook.",
+    "Material yang tidak cocok ke kategori material interior tetap masuk harga-dasar.json bila lolos validasi, dan tidak dimasukkan ke material-library.json.",
+    "Data contoh pada material-library.json di root tidak diubah oleh importer."
+  ]
+}

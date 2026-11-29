@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "ruang-tamu-modern",
+    "name": "Ruang Tamu Modern",
+    "category": "Rumah",
+    "image": "/assets/projects/ruang-tamu-wardrobe.jpeg",
+    "alt": "Contoh ruang keluarga modern dengan sofa dan dinding televisi custom"
+  },
+  {
+    "slug": "ruang-keluarga-hangat",
+    "name": "Ruang Keluarga Bernuansa Hangat",
+    "category": "Rumah",
+    "image": "/assets/projects/ruang-keluarga-hangat.png",
+    "alt": "Contoh ruang keluarga bernuansa hangat dengan pencahayaan dekoratif"
+  },
+  {
+    "slug": "ruang-keluarga-dapur-terbuka",
+    "name": "Ruang Keluarga dan Dapur Terbuka",
+    "category": "Rumah",
+    "image": "/assets/projects/ruang-keluarga-dapur-terbuka.png",
+    "alt": "Contoh ruang keluarga modern menyatu dengan dapur terbuka"
+  },
+  {
+    "slug": "master-bedroom-custom",
+    "name": "Master Bedroom Custom",
+    "category": "Rumah",
+    "image": "/assets/projects/master-bedroom-custom.jpeg",
+    "alt": "Contoh kamar tidur utama dengan furnitur dan panel kayu custom"
+  },
+  {
+    "slug": "walk-in-closet-modern",
+    "name": "Walk-In Closet Modern",
+    "category": "Rumah",
+    "image": "/assets/projects/bedroom-open-closet.jpeg",
+    "alt": "Contoh walk-in closet modern dengan pencahayaan lemari"
+  },
+  {
+    "slug": "kamar-tidur-wardrobe-modern",
+    "name": "Kamar Tidur dengan Wardrobe Modern",
+    "category": "Rumah",
+    "image": "/assets/projects/bedroom-modern-closet.jpeg",
+    "alt": "Contoh kamar tidur dengan wardrobe modern dan pencahayaan hangat"
+  },
+  {
+    "slug": "kitchen-island-modern",
+    "name": "Kitchen Island Modern",
+    "category": "Rumah",
+    "image": "/assets/projects/kitchen-island-modern.jpeg",
+    "alt": "Contoh dapur modern dengan kitchen island dan kabinet"
+  },
+  {
+    "slug": "dapur-adas-interior",
+    "name": "Dapur ADAS Interior",
+    "category": "Rumah",
+    "image": "/assets/projects/kitchen-interior-feature.jpeg",
+    "alt": "Contoh desain dapur modern dengan identitas visual ADAS Interior"
+  },
+  {
+    "slug": "rumah-modern-tropis",
+    "name": "Rumah Modern Tropis",
+    "category": "Rumah",
+    "image": "/assets/projects/house-exterior-modern.jpeg",
+    "alt": "Contoh fasad rumah modern tropis dengan taman depan"
+  },
+  {
+    "slug": "wardrobe-kamar-tidur",
+    "name": "Wardrobe Kamar Tidur",
+    "category": "Rumah",
+    "image": "/assets/projects/wardrobe-dual-volume.jpeg",
+    "alt": "Contoh wardrobe kamar tidur dengan panel kayu dan pintu kaca"
+  },
+  {
+    "slug": "kitchen-set-abu-countertop-hitam",
+    "name": "Kitchen Set Abu-Abu dengan Countertop Hitam",
+    "category": "Dapur",
+    "image": "/assets/projects/kitchen-set-grey-wide.png",
+    "alt": "Tampilan lebar kitchen set abu-abu dengan countertop hitam dan kulkas terintegrasi",
+    "gallery": [
+      {
+        "image": "/assets/projects/kitchen-set-grey-wide.png",
+        "alt": "Pandangan lebar kitchen set abu-abu dengan countertop hitam, kompor, dan kulkas"
+      },
+      {
+        "image": "/assets/projects/kitchen-set-black-countertop-closeup.png",
+        "alt": "Tampilan dekat countertop hitam, sink, lampu bawah kabinet, dan kitchen set abu-abu"
+      },
+      {
+        "image": "/assets/projects/kitchen-set-counter-worktop-view.png",
+        "alt": "Sudut meja kerja dan kabinet bawah kitchen set abu-abu dengan countertop hitam"
+      },
+      {
+        "image": "/assets/projects/kitchen-set-sink-cooktop-view.png",
+        "alt": "Sudut sink dan area memasak pada kitchen set abu-abu dengan countertop hitam"
+      }
+    ]
+  }
+]

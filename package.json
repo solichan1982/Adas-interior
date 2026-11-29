@@ -1,0 +1,12 @@
+{
+  "name": "adas-interior",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "import-data": "python scripts/import-rab-data.py",
+    "import-taco-assets": "python scripts/import-taco-assets.py",
+    "test": "node --test"
+  }
+}
