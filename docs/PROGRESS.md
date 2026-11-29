@@ -44,3 +44,4 @@
 - YouTube resmi `http://www.youtube.com/@adasinterior` ditambahkan ke sumber data, footer, halaman Kontak, dan schema `sameAs`.
 - Bagian “Cerita di Balik” halaman Tentang Kami diperbarui mengikuti teks resmi ADAS Interior: hero “Inspired by Nature, Designed with Purpose”, makna nama ADAS, filosofi adas, empat prinsip filosofi, prinsip kerja, dan penutup merek. Narasi lama tentang nama dan kepemilikan dicopot dari halaman.
 - Narasi halaman Tentang Kami diperbarui pada bagian “Cerita di balik ADAS Interior.” Bagian filosofi merek berupa kepanjangan lama dihapus dan diganti dengan cerita nama ADAS serta pendekatan ruang dan perencanaan.
+- Blueprint `render.yaml` ditambahkan untuk men-deploy server Node.js dari branch `main` ke Render (paket Free, `npm start`). Belum membuat atau menerbitkan layanan: perlu login dan persetujuan pemilik akun Render; URL publik belum tersedia.

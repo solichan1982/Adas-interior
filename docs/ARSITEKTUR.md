@@ -3,6 +3,12 @@
 ## Teknologi
 Website statis multi-halaman HTML, CSS, dan JavaScript dengan server Node.js untuk URL route bersih.
 
+## Deployment
+- `render.yaml` mendefinisikan layanan web Node.js di Render, menggunakan `npm install` dan `npm start` dengan paket Free sebagai pilihan awal.
+- `server.js` membaca port dari `process.env.PORT`, sehingga dapat berjalan pada port yang ditentukan layanan hosting.
+- GitHub Pages hanya menyajikan file statis dan tidak menjalankan `server.js`; gunakan hosting Node.js untuk menyertakan header/footer server, route dinamis, dan detail proyek.
+- Blueprint belum membuat layanan Render. Layanan harus dibuat dari akun Render pemilik melalui dashboard; periksa batas paket saat publikasi.
+
 ## Shared Components
 - `server.js` menyisipkan header dan footer ke HTML sebelum dikirim.
 - Header dan footer membaca kontak bisnis dari `site-data.json`.
