@@ -51,6 +51,7 @@ function escapeHtml(value) {
 
 function prefixRootPaths(source, basePath, type) {
   if (!basePath) return source;
+  if (type === 'js') return source;
   if (type === 'css') {
     source = source.replace(/url\((\s*)\/(?!\/)/g, (_, spacing) => `url(${spacing}${basePath}/`);
   }

@@ -1,5 +1,5 @@
-const basePath = new URL(document.querySelector('base')?.href || '/Adas-interior/', window.location.origin).pathname.replace(/\/+$/, '');
-const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, '') || '/Adas-interior/';
+const basePath = new URL(document.querySelector('base')?.href || '/', window.location.origin).pathname.replace(/\/+$/, '');
+const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, '') || '/';
 const header = document.querySelector('#header');
 const menuButton = document.querySelector('#menuButton');
 const nav = document.querySelector('#nav');
@@ -12,7 +12,7 @@ if (menuButton && nav) {
 }
 
 window.addEventListener('scroll', () => {
-  if (header && path === '/Adas-interior/') {
+  if (header && path === '/') {
     header.style.background = window.scrollY > 100 ? 'rgba(255,252,246,.96)' : 'transparent';
   }
 });
