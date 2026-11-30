@@ -275,22 +275,27 @@ footer, .footer {
   position: relative;
   z-index: 1;
 }
-.page-hero.with-banner > .banner-video {
+.page-hero.with-banner > .banner-video-trigger {
   position: absolute;
   top: 50%;
   right: 5%;
-  z-index: 0;
-  height: 82%;
-  max-height: 360px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 16vw, 220px);
   aspect-ratio: 9 / 16;
   transform: translateY(-50%);
-  object-fit: cover;
-  filter: brightness(.82);
-  pointer-events: none;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid rgba(255,255,255,.25);
   border-radius: 3px;
+  background: #292b28;
   box-shadow: 0 18px 48px rgba(0,0,0,.2);
+  cursor: pointer;
 }
+.banner-video-trigger > .banner-video { width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); }
+.banner-video-play-icon { position: absolute; top: 50%; left: 50%; display: grid; width: 42px; height: 42px; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: #fff; background: rgba(24,28,25,.35); }
+.banner-video-trigger-label { position: absolute; right: 8px; bottom: 8px; left: 8px; color: #fff; font-size: 10px; line-height: 1.35; text-align: center; text-shadow: 0 1px 5px rgba(0,0,0,.8); }
 .page-hero.video-banner { padding-right: clamp(240px, 28vw, 390px); }
 .contact-hero.with-banner::before { opacity: .1; }
 .page-hero h1 { margin: 20px 0 0; font-size: clamp(52px,7vw,88px); }
@@ -644,12 +649,12 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
   .footer-brand, .footer-links, .footer-social, .footer-areas, .footer-copy { grid-column: 1; }
   .footer-links, .footer-social { justify-self: start; }
   .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
-  .page-hero.video-banner { padding-right: 7%; }
-  .page-hero.with-banner > .banner-video { inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; transform: none; border: 0; border-radius: 0; filter: brightness(.45); box-shadow: none; }
+  .page-hero.video-banner { padding-right: clamp(132px, 38vw, 190px); }
+  .page-hero.with-banner > .banner-video-trigger { top: 50%; right: 6%; width: clamp(100px, 26vw, 140px); transform: translateY(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
-  .page-hero.with-banner > .banner-video { display: none; }
+  .page-hero.with-banner > .banner-video-trigger { display: none; }
 }
