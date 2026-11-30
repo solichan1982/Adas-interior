@@ -95,6 +95,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'layanan-banner.mp4')));
     assert.match(booking, /class="page-hero with-banner video-banner"/);
     assert.match(booking, /src="\/Adas-interior\/assets\/videos\/booking-banner\.mp4"/);
+    assert.match(script, /querySelectorAll\('\[data-banner-video-open\]'\)/);
     assert.match(booking, /<title>Booking Konsultasi &amp; Survei Interior \| ADAS Interior<\/title>/);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'booking-banner.mp4')));
     assert.equal((home.match(/class="social-link social-link--(?:facebook|youtube|instagram)"/g) || []).length, 3);
@@ -164,6 +165,13 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     ).jobs.reduce((sum, job) => sum + job.components.length, 0));
     assert.match(rab, /\/Adas-interior\/vendor\/jspdf\.umd\.min\.js/);
     assert.equal((services.match(/<article class="page-card"><h2>\d{2}\./g) || []).length, 9);
+    assert.equal((services.match(/Minta penawaran/g) || []).length, 9);
+    assert.match(mebel, /id="quote-request"/);
+    assert.match(about, /estimasi biaya\. HitungRAB membantu menyusun estimasi dari katalog AHSP/);
+    assert.doesNotMatch(about, /masih dalam pengembangan/);
+    assert.doesNotMatch(project, /\[ISI LOKASI\]/);
+    assert.match(project, /DESIGN VISUALIZATION/);
+    assert.match(project, /Lokasi tidak dicantumkan/);
     assert.match(home, /href="\/Adas-interior\/mebel\/kitchen-set"/);
     assert.match(home, /<link rel="canonical" href="https:\/\/solichan1982\.github\.io\/Adas-interior\/">/);
     assert.match(partnership, /property="og:title" content="Kemitraan &amp; Pengadaan Furniture \| ADAS Interior"/);

@@ -194,9 +194,9 @@ function createProjectCards(projects) {
       <img class="project-list-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.alt)}" loading="lazy">
     </a>
     <div class="project-list-info">
-      <span class="placeholder-label">CONTOH · ${escapeHtml(project.category)}</span>
+      <span class="placeholder-label">DESIGN VISUALIZATION · ${escapeHtml(project.category)}</span>
       <h2><a href="/proyek/${escapeHtml(project.slug)}">${escapeHtml(project.name)}</a></h2>
-      <p>Konsep visual · Lokasi: [ISI LOKASI]</p>
+      <p>Visualisasi desain · Lokasi tidak dicantumkan</p>
       <a class="text-link" href="/proyek/${escapeHtml(project.slug)}">Lihat detail <span>→</span></a>
     </div>
   </article>`).join('');
@@ -235,7 +235,7 @@ function createProjectDetail(project, siteData) {
   const gallery = project.gallery || [{ image: project.image, alt: project.alt }];
   const galleryClass = gallery.length > 1 ? 'project-detail-gallery' : 'project-detail-gallery single';
   const galleryHtml = gallery.map((item) => `<img class="project-detail-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" loading="lazy">`).join('');
-  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} · Contoh Proyek ADAS Interior</title><meta name="description" content="${description}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" id="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> CONTOH · ${escapeHtml(project.category)}</p><h1>${name}</h1><p>Visual inspirasi, bukan klaim proyek yang telah selesai.</p></section><section class="page-content project-detail-content"><div class="${galleryClass}">${galleryHtml}</div><div class="project-detail-caption"><span class="placeholder-label">CONTOH</span><p>${escapeHtml(project.name)} · Lokasi: [ISI LOKASI]</p><a class="button-dark" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent(`Halo ADAS Interior, saya ingin meminta desain serupa untuk konsep ${project.name}`)}" target="_blank" rel="noopener noreferrer">Minta Desain Serupa <span>↗</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} · Design Visualization | ADAS Interior</title><meta name="description" content="${description}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" id="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> DESIGN VISUALIZATION · ${escapeHtml(project.category)}</p><h1>${name}</h1><p>Visualisasi desain untuk inspirasi, bukan dokumentasi proyek selesai.</p></section><section class="page-content project-detail-content"><div class="${galleryClass}">${galleryHtml}</div><div class="project-detail-caption"><span class="placeholder-label">DESIGN VISUALIZATION</span><p>${escapeHtml(project.name)} · Lokasi tidak dicantumkan</p><a class="button-dark" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent(`Halo ADAS Interior, saya ingin meminta desain serupa untuk konsep ${project.name}`)}" target="_blank" rel="noopener noreferrer">Minta Desain Serupa <span>↗</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
 }
 
 function createBusinessSchema(siteData, siteUrl) {
