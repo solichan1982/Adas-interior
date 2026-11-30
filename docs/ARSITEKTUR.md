@@ -5,11 +5,12 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 
 ## Deployment
 - Template halaman, stylesheet, dan skrip sumber berada di `.github/site-source/`.
-- `npm run build` menghasilkan halaman dan aset siap-publikasi langsung di root repository, termasuk 47 route, route folder, header/footer bersama, detail, sitemap, metadata SEO, dan path GitHub Pages.
+- `npm run build` menghasilkan halaman dan aset siap-publikasi langsung di root repository, termasuk 50 route, route folder, header/footer bersama, detail, sitemap, metadata SEO, dan path GitHub Pages.
 - `npm run build:local` menghasilkan path root-relative untuk server lokal di `http://localhost:3000`; sebelum memublikasikan, jalankan kembali `npm run build` agar base path GitHub Pages `/Adas-interior` diterapkan.
 - Push hasil build ke branch `main`; GitHub Pages yang menerbitkan branch `main` dari root menyajikan file-file tersebut tanpa server aplikasi.
 - `material-library.json`, `projects.json`, dan `site-data.json` tetap menjadi sumber data di root. Foto katalog TACO memakai path aset lokal yang mempertahankan struktur folder sumber; kartu menampilkan folder/subfolder asal (aset root diberi label “Katalog utama”) dan membentuk URL gambar dari `base.href` agar kompatibel dengan GitHub Pages. Enam foto referensi produk disimpan di `assets/material-references/`; referensi resmi lain ditampilkan sebagai kartu teks tanpa menyalin gambar produsen.
-- Formulir memvalidasi data di browser lalu menyiapkan draf WhatsApp. Pengunjung harus menekan Kirim di WhatsApp; data tidak disimpan ke backend.
+- Formulir memvalidasi data di browser lalu menyiapkan draf WhatsApp. Pengunjung harus menekan Kirim di WhatsApp; data tidak disimpan ke backend. Form furniture menerima anggaran opsional, tetapi referensi gambar hanya melalui tautan/lampiran manual karena tidak ada upload server.
+- `docs/ROADMAP-CRM.md` menjelaskan prasyarat CRM online: API, database, autentikasi, kontrol akses, retensi, backup, dan keputusan pemilik sebelum provider dipilih.
 - Domain `adasinterior.com` belum terverifikasi resolusi DNS. Canonical dan sitemap tetap memakai URL GitHub Pages hingga domain dikonfirmasi.
 
 ## Shared Components
@@ -36,7 +37,7 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 - `data/material-library.json`, `data/harga-dasar.json`, `data/ahsp.json`, dan `data/template-rab.json`: hasil impor terstruktur dengan sumber file/sheet/baris.
 - `data/import-report.json`: hitungan hasil impor, material yang belum terklasifikasi, serta baris gagal/bermasalah.
 - `scripts/import-taco-assets.py` mengimpor 287 gambar katalog TACO dari `assets/projects/Matrial Taco/` ke `material-library.json` dan `data/material-library.json`. Harga, ketebalan, ukuran, serta data katalog yang tidak tersedia tetap ditandai placeholder, bukan dikarang.
-- Halaman `/material` memfilter kategori yang ada di katalog dan menyediakan panduan HPL, multipleks, blockboard, solid surface, quartz, marble, natural stone, finishing duco, hardware, serta elektronik. Sepuluh produk KTI, TACO Hardware, HOMEGA HPL, Philips Hue strip light, dan MODENA ditampilkan sebagai referensi dari situs resmi dengan tautan sumber; produk tersebut belum diverifikasi sebagai merek yang digunakan ADAS. Harga dan stok tidak ditebak; detail pasar/garansi regional harus diperiksa pada sumber.
+- Halaman `/material` memfilter kategori yang ada di katalog dan menyediakan panduan HPL, multipleks, blockboard, MDF, solid surface, quartz, marble, natural stone, finishing duco, hardware, elektronik, serta material konstruksi. Sepuluh produk KTI, TACO Hardware, HOMEGA HPL, Philips Hue strip light, dan MODENA ditampilkan sebagai referensi dari situs resmi dengan tautan sumber; produk tersebut belum diverifikasi sebagai merek yang digunakan ADAS. Harga dan stok tidak ditebak; detail pasar/garansi regional harus diperiksa pada sumber.
 - Halaman `/mebel` dan detail `/mebel/student-chair` menyediakan tautan referensi kursi siswa ke SIPLah Toko Ladang. Tautan pihak ketiga diberi label referensi dan tidak dianggap sebagai produk ADAS.
 - Halaman `/mebel` menampilkan sembilan visual inspirasi dari pengguna pada filter Hunian (4 gambar) dan Kantor (5 gambar). Semuanya dilabeli sebagai inspirasi, bukan bukti produk atau proyek yang telah dikerjakan.
 - `data/backups/<timestamp>/`: salinan JSON keluaran lama yang dibuat sebelum impor ulang.

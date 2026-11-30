@@ -7,8 +7,9 @@
   if (!form) return;
 
   const byId = (id) => document.getElementById(id);
-  const catalogUrl = new URL('data/rab-catalog.json', document.baseURI);
-  const logoUrl = new URL('assets/adas-interior-logo.png', document.baseURI);
+  const siteBaseUrl = new URL(document.querySelector('base')?.href || '/', window.location.origin);
+  const catalogUrl = new URL('data/rab-catalog.json', siteBaseUrl);
+  const logoUrl = new URL('assets/adas-interior-logo.png', siteBaseUrl);
   const currency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 2 });
   const linesElement = byId('rabLines');
   const categorySelect = byId('rabCategory');

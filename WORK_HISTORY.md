@@ -1,5 +1,13 @@
 # Work History
 
+## 2026-11-30 — Finalisasi audit dan dokumentasi bisnis
+
+- Memperbaiki URL katalog RAB agar memakai base site dari elemen `<base>`; route lokal `/rab-online/` sebelumnya meminta katalog pada subfolder yang salah.
+- Menambahkan panduan MDF dan material konstruksi, serta kolom anggaran opsional pada permintaan furniture.
+- Menyelaraskan jumlah rute, kontak terbaru, fitur WhatsApp, dan batas data AHSP dalam dokumentasi.
+- Mencatat roadmap CRM online yang memerlukan API, database, autentikasi, dan kebijakan akses.
+- Validasi: `npm run build:local` dan `npm test` lulus 14/14. Preview lokal menyajikan 115 uraian AHSP/10 kategori/13 subkategori, 297 kartu material tanpa gambar gagal yang sudah selesai dimuat, dan 19 gambar pada listing mebel tanpa gambar gagal. Preview lokal RAB memuat katalog tanpa 404 dan halaman material menampilkan 297 kartu; listing mebel memuat 19 gambar tanpa gambar gagal. Pemeriksaan HTTP publik mengembalikan 200 untuk beranda, Material, dan RAB. Interaksi form RAB/PDF, lintas perangkat nyata, dan custom domain belum diverifikasi. Belum di-commit/push.
+
 ## 2026-11-29 — Professionalization and static-site improvements
 
 - Preserved the existing static HTML/CSS/JavaScript architecture and shared build-generated layout.

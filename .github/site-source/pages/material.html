@@ -27,6 +27,11 @@
         <button data-category="Elektronik">Elektronik</button>
         <input id="materialSearch" type="search" placeholder="Cari merek atau nama material" aria-label="Cari material">
       </div>
+      <div class="material-gallery-controls" id="materialGalleryControls" hidden aria-label="Navigasi halaman katalog HPL">
+        <button class="button-outline" id="materialPrev" type="button" aria-label="Halaman gambar sebelumnya">← Sebelumnya</button>
+        <span id="materialPageStatus" aria-live="polite"></span>
+        <button class="button-outline" id="materialNext" type="button" aria-label="Halaman gambar berikutnya">Berikutnya →</button>
+      </div>
       <div class="page-grid" id="materialGrid"><p>Memuat katalog material...</p></div>
       <section class="material-guide-grid">
         <p class="eyebrow"><span></span> Panduan Material</p>
@@ -34,12 +39,14 @@
           <article class="page-card"><h2>HPL</h2><p>Lembaran laminasi dekoratif untuk permukaan panel furniture. HPL adalah lapisan finishing, bukan material struktur; substrat dan metode pemasangan tetap menentukan hasil.</p></article>
           <article class="page-card"><h2>Multipleks</h2><p>Papan dari lapisan veneer yang direkatkan. Pemilihan grade, ketebalan, dan perlindungan tepi perlu disesuaikan dengan fungsi serta kondisi ruang.</p></article>
           <article class="page-card"><h2>Blockboard</h2><p>Papan dengan inti bilah kayu dan lapisan permukaan. Karakter serta kecocokan pemakaian bergantung pada mutu produk dan spesifikasi pemasangan.</p></article>
+          <article class="page-card"><h2>MDF</h2><p>Papan serat kayu berkerapatan menengah dengan permukaan relatif rata untuk finishing yang sesuai. Lindungi dari air dan kelembapan; tanyakan grade, emisi, ketebalan, dan dukungan tepi pada pemasok.</p></article>
           <article class="page-card"><h2>Solid Surface</h2><p>Material komposit untuk countertop dan permukaan interior. Metode sambungan, perawatan, dan ketahanan perlu dikonfirmasi untuk produk yang dipilih.</p></article>
           <article class="page-card"><h2>Quartz</h2><p>Batu rekayasa yang umum dipakai pada permukaan meja. Komposisi, batas panas, dan petunjuk perawatan berbeda antarproduk.</p></article>
           <article class="page-card"><h2>Marble &amp; Natural Stone</h2><p>Batu alam memiliki variasi pola dan sifat. Tanyakan kebutuhan sealing, perawatan, ketebalan, serta toleransi variasi sebelum menentukan pilihan.</p></article>
           <article class="page-card"><h2>Finishing Duco</h2><p>Finishing cat semprot berwarna untuk permukaan furniture. Hasil ditentukan oleh persiapan substrat, sistem cat, proses aplikasi, dan perawatan.</p></article>
           <article class="page-card"><h2>Hardware Furniture</h2><p>Engsel, rel, handle, dan aksesoris memengaruhi gerak serta fungsi furniture. Cocokkan tipe, beban, ukuran, dan kebutuhan penggunaan dengan spesifikasi pabrikan.</p></article>
           <article class="page-card"><h2>Elektronik Built-in</h2><p>Oven, cooktop, cooker hood, dan perangkat lain perlu direncanakan bersama ukuran bukaan, ventilasi, daya, dan panduan pemasangan produk.</p></article>
+          <article class="page-card"><h2>Material Konstruksi</h2><p>Semen, agregat, baja, waterproofing, dan bahan pendukung dipilih berdasarkan gambar kerja, kondisi lokasi, spesifikasi, serta metode pelaksanaan. Periksa dokumen teknis dan kecocokan penggunaan dengan tenaga terkait.</p></article>
         </div>
       </section>
     </section>
@@ -50,16 +57,33 @@
     fetch('/material-library.json').then(response => response.json()).then(items => {
       const grid = document.querySelector('#materialGrid');
       const search = document.querySelector('#materialSearch');
+      const galleryControls = document.querySelector('#materialGalleryControls');
+      const pageStatus = document.querySelector('#materialPageStatus');
+      const pageSize = 9;
       const baseHref = document.querySelector('base')?.href || window.location.origin;
       const materialBasePath = new URL(baseHref, window.location.origin).pathname.replace(/\/+$/, '');
       let category = 'Semua';
+      let page = 0;
 
       function render() {
         const query = search.value.toLowerCase();
-        grid.innerHTML = items.filter(item => {
+        const filteredItems = items.filter(item => {
           const searchable = `${item.nama || ''} ${item.merek || ''} ${item.kode || ''} ${item.deskripsi || ''} ${item.source?.asset || ''} ${item.source?.line || ''}`.toLowerCase();
           return (category === 'Semua' || item.kategori === category) && searchable.includes(query);
-        }).map(item => {
+        });
+        const isHplGallery = Boolean(galleryControls && pageStatus && category === 'HPL' && filteredItems.some(item => item.foto));
+        const pageCount = isHplGallery ? Math.max(1, Math.ceil(filteredItems.length / pageSize)) : 1;
+        page = Math.min(page, pageCount - 1);
+        const visibleItems = isHplGallery
+          ? filteredItems.slice(page * pageSize, (page + 1) * pageSize)
+          : filteredItems;
+        if (galleryControls) galleryControls.hidden = !isHplGallery;
+        if (isHplGallery) {
+          pageStatus.textContent = `Halaman ${page + 1} dari ${pageCount} · ${filteredItems.length} gambar`;
+          document.querySelector('#materialPrev').disabled = page === 0;
+          document.querySelector('#materialNext').disabled = page >= pageCount - 1;
+        }
+        grid.innerHTML = visibleItems.map(item => {
           const photoUrl = item.foto
             ? (/^https?:\/\//i.test(item.foto) ? item.foto : `${materialBasePath}${item.foto}`)
             : '';
@@ -87,12 +111,23 @@
       document.querySelectorAll('[data-category]').forEach(button => {
         button.addEventListener('click', () => {
           category = button.dataset.category;
+          page = 0;
           document.querySelectorAll('[data-category]').forEach(categoryButton => categoryButton.classList.remove('active'));
           button.classList.add('active');
           render();
         });
       });
-      search.addEventListener('input', render);
+      search.addEventListener('input', () => { page = 0; render(); });
+      document.querySelector('#materialPrev')?.addEventListener('click', () => {
+        page = Math.max(0, page - 1);
+        render();
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.querySelector('#materialNext')?.addEventListener('click', () => {
+        page += 1;
+        render();
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       render();
     }).catch((error) => {
       console.error('Gagal memuat katalog material.', error);
