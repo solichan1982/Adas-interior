@@ -92,11 +92,11 @@
     byId('rabAiKeyClear').hidden = !hasKey;
     byId('rabAiUndo').disabled = !aiUndoSnapshot || aiBusy;
     byId('rabAiKeySave').disabled = aiBusy;
-    byId('rabAiChatInput').disabled = !enabled;
-    byId('rabAiFiles').disabled = !enabled;
-    byId('rabAiAttach').disabled = !enabled;
-    byId('rabAiSend').disabled = !enabled || (!byId('rabAiChatInput').value.trim() && !aiPendingFiles.length);
-    byId('rabAiNewChat').disabled = !enabled;
+    byId('rabAiChatInput').disabled = aiBusy;
+    byId('rabAiFiles').disabled = aiBusy;
+    byId('rabAiAttach').disabled = aiBusy;
+    byId('rabAiSend').disabled = aiBusy || (!byId('rabAiChatInput').value.trim() && !aiPendingFiles.length);
+    byId('rabAiNewChat').disabled = aiBusy;
   }
 
   function renderAIChatMessage(role, text, files = []) {
@@ -212,6 +212,11 @@
     const text = input.value.trim();
     const files = [...aiPendingFiles];
     if (!text && !files.length) return;
+    if (!readAIKey()) {
+      setAIStatus('Simpan API key Anthropic terlebih dahulu. Pesan dan lampiran Anda tetap siap; belum ada yang dikirim.', true);
+      byId('rabAiKey').focus();
+      return;
+    }
     setAIBusy(true, 'Asisten AI sedang menganalisa pesan dan lampiran…');
     try {
       const content = await buildChatContent(text, files);
@@ -949,6 +954,7 @@
     renderPendingAIFileList();
     setAIStatus('Percakapan baru siap.');
   });
+  updateAIAvailability();
   byId('rabAiCancel').addEventListener('click', () => { aiDraft = null; byId('rabAiPreview').hidden = true; setAIStatus('Pratinjau dibatalkan. RAB Anda tidak berubah.'); });
   byId('rabAiApply').addEventListener('click', () => {
     if (!aiDraft || !window.confirm(`Terapkan ${aiDraft.items.length} item draf AI ke RAB? Baris RAB saat ini akan diganti dan dapat dipulihkan dengan tombol Urungkan.`)) return;

@@ -168,6 +168,9 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(rab, /Lampirkan file\/foto/);
     assert.match(rab, /id="rabAiSend"/);
     assert.match(rab, /id="rabAiChatLog"/);
+    assert.doesNotMatch(rab, /<textarea id="rabAiChatInput"[^>]*disabled/);
+    assert.doesNotMatch(rab, /<button class="button-outline" type="button" id="rabAiAttach" disabled/);
+    assert.doesNotMatch(rab, /<button class="button-dark" type="button" id="rabAiSend" disabled/);
     const rabClient = fs.readFileSync(path.join(outputDirectory, 'rab-online.js'), 'utf8');
     assert.match(rabClient, /Harga dasar dapat diubah/);
     assert.match(rabClient, /ANTHROPIC_MODEL = 'claude-sonnet-5'/);
