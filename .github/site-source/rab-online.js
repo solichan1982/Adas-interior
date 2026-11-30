@@ -3,6 +3,9 @@
 
   const STORAGE_KEY = 'adas-interior-rab-draft-v1';
   const NUMBER_KEY = 'adas-interior-rab-numbers-v1';
+  const AI_KEY_STORAGE = 'adas-interior-rab-anthropic-key-v1';
+  const ANTHROPIC_MODEL = 'claude-sonnet-5';
+  const AI_SYSTEM_PROMPT = `Kamu adalah asisten RAB konstruksi dan interior di Indonesia. Gunakan referensi AHSP dan harga dasar yang diberikan sebagai acuan utama; jangan mengarang data sumber. Jika harga tak tersedia, sebutkan sebagai estimasi yang harus dicek di lapangan. Jika membaca ukuran dari gambar/denah dan skalanya tidak jelas, tanyakan dulu dan jangan menebak; tandai volume hasil bacaan sebagai perkiraan untuk diverifikasi. Untuk susun/perbaiki RAB, jawab ringkas dalam bahasa Indonesia lalu sertakan blok JSON: {"judul":"...","proyek":"...","item":[{"no":"1","uraian":"...","satuan":"m2","volume":0,"harga_satuan":0,"keterangan":"..."}]}. JSON hanya memiliki uraian, satuan, volume, harga_satuan, keterangan; jangan menghitung jumlah/subtotal/total.`;
   const form = document.querySelector('#rabForm');
   if (!form) return;
 
@@ -30,6 +33,9 @@
   let logoDataUrl = '';
   let logoReady = false;
   let pdfUrl = '';
+  let aiDraft = null;
+  let aiUndoSnapshot = null;
+  let aiBusy = false;
 
   function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -38,6 +44,155 @@
   }
 
   function money(value) { return currency.format(Number(value) || 0); }
+
+  function getCurrentRABForAI() {
+    const rows = [...linesElement.querySelectorAll('[data-rab-line]')].map((row) => {
+      const description = row.dataset.mode === 'manual'
+        ? row.querySelector('[data-manual-description]')?.value.trim()
+        : jobsById.get(row.dataset.jobId)?.description;
+      const unitPrice = row.dataset.mode === 'manual'
+        ? Number(row.querySelector('[data-manual-price]')?.value || 0)
+        : Number(row.querySelector('[data-line-unit-price]')?.textContent.replace(/[^0-9,-]/g, '').replace(/\./g, '').replace(',', '.') || 0);
+      return { uraian: description || '', satuan: row.querySelector('[data-line-unit]')?.value.trim() || '', volume: Number(row.querySelector('[data-line-quantity]')?.value || 0), harga_satuan: unitPrice, mode: row.dataset.mode };
+    });
+    return { identitas: Object.fromEntries([...document.querySelectorAll('[data-project-field]')].map((input) => [input.dataset.projectField, input.value.trim()])), item: rows };
+  }
+
+  function relevantAIReferences(query) {
+    if (!catalog) return { source: null, jobs: [], baseRates: { materials: [], labor: [], equipment: [] } };
+    const words = String(query).toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 2);
+    const score = (text) => words.reduce((total, word) => total + (text.toLowerCase().includes(word) ? 1 : 0), 0);
+    const jobs = catalog.jobs.map((job) => ({ job, score: score(`${job.code} ${job.description} ${job.unit} ${job.categoryId}`) })).filter((entry) => entry.score).sort((a, b) => b.score - a.score).slice(0, 10).map(({ job }) => ({ kode: job.code, uraian: job.description, satuan: job.unit, harga_acuan: job.workbookUnitPrice, koefisien: job.components.map((component) => ({ uraian: component.description, satuan: component.unit, koefisien: component.coefficient, harga_dasar: component.sourceUnitPrice })), sumber: job.source }));
+    const rates = {};
+    for (const group of ['materials', 'labor', 'equipment']) {
+      rates[group] = catalog.baseRates[group].map((item) => ({ item, score: score(`${item.name} ${item.code} ${item.unit}`) })).filter((entry) => entry.score).sort((a, b) => b.score - a.score).slice(0, 8).map(({ item }) => ({ nama: item.name, kode: item.code, satuan: item.unit, harga: item.basePrice ?? item.dailyPrice ?? item.hourlyPrice, sumber: item.source }));
+    }
+    return { source: catalog.source, jobs, baseRates: rates };
+  }
+
+  function setAIStatus(message, error = false) {
+    const status = byId('rabAiStatus');
+    status.textContent = message;
+    status.classList.toggle('is-error', error);
+  }
+
+  function readAIKey() {
+    try { return localStorage.getItem(AI_KEY_STORAGE) || ''; } catch { return ''; }
+  }
+
+  function updateAIAvailability() {
+    const hasKey = Boolean(readAIKey());
+    const enabled = hasKey && !aiBusy;
+    byId('rabAiCalculate').disabled = !enabled;
+    byId('rabAiReview').disabled = !enabled;
+    byId('rabAiKeyClear').hidden = !hasKey;
+    byId('rabAiUndo').disabled = !aiUndoSnapshot || aiBusy;
+    byId('rabAiKeySave').disabled = aiBusy;
+  }
+
+  function validateAIItems(payload) {
+    if (!payload || !Array.isArray(payload.item) || !payload.item.length) throw new Error('Respons AI tidak memuat daftar item RAB yang valid. Coba perjelas instruksi Anda.');
+    return payload.item.map((item, index) => {
+      const description = String(item.uraian || '').trim();
+      const unit = String(item.satuan || '').trim();
+      const quantity = Number(item.volume);
+      const unitPrice = Number(item.harga_satuan);
+      if (!description || !unit || !Number.isFinite(quantity) || quantity < 0 || !Number.isFinite(unitPrice) || unitPrice < 0) throw new Error(`Item AI nomor ${index + 1} tidak lengkap atau berisi angka yang tidak valid.`);
+      return { description, unit, quantity, unitPrice, note: String(item.keterangan || '') };
+    });
+  }
+
+  function parseAIJSON(text) {
+    const match = String(text).match(/```json\s*([\s\S]*?)```/i);
+    if (!match) throw new Error('Draf belum memiliki blok JSON RAB. Minta AI menyusun RAB dalam format item terstruktur.');
+    let parsed;
+    try { parsed = JSON.parse(match[1]); } catch { throw new Error('Format JSON dari AI tidak valid. Coba ulangi permintaan dengan uraian lebih sederhana.'); }
+    return parsed;
+  }
+
+  async function callRABAI(task, prompt, currentRAB) {
+    const key = readAIKey();
+    if (!key) throw new Error('Simpan API key Anthropic terlebih dahulu.');
+    const context = relevantAIReferences(`${prompt} ${JSON.stringify(currentRAB)}`);
+    const userContent = `${task}\n\nInstruksi pengguna:\n${prompt || '(Gunakan RAB yang sedang terisi.)'}\n\nData RAB saat ini (format adapter; baca saja):\n${JSON.stringify(currentRAB)}\n\nReferensi katalog AHSP dan harga dasar yang cocok (nilai sumber perlu verifikasi):\n${JSON.stringify(context)}\n\nJika tugas menyusun RAB, sertakan blok JSON sesuai format sistem. Jangan mengisi subtotal atau total.`;
+    const response = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: ANTHROPIC_MODEL, max_tokens: 5000, system: AI_SYSTEM_PROMPT, messages: [{ role: 'user', content: userContent }] }) });
+    if (response.status === 401) throw new Error('API key ditolak. Periksa key Anthropic Anda, lalu simpan kembali.');
+    if (response.status === 402 || response.status === 429) throw new Error('Saldo atau batas penggunaan Anthropic tidak mencukupi. Periksa Billing dan spending limit akun Anda.');
+    if (response.status === 413) throw new Error('Permintaan terlalu besar untuk diproses. Ringkas perintah atau kurangi jumlah item RAB.');
+    if (!response.ok) {
+      let detail = '';
+      try { detail = (await response.json()).error?.message || ''; } catch { /* Non-JSON API error. */ }
+      throw new Error(`Anthropic gagal memproses permintaan (${response.status})${detail ? `: ${detail}` : '.'}`);
+    }
+    const data = await response.json();
+    const answer = (data.content || []).filter((part) => part.type === 'text').map((part) => part.text).join('\n').trim();
+    if (!answer) throw new Error('AI mengirim jawaban kosong. Silakan coba lagi.');
+    return answer;
+  }
+
+  function setAIBusy(busy, message = '') {
+    aiBusy = busy;
+    if (message) setAIStatus(message);
+    updateAIAvailability();
+  }
+
+  function showAIError(error) {
+    const message = error instanceof TypeError
+      ? 'Koneksi ke Anthropic gagal. Periksa internet dan izin koneksi browser, lalu coba lagi.'
+      : (error.message || 'Permintaan AI gagal diproses. Silakan coba lagi.');
+    setAIStatus(message, true);
+  }
+
+  function showAIPreview(answer) {
+    const payload = parseAIJSON(answer);
+    aiDraft = { title: String(payload.judul || 'Draf RAB AI'), project: String(payload.proyek || ''), items: validateAIItems(payload.item) };
+    byId('rabAiPreviewHeading').textContent = aiDraft.title;
+    byId('rabAiPreviewNote').textContent = 'Tinjau dan verifikasi semua angka. Tekan “Terapkan ke RAB” hanya jika Anda setuju; kalkulator halaman akan menghitung jumlah dan total.';
+    byId('rabAiPreviewRows').innerHTML = aiDraft.items.map((item) => `<tr><td>${escapeHtml(item.description)}</td><td>${escapeHtml(item.unit)}</td><td>${escapeHtml(item.quantity)}</td><td>${escapeHtml(money(item.unitPrice))}</td><td>${escapeHtml(item.note)}</td></tr>`).join('');
+    byId('rabAiPreview').hidden = false;
+    byId('rabAiFindings').hidden = true;
+    byId('rabAiPreview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setAIStatus('Pratinjau tersedia. RAB Anda belum diubah.');
+  }
+
+  function runAICalculation() {
+    const prompt = byId('rabAiPrompt').value.trim();
+    const current = getCurrentRABForAI();
+    if (!prompt && !current.item.length) { setAIStatus('Tulis perintah singkat atau isi data RAB sebelum meminta draf.', true); return; }
+    byId('rabAiCalculate').disabled = true;
+    setAIBusy(true, 'AI sedang menyusun draf. RAB aktif belum berubah…');
+    callRABAI('Susun draf item pekerjaan, satuan, volume, dan harga satuan. Jika RAB sudah berisi data, jadikan data tersebut konteks; jangan menganggap permintaan ini sebagai persetujuan mengubahnya.', prompt, current)
+      .then(showAIPreview)
+      .catch(showAIError)
+      .finally(() => setAIBusy(false));
+  }
+
+  function reviewRABWithAI() {
+    let current;
+    try { current = getCurrentRABForAI(); } catch (error) { setAIStatus(error.message, true); return; }
+    if (!current.item.length) { setAIStatus('Belum ada item untuk diperiksa. Tambahkan item RAB terlebih dahulu.', true); return; }
+    setAIBusy(true, 'AI sedang memeriksa RAB. Data tidak akan diubah…');
+    callRABAI('Periksa RAB secara read-only: cari volume janggal, kewajaran harga terhadap referensi yang diberikan, dan pekerjaan penting yang mungkin terlewat. Jangan menyusun JSON dan jangan mengubah data. Jelaskan asumsi dan temuan secara spesifik.', byId('rabAiPrompt').value.trim(), current)
+      .then((answer) => { const panel = byId('rabAiFindings'); panel.textContent = answer; panel.hidden = false; byId('rabAiPreview').hidden = true; setAIStatus('Pemeriksaan selesai. RAB tidak diubah.'); })
+      .catch(showAIError)
+      .finally(() => setAIBusy(false));
+  }
+
+  function snapshotCurrentLines() {
+    return [...linesElement.querySelectorAll('[data-rab-line]')].map((row) => row.dataset.mode === 'manual'
+      ? { mode: 'manual', description: row.querySelector('[data-manual-description]').value, quantity: row.querySelector('[data-line-quantity]').value, unit: row.querySelector('[data-line-unit]').value, unitPrice: row.querySelector('[data-manual-price]').value }
+      : { mode: 'ahsp', jobId: row.dataset.jobId, quantity: row.querySelector('[data-line-quantity]').value, priceOverrides: Object.fromEntries([...row.querySelectorAll('[data-component-rate]')].map((input) => [input.dataset.componentId, input.value])) });
+  }
+
+  function restoreLineSnapshot(snapshot) {
+    linesElement.replaceChildren();
+    byId('rabEmptyState').hidden = snapshot.length > 0;
+    snapshot.forEach((line) => {
+      if (line.mode === 'manual') addManualRow(line);
+      else { const job = jobsById.get(line.jobId); if (job) addAhspRow(job, line.quantity, line.priceOverrides || {}); }
+    });
+    refresh();
+  }
 
   function pdfText(value) {
     return String(value ?? '')
@@ -586,6 +741,41 @@
   byId('shareRab').addEventListener('click', () => {
     try { shareOrSendWhatsApp(); } catch (error) { actionNotice.textContent = error.message; }
   });
+  byId('rabAiKeySave').addEventListener('click', () => {
+    const keyInput = byId('rabAiKey');
+    const key = keyInput.value.trim();
+    if (!key) { setAIStatus('Tempel API key Anthropic terlebih dahulu.', true); return; }
+    try { localStorage.setItem(AI_KEY_STORAGE, key); keyInput.value = ''; setAIStatus('API key tersimpan hanya di browser ini.'); updateAIAvailability(); }
+    catch { setAIStatus('Browser tidak dapat menyimpan key. Periksa pengaturan penyimpanan browser.', true); }
+  });
+  byId('rabAiKeyClear').addEventListener('click', () => {
+    localStorage.removeItem(AI_KEY_STORAGE);
+    byId('rabAiKey').value = '';
+    setAIStatus('API key dihapus dari browser ini.');
+    updateAIAvailability();
+  });
+  byId('rabAiCalculate').addEventListener('click', runAICalculation);
+  byId('rabAiReview').addEventListener('click', reviewRABWithAI);
+  byId('rabAiCancel').addEventListener('click', () => { aiDraft = null; byId('rabAiPreview').hidden = true; setAIStatus('Pratinjau dibatalkan. RAB Anda tidak berubah.'); });
+  byId('rabAiApply').addEventListener('click', () => {
+    if (!aiDraft || !window.confirm(`Terapkan ${aiDraft.items.length} item draf AI ke RAB? Baris RAB saat ini akan diganti dan dapat dipulihkan dengan tombol Urungkan.`)) return;
+    aiUndoSnapshot = snapshotCurrentLines();
+    linesElement.replaceChildren();
+    byId('rabEmptyState').hidden = true;
+    aiDraft.items.forEach((item) => addManualRow({ description: item.description, unit: item.unit, quantity: item.quantity, unitPrice: item.unitPrice }));
+    aiDraft = null;
+    byId('rabAiPreview').hidden = true;
+    updateAIAvailability();
+    setAIStatus('Draf diterapkan sebagai pekerjaan manual. Jumlah dan total dihitung oleh kalkulator. Gunakan Urungkan untuk memulihkan RAB sebelumnya.');
+  });
+  byId('rabAiUndo').addEventListener('click', () => {
+    if (!aiUndoSnapshot) return;
+    const snapshot = aiUndoSnapshot;
+    aiUndoSnapshot = null;
+    restoreLineSnapshot(snapshot);
+    updateAIAvailability();
+    setAIStatus('Baris RAB sebelum penerapan AI telah dipulihkan.');
+  });
   byId('closeRabPreview').addEventListener('click', () => byId('rabPreviewDialog').close());
   byId('rabPreviewDialog').addEventListener('close', () => {
     byId('rabPdfPreview').removeAttribute('src');
@@ -603,6 +793,7 @@
     })
     .then((data) => {
       catalog = data;
+      updateAIAvailability();
       jobsById = new Map(data.jobs.map((job) => [job.id, job]));
       populateCategories();
       noticeElement.textContent = `Data sumber: ${data.source.file} · ${data.source.ahspSheet}. ${data.jobs.length} uraian analisis pada ${data.categories.length} kategori dan ${data.categories.reduce((sum, category) => sum + category.subcategories.length, 0)} subkategori. Daftar harga: ${data.baseRates.materials.length} bahan, ${data.baseRates.labor.length} upah, ${data.baseRates.equipment.length} alat. ${data.source.notice}`;

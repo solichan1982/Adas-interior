@@ -457,6 +457,40 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
 .rab-preview-toolbar button { border: 1px solid var(--line); background: #fffdf9; padding: 8px 14px; font: inherit; cursor: pointer; }
 .rab-preview-dialog iframe { display: block; width: 100%; height: calc(100% - 54px); border: 0; }
 .rab-privacy-note { max-width: 850px; line-height: 1.65; }
+.rab-ai-panel { display: grid; gap: 16px; padding: clamp(20px, 4vw, 32px); }
+.rab-ai-heading { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+.rab-ai-heading h2 { margin: 0 0 8px; }
+.rab-ai-heading p:not(.eyebrow), .rab-ai-privacy, .rab-ai-footnote, .rab-ai-guide { color: #62665f; line-height: 1.65; }
+.rab-ai-privacy, .rab-ai-footnote { margin: 0; }
+.rab-ai-key-row, .rab-ai-prompt-row { display: grid; gap: 8px; }
+.rab-ai-key-row > label, .rab-ai-prompt-row > label { color: var(--ink); font-size: 13px; font-weight: 600; }
+.rab-ai-key-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.rab-ai-key-row input, .rab-ai-prompt-row textarea { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 2px; background: #fffdf9; padding: 12px; color: var(--ink); font: inherit; }
+.rab-ai-key-row input { flex: 1 1 320px; }
+.rab-ai-key-row input:focus, .rab-ai-prompt-row textarea:focus { outline: 2px solid #a88960; outline-offset: 1px; }
+.rab-ai-prompt-row textarea { resize: vertical; max-height: 180px; }
+.rab-ai-guide { padding: 12px 16px; background: #f3efe7; font-size: 13px; }
+.rab-ai-guide summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.rab-ai-guide ol { margin-bottom: 0; padding-left: 22px; }
+.rab-ai-status { margin: 0; padding: 12px 14px; background: #f3efe7; color: #51483b; line-height: 1.5; }
+.rab-ai-status.is-error { background: #faece8; color: #9b3d31; }
+.rab-ai-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.rab-ai-actions button:disabled { cursor: not-allowed; opacity: .5; }
+.rab-ai-prompt-row small { color: #686b64; }
+.rab-ai-preview, .rab-ai-findings { min-width: 0; padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); background: #fffdf9; }
+.rab-ai-preview h3 { margin: 0 0 8px; }
+.rab-ai-preview > p { color: #62665f; line-height: 1.55; }
+.rab-ai-table-wrap { overflow-x: auto; margin: 16px 0; }
+.rab-ai-table-wrap table { width: 100%; min-width: 650px; border-collapse: collapse; }
+.rab-ai-table-wrap th, .rab-ai-table-wrap td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+.rab-ai-table-wrap th { background: #f3efe7; }
+.rab-ai-findings { white-space: pre-wrap; line-height: 1.7; overflow-wrap: anywhere; }
+.rab-ai-panel [hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .rab-ai-key-row > div, .rab-ai-actions { align-items: stretch; flex-direction: column; }
+  .rab-ai-key-row > div > *, .rab-ai-actions button { width: 100%; }
+  .rab-ai-heading { align-items: stretch; flex-direction: column; }
+}
 @media (max-width: 720px) {
   .rab-project-grid, .rab-picker-grid, .rab-charges-grid { grid-template-columns: minmax(0, 1fr); }
   .rab-picker-grid .rab-search, .rab-picker-grid .rab-job-select { grid-column: auto; }

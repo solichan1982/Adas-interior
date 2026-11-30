@@ -79,6 +79,19 @@
         <p id="rabActionNotice" class="location-copy" role="status" aria-live="polite"></p>
       </form>
       <p class="location-copy rab-privacy-note"><strong>Catatan data:</strong> Draft disimpan hanya di browser/perangkat ini. PDF dibuat di perangkat Anda. Web Share dapat membagikan file PDF jika didukung browser; jika tidak, PDF akan diunduh dan WhatsApp dibuka dengan instruksi untuk melampirkan file tersebut.</p>
+
+      <section class="page-card rab-ai-panel" aria-labelledby="rabAiHeading">
+        <div class="rab-ai-heading"><div><p class="eyebrow"><span></span> Fitur opsional · BYOK</p><h2 id="rabAiHeading">Asisten AI RAB</h2><p>Gunakan API key Anthropic Anda sendiri. Kalkulasi RAB lama tetap tersedia tanpa AI.</p></div><button class="button-outline" type="button" id="rabAiKeyClear" hidden>Hapus API key</button></div>
+        <p class="rab-ai-privacy">API key hanya tersimpan di browser Anda dan dikirim langsung ke Anthropic, bukan ke server ADAS. Biaya pemakaian dibayar dari saldo akun Anthropic Anda.</p>
+        <div class="rab-ai-key-row"><label for="rabAiKey">API Key Claude</label><div><input id="rabAiKey" type="password" autocomplete="off" placeholder="Tempel API key Anthropic"><button class="button-outline" type="button" id="rabAiKeySave">Simpan key</button><a class="text-link" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Dapatkan API Key ↗</a></div></div>
+        <details class="rab-ai-guide"><summary>Panduan membuat API key dan batas biaya</summary><ol><li>Buka <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Console · API Keys</a>, lalu login atau daftar.</li><li>Isi saldo pada <a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener noreferrer">halaman Billing</a>.</li><li>Klik “Create Key”, beri nama khusus untuk penggunaan ini, lalu salin key.</li><li>Tempel key pada kolom di atas. Pertimbangkan spending limit di console.</li></ol></details>
+        <p class="rab-ai-status" id="rabAiStatus" role="status">Isi dan simpan API key untuk mengaktifkan Asisten AI.</p>
+        <div class="rab-ai-actions"><button class="button-dark" type="button" id="rabAiCalculate" disabled>Hitung dengan AI</button><button class="button-outline" type="button" id="rabAiReview" disabled>Periksa RAB dengan AI</button><button class="button-outline" type="button" id="rabAiUndo" disabled>Urungkan</button></div>
+        <div class="rab-ai-prompt-row"><label for="rabAiPrompt">Perintah singkat (opsional)<textarea id="rabAiPrompt" rows="2" placeholder="Contoh: rumah 6x12 satu lantai, dinding bata, atap baja ringan"></textarea></label><small>Jika dikosongkan, AI memakai identitas dan item RAB yang sedang terisi.</small></div>
+        <section id="rabAiPreview" class="rab-ai-preview" aria-labelledby="rabAiPreviewHeading" hidden><h3 id="rabAiPreviewHeading">Pratinjau draf AI</h3><p id="rabAiPreviewNote"></p><div class="rab-ai-table-wrap"><table><thead><tr><th>Uraian</th><th>Satuan</th><th>Volume</th><th>Harga satuan</th><th>Keterangan</th></tr></thead><tbody id="rabAiPreviewRows"></tbody></table></div><div class="rab-ai-actions"><button class="button-dark" type="button" id="rabAiApply">Terapkan ke RAB</button><button class="button-outline" type="button" id="rabAiCancel">Batal</button></div></section>
+        <div id="rabAiFindings" class="rab-ai-findings" aria-live="polite" hidden></div>
+        <p class="rab-ai-footnote">Draf dan analisa AI adalah estimasi, bukan perhitungan resmi. Harga dan volume perlu diverifikasi dengan data proyek serta kondisi lapangan. Jumlah dan total tetap dihitung oleh kalkulator RAB di halaman ini.</p>
+      </section>
     </section>
   </main>
   <dialog id="rabPreviewDialog" class="rab-preview-dialog" aria-label="Preview dokumen RAB PDF">

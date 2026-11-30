@@ -1,5 +1,13 @@
 # Progress ADAS Interior
 
+## Asisten AI RAB — fitur tambahan
+- Panel BYOK ditambahkan pada halaman RAB Online: simpan/hapus key lokal, panduan key, tombol Hitung dan Periksa.
+- Draf AI ditampilkan sebagai pratinjau terpisah; terapkan hanya lewat konfirmasi browser, dengan Undo snapshot. Hasil masuk sebagai baris manual melalui adapter sehingga kalkulasi dan data AHSP lama tetap dipakai apa adanya. Periksa RAB bersifat read-only.
+- Referensi yang dipilih dari katalog lokal dikirim langsung ke Anthropic API bersama permintaan; tidak ada backend. Harga yang tidak ditemukan tetap perlu diverifikasi.
+- Konstanta model: `ANTHROPIC_MODEL = 'claude-sonnet-5'` (mengikuti daftar model aktif resmi yang ditemukan saat implementasi; label `claude-sonnet-5-5` pada instruksi yang ditempel tidak cocok dengan daftar resmi).
+- Belum diverifikasi: panggilan API sungguhan (tidak ada API key pengguna), alur visual interaktif browser, dan publikasi URL.
+- Files: `.github/site-source/pages/rab-online.html`, `.github/site-source/rab-online.js`, `.github/site-source/styles.css`, `docs/ARSITEKTUR.md`.
+
 ## Status
 - Galeri proyek `/proyek` dan cuplikan di Beranda menggunakan foto lokal dari lampiran pengguna.
 - 11 item galeri beserta halaman detail dinamis dibuat dari `projects.json`.

@@ -53,6 +53,10 @@ Website multi-halaman statis menggunakan HTML, CSS, dan JavaScript. Node.js hany
 - Jalankan uji dengan `npm test`.
 - Keputusan biaya: RAB gratis untuk sementara; skema komersial ditunda. Login dan sistem transaksi tidak dibuat.
 - Nama produk estimator RAB: **HitungRAB**.
+- Panel opsional Asisten AI RAB berada di bawah form `/rab-online`. Pengunjung memakai Anthropic API key sendiri; key disimpan di localStorage browser dan dikirim langsung ke `api.anthropic.com`, tanpa backend. Model diatur oleh konstanta `ANTHROPIC_MODEL` pada `.github/site-source/rab-online.js` (saat ini `claude-sonnet-5`, model aktif di dokumentasi Anthropic saat implementasi).
+- AI hanya menghasilkan draf dan pemeriksaan read-only. Adapter membaca baris RAB lama (manual maupun AHSP) untuk konteks; hasil yang diterapkan menjadi baris manual supaya struktur dan kalkulasi AHSP lama tetap utuh. Preview mendahului konfirmasi apply; Undo memulihkan snapshot baris sebelumnya. Jumlah dan total tetap berasal dari `ADASRAB.calculateDetailedRAB`.
+- Acuan AI diambil secara relevansi terbatas dari `data/rab-catalog.json` (sumber generator: `data/ahsp.json`, `data/harga-dasar.json`, dan `data/import-report.json`); seluruh harga sumber perlu diverifikasi. Harga material khusus seperti HPL/solid surface tidak tersedia di katalog AHSP ini.
+- Library tambahan: tidak ada. Integrasi Anthropic memakai `fetch` browser langsung; output API ditampilkan sebagai teks aman dan tabel preview dibangun dengan escaping HTML.
 - Tiga anomali jumlah komponen dan 40 baris komponen yang tidak lengkap tetap didokumentasikan dan tidak dikoreksi diam-diam. Ini estimator lokal, bukan dokumen penawaran final; validitas harga harus dikonfirmasi. Tidak ada endpoint server atau API WhatsApp berbayar.
 
 ## Rute Utama

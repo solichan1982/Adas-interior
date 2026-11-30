@@ -136,7 +136,11 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.equal((mebel.match(/data-product-group="residential"/g) || []).length, 10);
     assert.equal((mebel.match(/data-product-group="office"/g) || []).length, 10);
     assert.equal((mebel.match(/data-product-group="school"/g) || []).length, 5);
-    assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 6);
+    assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 1);
+    for (const image of ['school-classroom-desks.jpeg', 'school-student-desk.jpg', 'school-teacher-desk.png', 'school-library-furniture.png', 'school-laboratory-furniture.png']) {
+      assert.ok(mebel.includes(`/Adas-interior/assets/projects/${image}`), `${image} is rendered on the school furniture page`);
+      assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'projects', image)), `${image} is copied to the static build`);
+    }
     const inspirationImages = [
       'inspiration-home-blue-sofa.jpg',
       'inspiration-home-lounge-set.jpg',
@@ -156,7 +160,15 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(studentChair, /Referensi pihak ketiga dari SIPLah Toko Ladang/);
     assert.match(studentChair, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
     assert.match(rab, /Pilih uraian pekerjaan AHSP/);
-    assert.match(fs.readFileSync(path.join(outputDirectory, 'rab-online.js'), 'utf8'), /Harga dasar dapat diubah/);
+    assert.match(rab, /Asisten AI RAB/);
+    assert.match(rab, /Hitung dengan AI/);
+    assert.match(rab, /Periksa RAB dengan AI/);
+    assert.match(rab, /Terapkan ke RAB/);
+    const rabClient = fs.readFileSync(path.join(outputDirectory, 'rab-online.js'), 'utf8');
+    assert.match(rabClient, /Harga dasar dapat diubah/);
+    assert.match(rabClient, /ANTHROPIC_MODEL = 'claude-sonnet-5'/);
+    assert.match(rabClient, /anthropic-dangerous-direct-browser-access/);
+    assert.match(rabClient, /function snapshotCurrentLines/);
     assert.match(rab, /data-charge="taxRate"/);
     assert.match(rab, /Web Share/);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'rab-estimator.js')));
