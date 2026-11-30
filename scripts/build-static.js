@@ -65,11 +65,11 @@ const productCategories = [
   { slug: 'meeting-table', name: 'Meeting Table', group: 'office', image: '/assets/projects/inspiration-office-meeting-table.png', alt: 'Visual inspirasi meja rapat kantor; bukan dokumentasi produk ADAS' },
   { slug: 'filing-cabinet', name: 'Filing Cabinet', group: 'office', image: '/assets/projects/inspiration-office-filing-cabinet.png', alt: 'Visual inspirasi lemari arsip kantor; bukan dokumentasi produk ADAS' },
   { slug: 'reception-desk', name: 'Reception Desk', group: 'office', image: '/assets/projects/inspiration-office-reception-desk.png', alt: 'Visual inspirasi meja resepsionis kantor; bukan dokumentasi produk ADAS' },
-  { slug: 'student-desk', name: 'Student Desk', group: 'school' },
+  { slug: 'student-desk', name: 'Student Desk', group: 'school', image: '/assets/projects/school-student-desk.jpg', alt: 'Meja belajar siswa dengan area belajar; visual inspirasi, bukan dokumentasi proyek ADAS', secondaryImage: '/assets/projects/school-student-desk-inspiration.jpg', secondaryAlt: 'Siswa menggunakan meja belajar; gambar buatan AI sebagai visual inspirasi' },
   { slug: 'student-chair', name: 'Student Chair', group: 'school' },
-  { slug: 'teacher-desk', name: 'Teacher Desk', group: 'school' },
-  { slug: 'laboratory-furniture', name: 'Laboratory Furniture', group: 'school' },
-  { slug: 'library-furniture', name: 'Library Furniture', group: 'school' }
+  { slug: 'teacher-desk', name: 'Teacher Desk', group: 'school', image: '/assets/projects/school-teacher-desk.png', alt: 'Meja kerja guru di ruang kelas; visual referensi, bukan dokumentasi proyek ADAS', secondaryImage: '/assets/projects/school-teacher-desk-inspiration.jpg', secondaryAlt: 'Guru menggunakan meja kerja di ruang kelas; gambar buatan AI sebagai visual inspirasi' },
+  { slug: 'laboratory-furniture', name: 'Laboratory Furniture', group: 'school', image: '/assets/projects/school-laboratory-furniture.png', alt: 'Furnitur meja dan kabinet laboratorium sekolah; visual referensi, bukan dokumentasi proyek ADAS' },
+  { slug: 'library-furniture', name: 'Library Furniture', group: 'school', image: '/assets/projects/school-library-furniture.png', alt: 'Rak buku dan meja baca di perpustakaan; visual referensi, bukan dokumentasi proyek ADAS' }
 ];
 const studentChairReferenceUrl = 'https://siplah.tokoladang.co.id/produk/kursi-siswa.7687874';
 const furnitureInspirations = [
@@ -205,7 +205,7 @@ function createProjectCards(projects) {
 function createProductCards() {
   const categories = productCategories.map((product) => {
     const visual = product.image
-      ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"><span>VISUAL INSPIRASI</span></div>`
+      ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"><span>${product.slug === 'student-desk' || product.slug === 'teacher-desk' ? 'VISUAL REFERENSI' : 'VISUAL INSPIRASI'}</span></div>`
       : '<div class="product-photo-placeholder"><span>Foto produk belum tersedia</span></div>';
     const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
     return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${product.group === 'school' ? 'PENGADAAN SEKOLAH' : product.group === 'office' ? 'FURNITUR KANTOR' : 'FURNITUR HUNIAN'}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Spesifikasi, ukuran, material, dan ketersediaan dibahas sesuai kebutuhan proyek.</p><a class="text-link" href="/mebel/${product.slug}">Lihat detail <span>→</span></a>${schoolReference}</article>`;
@@ -222,11 +222,14 @@ function createStudentChairReference() {
 
 function createProductDetail(product) {
   const image = product.image
-    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}"><p>Visual inspirasi, bukan foto produk atau dokumentasi pekerjaan ADAS.</p></div>`
+    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}"><p>${product.slug === 'student-desk' || product.slug === 'teacher-desk' ? 'Visual referensi, bukan foto produk atau dokumentasi pekerjaan ADAS.' : 'Visual inspirasi, bukan foto produk atau dokumentasi pekerjaan ADAS.'}</p></div>`
     : '<div class="product-photo-placeholder product-detail-placeholder"><span>Foto produk belum tersedia</span></div>';
+  const secondaryImage = product.secondaryImage
+    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.secondaryImage)}" alt="${escapeHtml(product.secondaryAlt)}"><p>Visual inspirasi buatan AI untuk referensi katalog, bukan dokumentasi pekerjaan ADAS.</p></div>`
+    : '';
   const description = `Informasi ${product.name} ADAS Interior: ruang lingkup, spesifikasi, ukuran, material, dan penawaran dibahas sesuai kebutuhan proyek.`;
   const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
-  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${product.group === 'school' ? 'Furniture Sekolah' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian'}</p><h1>${escapeHtml(product.name)}</h1><p>Perencanaan sesuai fungsi, ukuran ruang, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}<div class="page-card"><h2>Spesifikasi berdasarkan kebutuhan</h2><p>Jenis material, finishing, ukuran, jumlah, dan ketersediaan dibahas setelah kebutuhan serta kondisi lokasi dipahami.</p><p>Harga tidak dicantumkan sebelum spesifikasi dan ruang lingkup disepakati.</p>${schoolReference}<a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Ajukan konsultasi <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${product.group === 'school' ? 'Furniture Sekolah' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian'}</p><h1>${escapeHtml(product.name)}</h1><p>Perencanaan sesuai fungsi, ukuran ruang, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}${secondaryImage}<div class="page-card"><h2>Spesifikasi berdasarkan kebutuhan</h2><p>Jenis material, finishing, ukuran, jumlah, dan ketersediaan dibahas setelah kebutuhan serta kondisi lokasi dipahami.</p><p>Harga tidak dicantumkan sebelum spesifikasi dan ruang lingkup disepakati.</p>${schoolReference}<a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Ajukan konsultasi <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
 }
 
 function createProjectDetail(project, siteData) {
