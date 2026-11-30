@@ -239,7 +239,7 @@ function createProjectDetail(project, siteData) {
 }
 
 function createBusinessSchema(siteData, siteUrl) {
-  return '<script type="application/ld+json">' + JSON.stringify({
+  const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     'name': 'ADAS Interior',
@@ -276,7 +276,8 @@ function createBusinessSchema(siteData, siteUrl) {
         'addressCountry': 'ID'
       }
     }]
-  }) + '</script>';
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(organization) + '</script>';
 }
 
 function injectSeoMetadata(html, sitePath, siteUrl) {
@@ -293,6 +294,15 @@ function injectSeoMetadata(html, sitePath, siteUrl) {
 
   const canonicalPath = sitePath === '/' ? '/' : `${sitePath}/`;
   const canonicalUrl = `${siteUrl}${canonicalPath}`;
+  const socialImage = `${siteUrl}/assets/projects/ruang-tamu-wardrobe.jpeg`;
+  const homepageSchema = sitePath === '/' ? '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    'name': 'Desain, Renovasi & Bangun Rumah',
+    'serviceType': ['Desain rumah', 'Desain arsitektur', 'Pembangunan rumah', 'Renovasi bangunan', 'Desain interior', 'Furnitur custom', 'Pekerjaan konstruksi', 'Perencanaan anggaran dan RAB'],
+    'provider': { '@type': 'Organization', 'name': 'ADAS Interior', 'url': `${siteUrl}/` },
+    'areaServed': ['Bogor', 'Jakarta', 'Depok', 'Tangerang', 'Bekasi', 'Cianjur', 'Karawang', 'Purbalingga', 'Purwokerto']
+  }) + '</script>' : '';
   const tags = [
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`,
     `<meta property="og:type" content="website">`,
@@ -301,8 +311,13 @@ function injectSeoMetadata(html, sitePath, siteUrl) {
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     `<meta property="og:description" content="${escapeHtml(description)}">`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`,
-    `<meta property="og:image" content="${escapeHtml(`${siteUrl}/assets/projects/ruang-tamu-wardrobe.jpeg`)}">`,
-    `<meta name="twitter:card" content="summary_large_image">`
+    `<meta property="og:image" content="${escapeHtml(socialImage)}">`,
+    `<meta property="og:image:alt" content="Visual inspirasi interior ADAS Interior">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${escapeHtml(socialImage)}">`,
+    homepageSchema
   ].join('');
   const cleaned = html
     .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')

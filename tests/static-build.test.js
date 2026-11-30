@@ -78,8 +78,14 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.equal(siteData.officeHours, null);
     assert.match(home, /<base href="\/Adas-interior\/">/);
     assert.match(home, /href="styles\.css"/);
-    assert.match(home, /<title>Jasa Desain Interior &amp; Mebel Custom \| ADAS Interior<\/title>/);
-    assert.match(home, /kitchen set, wardrobe, mebel custom, renovasi, dan RAB/);
+    assert.match(home, /<title>ADAS INTERIOR \| DESAIN, RENOVASI &amp; BANGUN RUMAH<\/title>/);
+    assert.match(home, /Ruang Impian Anda,<br><em>Kami Rencanakan<\/em><br>dan Wujudkan\./);
+    assert.match(home, /name="twitter:title" content="ADAS INTERIOR \| DESAIN, RENOVASI &amp; BANGUN RUMAH"/);
+    assert.match(home, /property="og:description" content="Layanan desain rumah, arsitektur, pembangunan dari nol, renovasi, desain interior, dan furnitur custom untuk hunian, kantor, serta bangunan komersial\."/);
+    const serviceSchemaJson = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)?.[1]?.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(serviceSchemaJson);
+    assert.equal(JSON.parse(serviceSchemaJson)['@type'], 'Service');
+    assert.match(home, /Ruang Impian Anda,/);
     assert.match(home, /class="whatsapp-float"[^>]*aria-label="Hubungi ADAS Interior melalui WhatsApp"><svg[^>]*viewBox="0 0 24 24"/);
     assert.doesNotMatch(home, /class="whatsapp-float"[^>]*>WA<\/a>/);
     assert.match(about, /href="\/Adas-interior\/styles\.css"/);
@@ -175,6 +181,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(home, /href="\/Adas-interior\/mebel\/kitchen-set"/);
     assert.match(home, /<link rel="canonical" href="https:\/\/solichan1982\.github\.io\/Adas-interior\/">/);
     assert.match(partnership, /property="og:title" content="Kemitraan &amp; Pengadaan Furniture \| ADAS Interior"/);
+    assert.match(partnership, /name="twitter:description"/);
     assert.match(about, /"@type":"Organization","name":"ADAS Interior","url":"https:\/\/solichan1982\.github\.io\/Adas-interior\//);
     assert.match(about, /"telephone":"\+6289663363038"/);
     const schemaJson = about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
