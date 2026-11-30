@@ -81,7 +81,7 @@ document.querySelectorAll('[data-demo-form]').forEach((form) => {
     const message = form.querySelector('[data-form-success]');
     if (message) {
       message.hidden = false;
-      message.textContent = 'Membuka WhatsApp dengan draf pesan. Tekan Kirim di WhatsApp untuk mengirim; situs tidak menyimpan data.';
+      message.textContent = 'Membuka WhatsApp dengan draf pesan. Anda HARUS menekan tombol KIRIM di WhatsApp agar kami menerima permintaan. Situs tidak menyimpan data Anda.';
     }
     window.location.assign(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`);
   });
