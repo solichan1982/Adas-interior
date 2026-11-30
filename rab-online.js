@@ -441,15 +441,16 @@
     for (let page = 1; page <= totalPages; page += 1) {
       doc.setPage(page);
       doc.setDrawColor(...accent);
-      doc.line(left, 283, right, 283);
+      doc.line(left, 280, right, 280);
       doc.setFontSize(8);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(...charcoal);
-      doc.text('ADAS INTERIOR · Design · Plan · Build.', left, 289);
+      doc.text('ADAS INTERIOR · Design · Plan · Build.', left, 285);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.5);
       doc.setTextColor(...muted);
-      doc.text('WhatsApp 088663363038 · www.adasinterior.com', left, 293);
+      doc.text('Admin Desi 089663363038 · Admin Anisa +62 831-9473-0465', left, 289);
+      doc.text('www.adasinterior.com', left, 293);
       doc.text(`Dokumen ${pdfText(data.identity.number)} · ${page}/${totalPages}`, right, 293, { align: 'right' });
     }
     return doc;
@@ -519,7 +520,7 @@
       return;
     }
     downloadBlob(blob, fileName);
-    const whatsapp = document.body.dataset.whatsapp || '6288663363038';
+    const whatsapp = document.body.dataset.whatsapp || '6289663363038';
     const link = `https://wa.me/${encodeURIComponent(whatsapp)}?text=${encodeURIComponent(message)}`;
     actionNotice.textContent = 'PDF sudah diunduh. WhatsApp akan dibuka dengan pesan siap kirim; lampirkan PDF hasil unduhan sebelum menekan Kirim.';
     window.open(link, '_blank', 'noopener,noreferrer');

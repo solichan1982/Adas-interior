@@ -21,8 +21,8 @@
 ## Data Bisnis
 - Merek: ADAS Interior
 - Tagline: Design · Plan · Build
-- WhatsApp: 088663363038
-- Link WhatsApp: https://wa.me/6288663363038
+- WhatsApp Admin Desi: 089663363038 (https://wa.me/6289663363038)
+- WhatsApp Admin Anisa: +62 831-9473-0465 (https://wa.me/6283194730465)
 - Facebook: https://web.facebook.com/profile.php?id=61589252511729
 - YouTube: https://www.youtube.com/@adasinterior
 - Instagram: https://www.instagram.com/adasinterior?hvrq=bm94MXNzd3ZxeWN6

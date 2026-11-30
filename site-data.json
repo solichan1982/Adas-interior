@@ -1,8 +1,12 @@
 {
   "brand": "ADAS Interior",
   "tagline": "Design · Plan · Build",
-  "whatsapp": "6288663363038",
-  "whatsappDisplay": "088663363038",
+  "whatsapp": "6289663363038",
+  "whatsappDisplay": "089663363038",
+  "whatsappContacts": [
+    { "name": "Admin Desi", "number": "6289663363038", "display": "089663363038" },
+    { "name": "Admin Anisa", "number": "6283194730465", "display": "+62 831-9473-0465" }
+  ],
   "facebook": "https://web.facebook.com/profile.php?id=61589252511729",
   "youtube": "https://www.youtube.com/@adasinterior",
   "instagram": "https://www.instagram.com/adasinterior?hvrq=bm94MXNzd3ZxeWN6",

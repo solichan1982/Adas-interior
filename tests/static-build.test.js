@@ -163,11 +163,19 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(home, /<link rel="canonical" href="https:\/\/solichan1982\.github\.io\/Adas-interior\/">/);
     assert.match(partnership, /property="og:title" content="Kemitraan &amp; Pengadaan Furniture \| ADAS Interior"/);
     assert.match(about, /"@type":"Organization","name":"ADAS Interior","url":"https:\/\/solichan1982\.github\.io\/Adas-interior\//);
-    assert.match(about, /"telephone":"\+6288663363038"/);
+    assert.match(about, /"telephone":"\+6289663363038"/);
     const schemaJson = about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     assert.ok(schemaJson);
     const schema = JSON.parse(schemaJson);
     assert.equal(schema['@type'], 'Organization');
+    assert.deepEqual(schema.contactPoint.map((contact) => [contact.name, contact.telephone]), [
+      ['Admin Desi', '+6289663363038'],
+      ['Admin Anisa', '+6283194730465']
+    ]);
+    const contactPage = read(path.join('kontak', 'index.html'));
+    assert.match(contactPage, /Admin Desi.*089663363038/);
+    assert.match(contactPage, /Admin Anisa.*\+62 831-9473-0465/);
+    assert.match(contactPage, /wa\.me\/6283194730465/);
     assert.deepEqual(schema.department.map((branch) => branch['@type']), ['LocalBusiness', 'LocalBusiness']);
     assert.doesNotMatch(home, /12\+|EST\. 2013|hello@adasinterior\.com|Testimoni/);
     const bannerCases = [
@@ -237,7 +245,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
       return button;
     });
     const materialDocument = {
-      body: { dataset: { whatsapp: '6288663363038' } },
+      body: { dataset: { whatsapp: '6289663363038' } },
       querySelector(selector) {
         if (selector === '#materialGrid') return materialGrid;
         if (selector === '#materialSearch') return searchInput;

@@ -87,3 +87,8 @@
 - Ditambahkan preview/unduh PDF lokal dengan logo dan kontak ADAS, serta Web Share file jika tersedia; fallback WhatsApp menginstruksikan pengguna untuk melampirkan file unduhan. Nomor dokumen memakai sufiks acak dan pencatatan lokal, tanpa jaminan registri global lintas perangkat.
 - 40 baris komponen AHSP2016 tidak lengkap dikecualikan dari katalog; tiga anomali jumlah komponen sumber tetap dipertahankan dan dicatat. Harga tidak diverifikasi secara regional.
 - Status pengujian fitur dicatat setelah `npm test`, build, serta pemeriksaan browser: belum diverifikasi di browser produksi; dukungan Web Share bergantung perangkat.
+
+## Pembaruan kontak WhatsApp — 2026-11-30
+- Nomor salah sebelumnya diganti: Admin Desi `089663363038` (tautan `6289663363038`).
+- Menambahkan Admin Anisa `+62 831-9473-0465` (tautan `6283194730465`) ke halaman Kontak, footer, metadata kontak, dan footer PDF RAB.
+- Tombol/tautan WhatsApp umum memakai Admin Desi sebagai tujuan utama; pengguna dapat memilih Admin Anisa dari halaman Kontak.

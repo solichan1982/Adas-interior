@@ -181,7 +181,10 @@ function createBannerVideo(source, poster) {
 }
 
 function createFooter(siteData) {
-  return `<footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><div class="footer-column"><strong>Tagline</strong><p>Design · Plan · Build</p><strong>Hubungi</strong><a href="https://wa.me/${siteData.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp ${siteData.whatsappDisplay}</a></div><div class="footer-addresses"><div><strong>Kantor Pusat (Bogor)</strong><p>${siteData.locations.bogor.address}</p></div><div><strong>Cabang (Purbalingga)</strong><p>${siteData.locations.purbalingga.address}</p></div></div><div class="footer-links"><a href="/tentang-kami">Tentang</a><a href="/proyek">Proyek</a><a href="/layanan">Layanan</a><a href="/mebel">Mebel</a><a href="/material">Material</a><a href="/rab-online">RAB</a><a href="/booking-survey">Booking Survey</a><a href="/partnership">Kemitraan</a><a href="/kontak">Kontak</a></div>${createSocialLinks(siteData, 'footer-social')}<div class="footer-areas"><strong>Area Layanan</strong><p>${siteData.serviceAreas.join(' · ')}</p></div><p class="footer-copy">© 2026 ADAS Interior</p></footer>`;
+  const whatsappContacts = (siteData.whatsappContacts || [{ name: 'WhatsApp', number: siteData.whatsapp, display: siteData.whatsappDisplay }])
+    .map((contact) => `<a href="https://wa.me/${escapeHtml(contact.number)}" target="_blank" rel="noopener noreferrer">${escapeHtml(contact.name)} · ${escapeHtml(contact.display)}</a>`)
+    .join('<br>');
+  return `<footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><div class="footer-column"><strong>Tagline</strong><p>Design · Plan · Build</p><strong>Hubungi</strong>${whatsappContacts}</div><div class="footer-addresses"><div><strong>Kantor Pusat (Bogor)</strong><p>${siteData.locations.bogor.address}</p></div><div><strong>Cabang (Purbalingga)</strong><p>${siteData.locations.purbalingga.address}</p></div></div><div class="footer-links"><a href="/tentang-kami">Tentang</a><a href="/proyek">Proyek</a><a href="/layanan">Layanan</a><a href="/mebel">Mebel</a><a href="/material">Material</a><a href="/rab-online">RAB</a><a href="/booking-survey">Booking Survey</a><a href="/partnership">Kemitraan</a><a href="/kontak">Kontak</a></div>${createSocialLinks(siteData, 'footer-social')}<div class="footer-areas"><strong>Area Layanan</strong><p>${siteData.serviceAreas.join(' · ')}</p></div><p class="footer-copy">© 2026 ADAS Interior</p></footer>`;
 }
 
 function createProjectCards(projects) {
@@ -243,6 +246,12 @@ function createBusinessSchema(siteData, siteUrl) {
     'url': `${siteUrl}/`,
     'logo': `${siteUrl}/assets/adas-interior-logo.png`,
     'telephone': `+${siteData.whatsapp}`,
+    'contactPoint': (siteData.whatsappContacts || []).map((contact) => ({
+      '@type': 'ContactPoint',
+      'telephone': `+${contact.number}`,
+      'name': contact.name,
+      'contactType': 'customer service'
+    })),
     'sameAs': [siteData.facebook, siteData.youtube, siteData.instagram],
     'areaServed': siteData.serviceAreas,
     'department': [{
@@ -322,7 +331,7 @@ function renderHtml(html, sitePath, siteData, projects, basePath, siteUrl) {
     updated = updated.replace('</head>', `${createBusinessSchema(siteData, siteUrl)}</head>`);
   }
   updated = injectSeoMetadata(updated, sitePath, siteUrl);
-  updated = updated.replace(/<body\b([^>]*)>/i, `<body$1 data-whatsapp="${escapeHtml(siteData.whatsapp)}">`);
+  updated = updated.replace(/<body\b([^>]*)>/i, `<body$1 data-whatsapp="${escapeHtml(siteData.whatsapp)}" data-whatsapp-contacts="${escapeHtml(JSON.stringify(siteData.whatsappContacts || []))}">`);
   const whatsappButton = `<a class="whatsapp-float" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent('Halo ADAS Interior, saya ingin konsultasi layanan ADAS Interior')}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp ADAS Interior">WA</a>`;
   updated = updated.replace('</body>', `${whatsappButton}</body>`);
 
