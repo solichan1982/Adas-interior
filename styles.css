@@ -410,6 +410,21 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
 .rab-rate { max-width: 460px; }
 
 /* RAB online workspace */
+.rab-user-guide { padding-bottom: 0; }
+.rab-guide-card { padding: clamp(20px, 4vw, 32px); }
+.rab-guide-card > summary { cursor: pointer; color: var(--ink); font-size: clamp(20px, 2vw, 26px); font-weight: 600; }
+.rab-guide-intro { color: #62665f; line-height: 1.65; }
+.rab-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 28px; }
+.rab-guide-step { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 14px; padding: 18px; border: 1px solid var(--line); background: #fffdf9; }
+.rab-guide-step > span { color: #a88960; font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; }
+.rab-guide-step h3, .rab-guide-ai h3, .rab-guide-help h3 { margin: 0 0 8px; color: var(--ink); }
+.rab-guide-step p, .rab-guide-ai li, .rab-guide-help li { color: #62665f; font-size: 13px; line-height: 1.65; }
+.rab-guide-step p { margin: 0 0 8px; }
+.rab-guide-step a { display: inline-block; margin-top: 4px; color: #755b37; font-size: 12px; font-weight: 600; }
+.rab-guide-tip { padding: 10px 12px; background: #f3efe7; }
+.rab-guide-ai, .rab-guide-help { margin-top: 18px; padding: 18px; background: #f3efe7; }
+.rab-guide-ai ol, .rab-guide-help ul { margin-bottom: 0; padding-left: 22px; }
+.rab-guide-ai li + li, .rab-guide-help li + li { margin-top: 7px; }
 .rab-workspace { display: grid; gap: 24px; }
 .rab-source-note { margin: 0; }
 .rab-project-card, .rab-picker, .rab-charge-card { padding: clamp(20px, 4vw, 32px); }
@@ -519,6 +534,7 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
   .rab-ai-heading { align-items: stretch; flex-direction: column; }
 }
 @media (max-width: 720px) {
+  .rab-guide-grid { grid-template-columns: minmax(0, 1fr); }
   .rab-project-grid, .rab-picker-grid, .rab-charges-grid { grid-template-columns: minmax(0, 1fr); }
   .rab-picker-grid .rab-search, .rab-picker-grid .rab-job-select { grid-column: auto; }
   .rab-line-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
