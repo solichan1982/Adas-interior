@@ -2,6 +2,7 @@
 
 ## Asisten AI RAB — fitur tambahan
 - Panel BYOK ditambahkan pada halaman RAB Online: simpan/hapus key lokal, panduan key, tombol Hitung dan Periksa.
+- Chat sekarang memiliki tombol Kirim dan Lampirkan file/foto; menerima JPG/PNG/GIF/WebP, PDF, TXT, CSV, MD (maksimal 5 file dan 10 MB per pesan). Lampiran dikirim langsung ke Anthropic hanya setelah Kirim; Excel/Word belum didukung langsung.
 - Draf AI ditampilkan sebagai pratinjau terpisah; terapkan hanya lewat konfirmasi browser, dengan Undo snapshot. Hasil masuk sebagai baris manual melalui adapter sehingga kalkulasi dan data AHSP lama tetap dipakai apa adanya. Periksa RAB bersifat read-only.
 - Referensi yang dipilih dari katalog lokal dikirim langsung ke Anthropic API bersama permintaan; tidak ada backend. Harga yang tidak ditemukan tetap perlu diverifikasi.
 - Konstanta model: `ANTHROPIC_MODEL = 'claude-sonnet-5'` (mengikuti daftar model aktif resmi yang ditemukan saat implementasi; label `claude-sonnet-5-5` pada instruksi yang ditempel tidak cocok dengan daftar resmi).

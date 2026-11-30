@@ -164,11 +164,18 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(rab, /Hitung dengan AI/);
     assert.match(rab, /Periksa RAB dengan AI/);
     assert.match(rab, /Terapkan ke RAB/);
+    assert.match(rab, /id="rabAiFiles" type="file"/);
+    assert.match(rab, /Lampirkan file\/foto/);
+    assert.match(rab, /id="rabAiSend"/);
+    assert.match(rab, /id="rabAiChatLog"/);
     const rabClient = fs.readFileSync(path.join(outputDirectory, 'rab-online.js'), 'utf8');
     assert.match(rabClient, /Harga dasar dapat diubah/);
     assert.match(rabClient, /ANTHROPIC_MODEL = 'claude-sonnet-5'/);
     assert.match(rabClient, /anthropic-dangerous-direct-browser-access/);
     assert.match(rabClient, /function snapshotCurrentLines/);
+    assert.match(rabClient, /function sendAIChatMessage/);
+    assert.match(rabClient, /application\/pdf/);
+    assert.match(rabClient, /type: 'document'/);
     assert.match(rab, /data-charge="taxRate"/);
     assert.match(rab, /Web Share/);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'rab-estimator.js')));

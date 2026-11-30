@@ -36,6 +36,10 @@
   let aiDraft = null;
   let aiUndoSnapshot = null;
   let aiBusy = false;
+  let aiConversation = [];
+  let aiPendingFiles = [];
+  const AI_MAX_FILES = 5;
+  const AI_MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
   function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -88,6 +92,168 @@
     byId('rabAiKeyClear').hidden = !hasKey;
     byId('rabAiUndo').disabled = !aiUndoSnapshot || aiBusy;
     byId('rabAiKeySave').disabled = aiBusy;
+    byId('rabAiChatInput').disabled = !enabled;
+    byId('rabAiFiles').disabled = !enabled;
+    byId('rabAiAttach').disabled = !enabled;
+    byId('rabAiSend').disabled = !enabled || (!byId('rabAiChatInput').value.trim() && !aiPendingFiles.length);
+    byId('rabAiNewChat').disabled = !enabled;
+  }
+
+  function renderAIChatMessage(role, text, files = []) {
+    const empty = byId('rabAiChatEmpty');
+    empty.hidden = true;
+    const bubble = document.createElement('article');
+    bubble.className = `rab-ai-chat-message ${role === 'user' ? 'is-user' : 'is-assistant'}`;
+    const label = document.createElement('strong');
+    label.textContent = role === 'user' ? 'Anda' : 'Asisten AI';
+    bubble.append(label);
+    if (text) {
+      const body = document.createElement('p');
+      body.textContent = text;
+      bubble.append(body);
+    }
+    files.forEach((file) => {
+      const chip = document.createElement('span');
+      chip.className = 'rab-ai-chat-attachment';
+      chip.textContent = `📎 ${file.name}`;
+      bubble.append(chip);
+    });
+    byId('rabAiChatLog').append(bubble);
+    byId('rabAiChatLog').scrollTop = byId('rabAiChatLog').scrollHeight;
+    return bubble;
+  }
+
+  function renderPendingAIFileList() {
+    const list = byId('rabAiFileList');
+    list.replaceChildren();
+    aiPendingFiles.forEach((file, index) => {
+      const chip = document.createElement('div');
+      chip.className = 'rab-ai-file-chip';
+      if (file.type.startsWith('image/')) {
+        const preview = document.createElement('img');
+        preview.src = URL.createObjectURL(file);
+        preview.alt = `Pratinjau ${file.name}`;
+        preview.onload = () => URL.revokeObjectURL(preview.src);
+        chip.append(preview);
+      } else {
+        const icon = document.createElement('span');
+        icon.className = 'rab-ai-file-icon';
+        icon.textContent = file.type === 'application/pdf' ? 'PDF' : 'TXT';
+        chip.append(icon);
+      }
+      const name = document.createElement('span');
+      name.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.dataset.removeAiFile = String(index);
+      remove.setAttribute('aria-label', `Hapus lampiran ${file.name}`);
+      remove.textContent = '×';
+      chip.append(name, remove);
+      list.append(chip);
+    });
+    updateAIAvailability();
+  }
+
+  function acceptAIFiles(fileList) {
+    const accepted = [];
+    const allowed = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf', 'text/plain', 'text/csv', 'text/markdown']);
+    for (const file of fileList) {
+      const extension = file.name.split('.').pop().toLowerCase();
+      const mime = file.type || ({ txt: 'text/plain', csv: 'text/csv', md: 'text/markdown' }[extension] || '');
+      if (!allowed.has(mime)) { setAIStatus(`Format “${file.name}” belum didukung. Pilih foto, PDF, TXT, CSV, atau MD.`, true); continue; }
+      if (file.size <= 0) { setAIStatus(`File “${file.name}” kosong.`, true); continue; }
+      if (file.size > AI_MAX_UPLOAD_BYTES) { setAIStatus(`File “${file.name}” melebihi batas 10 MB.`, true); continue; }
+      if (aiPendingFiles.length + accepted.length >= AI_MAX_FILES) { setAIStatus('Maksimal 5 lampiran untuk satu pesan.', true); break; }
+      const currentTotal = aiPendingFiles.reduce((sum, item) => sum + item.size, 0) + accepted.reduce((sum, item) => sum + item.size, 0);
+      if (currentTotal + file.size > AI_MAX_UPLOAD_BYTES) { setAIStatus('Total lampiran per pesan maksimal 10 MB.', true); break; }
+      try { Object.defineProperty(file, 'aiMimeType', { value: mime }); } catch { /* MIME can be derived again from its filename below. */ }
+      accepted.push(file);
+    }
+    aiPendingFiles = [...aiPendingFiles, ...accepted];
+    byId('rabAiFiles').value = '';
+    renderPendingAIFileList();
+    if (accepted.length) setAIStatus(`${accepted.length} lampiran siap dikirim ke Anthropic saat Anda menekan Kirim.`);
+  }
+
+  async function fileAsBase64(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let offset = 0; offset < bytes.length; offset += chunkSize) binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+    return btoa(binary);
+  }
+
+  function aiMimeType(file) {
+    return file.aiMimeType || file.type || ({ txt: 'text/plain', csv: 'text/csv', md: 'text/markdown' }[file.name.split('.').pop().toLowerCase()] || 'application/octet-stream');
+  }
+
+  async function buildChatContent(text, files) {
+    const content = [];
+    const current = getCurrentRABForAI();
+    const refs = relevantAIReferences(`${text} ${JSON.stringify(current)}`);
+    const context = `Data RAB saat ini (format baca-saja): ${JSON.stringify(current)}\nAcuan AHSP/harga dasar relevan (harga perlu verifikasi): ${JSON.stringify(refs)}`;
+    if (text.trim()) content.push({ type: 'text', text: `${text.trim()}\n\n${context}` });
+    else content.push({ type: 'text', text: `Mohon analisa lampiran berikut dalam konteks RAB. ${context}` });
+    for (const file of files) {
+      const mime = aiMimeType(file);
+      if (mime.startsWith('image/')) {
+        content.push({ type: 'image', source: { type: 'base64', media_type: mime, data: await fileAsBase64(file) } });
+      } else if (mime === 'application/pdf') {
+        content.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: await fileAsBase64(file) } });
+      } else {
+        content.push({ type: 'text', text: `Isi lampiran ${file.name}:\n${await file.text()}` });
+      }
+    }
+    return content;
+  }
+
+  async function sendAIChatMessage() {
+    const input = byId('rabAiChatInput');
+    const text = input.value.trim();
+    const files = [...aiPendingFiles];
+    if (!text && !files.length) return;
+    setAIBusy(true, 'Asisten AI sedang menganalisa pesan dan lampiran…');
+    try {
+      const content = await buildChatContent(text, files);
+      const nextHistory = [...aiConversation, { role: 'user', content }];
+      const requestBody = { model: ANTHROPIC_MODEL, max_tokens: 5000, system: AI_SYSTEM_PROMPT, messages: nextHistory };
+      const serialized = JSON.stringify(requestBody);
+      if (new Blob([serialized]).size > 28 * 1024 * 1024) throw new Error('Percakapan dan lampiran melebihi batas aman. Mulai Percakapan baru atau kurangi ukuran file.');
+      const userBubble = renderAIChatMessage('user', text, files);
+      const waiting = renderAIChatMessage('assistant', 'Sedang menganalisa…');
+      const response = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': readAIKey(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: serialized });
+      if (response.status === 401) throw new Error('API key ditolak. Periksa key Anthropic Anda.');
+      if (response.status === 402 || response.status === 429) throw new Error('Saldo atau batas pemakaian Anthropic tidak mencukupi. Periksa Billing dan spending limit.');
+      if (response.status === 413) throw new Error('Ukuran lampiran/percakapan terlalu besar untuk Anthropic. Kurangi ukuran file lalu kirim ulang.');
+      if (!response.ok) {
+        let detail = '';
+        try { detail = (await response.json()).error?.message || ''; } catch { /* Keep the friendly status below. */ }
+        throw new Error(`Anthropic gagal memproses pesan (${response.status})${detail ? `: ${detail}` : '.'}`);
+      }
+      const data = await response.json();
+      const answer = (data.content || []).filter((part) => part.type === 'text').map((part) => part.text).join('\n').trim();
+      if (!answer) throw new Error('AI mengirim jawaban kosong. Silakan coba lagi.');
+      waiting.remove();
+      renderAIChatMessage('assistant', answer);
+      aiConversation = [...nextHistory, { role: 'assistant', content: answer }];
+      userBubble.dataset.savedMessage = 'true';
+      aiPendingFiles = [];
+      renderPendingAIFileList();
+      input.value = '';
+      input.style.height = '';
+      setAIStatus('Jawaban diterima. Lampiran hanya dikirim ke Anthropic untuk permintaan ini.');
+    } catch (error) {
+      if (error instanceof TypeError) error = new Error('Koneksi ke Anthropic gagal. Periksa internet dan izin koneksi browser, lalu coba lagi.');
+      const waiting = byId('rabAiChatLog').lastElementChild;
+      if (waiting?.classList.contains('is-assistant') && waiting.textContent.includes('Sedang menganalisa')) waiting.remove();
+      const pendingUser = [...byId('rabAiChatLog').querySelectorAll('.rab-ai-chat-message.is-user')].at(-1);
+      if (pendingUser && pendingUser.dataset.savedMessage !== 'true') pendingUser.remove();
+      renderAIChatMessage('assistant', error.message || 'Pesan gagal diproses. Silakan coba lagi.');
+      setAIStatus(error.message || 'Pesan gagal diproses. Silakan coba lagi.', true);
+    } finally {
+      setAIBusy(false);
+      updateAIAvailability();
+    }
   }
 
   function validateAIItems(payload) {
@@ -756,6 +922,33 @@
   });
   byId('rabAiCalculate').addEventListener('click', runAICalculation);
   byId('rabAiReview').addEventListener('click', reviewRABWithAI);
+  byId('rabAiAttach').addEventListener('click', () => byId('rabAiFiles').click());
+  byId('rabAiFiles').addEventListener('change', (event) => acceptAIFiles(event.target.files));
+  byId('rabAiFileList').addEventListener('click', (event) => {
+    const remove = event.target.closest('[data-remove-ai-file]');
+    if (!remove) return;
+    aiPendingFiles.splice(Number(remove.dataset.removeAiFile), 1);
+    renderPendingAIFileList();
+  });
+  byId('rabAiChatInput').addEventListener('input', (event) => {
+    event.target.style.height = 'auto';
+    event.target.style.height = `${Math.min(event.target.scrollHeight, 160)}px`;
+    updateAIAvailability();
+  });
+  byId('rabAiChatInput').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); if (!byId('rabAiSend').disabled) sendAIChatMessage(); }
+  });
+  byId('rabAiSend').addEventListener('click', sendAIChatMessage);
+  byId('rabAiNewChat').addEventListener('click', () => {
+    aiConversation = [];
+    aiPendingFiles = [];
+    byId('rabAiChatInput').value = '';
+    byId('rabAiChatLog').querySelectorAll('.rab-ai-chat-message').forEach((message) => message.remove());
+    byId('rabAiChatEmpty').hidden = false;
+    byId('rabAiChatEmpty').textContent = 'Percakapan baru. Ketik pertanyaan atau lampirkan file/foto untuk memulai.';
+    renderPendingAIFileList();
+    setAIStatus('Percakapan baru siap.');
+  });
   byId('rabAiCancel').addEventListener('click', () => { aiDraft = null; byId('rabAiPreview').hidden = true; setAIStatus('Pratinjau dibatalkan. RAB Anda tidak berubah.'); });
   byId('rabAiApply').addEventListener('click', () => {
     if (!aiDraft || !window.confirm(`Terapkan ${aiDraft.items.length} item draf AI ke RAB? Baris RAB saat ini akan diganti dan dapat dipulihkan dengan tombol Urungkan.`)) return;
