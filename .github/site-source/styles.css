@@ -475,7 +475,10 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
 .contact-hero-copy h1 { margin: 28px 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(48px,5.4vw,76px); line-height: 1.04; font-weight: 500; letter-spacing: -.03em; }
 .contact-hero-copy > p:last-child { max-width: 420px; color: #686b64; line-height: 1.75; }
 .contact-hero-image { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
-.whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: white; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(70,45,20,.22); }
+.whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 8px 24px rgba(20,80,45,.28); transition: transform .2s ease, box-shadow .2s ease; }
+.whatsapp-float:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(20,80,45,.34); }
+.whatsapp-float:focus-visible { outline: 3px solid #172319; outline-offset: 3px; }
+.whatsapp-float svg { display: block; width: 34px; height: 34px; fill: currentColor; }
 .principle-signature { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; }
 .principle-signature strong { display: block; font-size: 13px; letter-spacing: .18em; }
 .principle-signature p { margin: 8px 0 0; color: #62665f; line-height: 1.7; }

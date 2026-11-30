@@ -332,7 +332,7 @@ function renderHtml(html, sitePath, siteData, projects, basePath, siteUrl) {
   }
   updated = injectSeoMetadata(updated, sitePath, siteUrl);
   updated = updated.replace(/<body\b([^>]*)>/i, `<body$1 data-whatsapp="${escapeHtml(siteData.whatsapp)}" data-whatsapp-contacts="${escapeHtml(JSON.stringify(siteData.whatsappContacts || []))}">`);
-  const whatsappButton = `<a class="whatsapp-float" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent('Halo ADAS Interior, saya ingin konsultasi layanan ADAS Interior')}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp ADAS Interior">WA</a>`;
+  const whatsappButton = `<a class="whatsapp-float" href="https://wa.me/${siteData.whatsapp}?text=${encodeURIComponent('Halo ADAS Interior, saya ingin konsultasi layanan ADAS Interior')}" target="_blank" rel="noopener noreferrer" aria-label="Hubungi ADAS Interior melalui WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.13L2.25 22l5.02-1.28A9.94 9.94 0 1 0 12.04 2Zm0 18.08a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.98.76.8-2.9-.2-.31a8.14 8.14 0 1 1 6.81 3.76Zm4.47-6.1c-.24-.12-1.4-.69-1.61-.77-.22-.08-.37-.12-.53.12-.16.24-.61.77-.75.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.62-1.18-1.39-1.32-1.63-.14-.24-.02-.37.1-.49.11-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.53-1.28-.73-1.75-.19-.46-.39-.4-.53-.4h-.45c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 1.98s.86 2.3.98 2.46c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.57.18 1.08.15 1.49.09.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28Z"/></svg></a>`;
   updated = updated.replace('</body>', `${whatsappButton}</body>`);
 
   const banner = bannerImages[sitePath];

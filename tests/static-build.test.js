@@ -78,6 +78,10 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.equal(siteData.officeHours, null);
     assert.match(home, /<base href="\/Adas-interior\/">/);
     assert.match(home, /href="styles\.css"/);
+    assert.match(home, /<title>Jasa Desain Interior &amp; Mebel Custom \| ADAS Interior<\/title>/);
+    assert.match(home, /kitchen set, wardrobe, mebel custom, renovasi, dan RAB/);
+    assert.match(home, /class="whatsapp-float"[^>]*aria-label="Hubungi ADAS Interior melalui WhatsApp"><svg[^>]*viewBox="0 0 24 24"/);
+    assert.doesNotMatch(home, /class="whatsapp-float"[^>]*>WA<\/a>/);
     assert.match(about, /href="\/Adas-interior\/styles\.css"/);
     assert.match(home, /class="active" href="\/Adas-interior\/"/);
     assert.match(about, /Inspired by Nature, Designed with Purpose/);
@@ -91,6 +95,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'layanan-banner.mp4')));
     assert.match(booking, /class="page-hero with-banner video-banner"/);
     assert.match(booking, /src="\/Adas-interior\/assets\/videos\/booking-banner\.mp4"/);
+    assert.match(booking, /<title>Booking Konsultasi &amp; Survei Interior \| ADAS Interior<\/title>/);
     assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'videos', 'booking-banner.mp4')));
     assert.equal((home.match(/class="social-link social-link--(?:facebook|youtube|instagram)"/g) || []).length, 3);
     assert.match(home, /aria-label="Facebook ADAS Interior"/);
