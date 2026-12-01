@@ -1,0 +1,21 @@
+{
+  "name": "ADAS Interior",
+  "short_name": "ADAS Interior",
+  "description": "Desain interior, arsitektur, renovasi, furniture custom, dan RAB online",
+  "start_url": "/Adas-interior/",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#1d211e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/Adas-interior/assets/adas-interior-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "lifestyle"],
+  "lang": "id",
+  "dir": "ltr"
+}
