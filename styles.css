@@ -16,6 +16,7 @@ body {
   color: var(--ink);
   background: var(--cream);
   line-height: 1.6;
+  padding-top: 88px;
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -31,12 +32,13 @@ button { cursor: pointer; }
   grid-template-columns: 170px minmax(0, 1fr) 170px;
   align-items: center;
   border-bottom: 1px solid rgba(29,33,30,.12);
-  position: absolute;
-  z-index: 20;
+  position: fixed;
+  top: 0;
+  z-index: 100;
   color: var(--ink);
-  background: transparent;
+  background: var(--cream);
 }
-.header.inner-header { position: relative; background: var(--cream); }
+.header.inner-header { position: fixed; top: 0; background: var(--cream); }
 .brand {
   display: flex;
   align-items: center;

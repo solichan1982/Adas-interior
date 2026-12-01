@@ -22,12 +22,6 @@ if (menuButton && nav) {
   });
 }
 
-window.addEventListener('scroll', () => {
-  if (header && path === '/') {
-    header.style.background = window.scrollY > 100 ? 'rgba(255,252,246,.96)' : 'transparent';
-  }
-});
-
 const track = document.querySelector('#projectTrack');
 document.querySelector('#nextProject')?.addEventListener('click', () => track.scrollBy({ left: 380, behavior: 'smooth' }));
 document.querySelector('#prevProject')?.addEventListener('click', () => track.scrollBy({ left: -380, behavior: 'smooth' }));
