@@ -842,44 +842,52 @@
   }
 
   function encodeSharedRAB(data) {
-    const snapshot = {
-      version: 1,
-      identityFields: data.identityFields,
-      identity: data.identity,
-      template: byId('rabPdfTemplate')?.value || 'professional',
-      rows: data.calculation.items.map((item, index) => ({
+    const rowData = [];
+    for (let i = 0; i < data.calculation.items.length; i += 1) {
+      const item = data.calculation.items[i];
+      const sourceRow = data.rows[i];
+      rowData.push({
         description: item.description,
         unit: item.unit,
         quantity: item.quantity,
         unitPrice: item.unitPrice,
         subtotal: item.subtotal,
-        code: data.rows[index].mode === 'ahsp' ? data.rows[index].job.code : 'MANUAL'
-      })),
+        code: sourceRow.mode === 'ahsp' ? sourceRow.job.code : 'MANUAL'
+      });
+    }
+    const calc = data.calculation;
+    const snapshot = {
+      version: 1,
+      identityFields: data.identityFields,
+      identity: data.identity,
+      template: byId('rabPdfTemplate') ? byId('rabPdfTemplate').value : 'professional',
+      rows: rowData,
       calculation: {
-        items: data.calculation.items.map((item) => ({
-          description: item.description, unit: item.unit, quantity: item.quantity,
-          unitPrice: item.unitPrice, subtotal: item.subtotal
-        })),
-        subtotal: data.calculation.subtotal,
-        overheadRate: data.calculation.overheadRate,
-        overhead: data.calculation.overhead,
-        profitRate: data.calculation.profitRate,
-        profit: data.calculation.profit,
-        directAdditionalCost: data.calculation.directAdditionalCost,
-        taxRate: data.calculation.taxRate,
-        tax: data.calculation.tax,
-        total: data.calculation.total
-      })
+        items: rowData.map(function (row) {
+          return {
+            description: row.description,
+            unit: row.unit,
+            quantity: row.quantity,
+            unitPrice: row.unitPrice,
+            subtotal: row.subtotal
+          };
+        }),
+        subtotal: calc.subtotal,
+        overheadRate: calc.overheadRate,
+        overhead: calc.overhead,
+        profitRate: calc.profitRate,
+        profit: calc.profit,
+        directAdditionalCost: calc.directAdditionalCost,
+        taxRate: calc.taxRate,
+        tax: calc.tax,
+        total: calc.total
+      }
     };
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))))
-      .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
-    return encoded;
+    return btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))));
   }
 
   function decodeSharedRAB(encoded) {
-    const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
-    const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
-    const snapshot = JSON.parse(decodeURIComponent(escape(atob(padded))));
+    const snapshot = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(encoded)))));
     if (snapshot.version !== 1 || !snapshot.identityFields || !Array.isArray(snapshot.rows)
       || !snapshot.calculation || !Array.isArray(snapshot.calculation.items)
       || snapshot.rows.length !== snapshot.calculation.items.length) {
@@ -953,7 +961,7 @@
     const data = readDocumentData();
     const encoded = encodeSharedRAB(data);
     const shareUrl = new URL(window.location.pathname, window.location.origin);
-    shareUrl.hash = 'shared=' + encoded;
+    shareUrl.hash = 'shared=' + encodeURIComponent(encoded);
     const message = [
       'Berikut halaman RAB ADAS Interior untuk Anda lihat:',
       shareUrl.toString(),
@@ -988,6 +996,18 @@
     };
     image.onerror = () => { logoReady = true; refresh(); };
     image.src = logoUrl.href;
+  }
+
+  const sharedMatch = window.location.hash.match(/^#shared=(.+)$/);
+  if (sharedMatch) {
+    try {
+      const snapshot = decodeSharedRAB(sharedMatch[1]);
+      renderSharedRAB(snapshot);
+      initializeLogo();
+      return;
+    } catch (error) {
+      actionNotice.textContent = error.message || 'Tautan RAB tidak dapat dibuka.';
+    }
   }
 
   categorySelect.addEventListener('change', populateSubcategories);
@@ -1100,18 +1120,6 @@
   byId('rabPreviewDialog').addEventListener('click', (event) => {
     if (event.target === byId('rabPreviewDialog')) byId('rabPreviewDialog').close();
   });
-
-  const sharedMatch = window.location.hash.match(/^#shared=([A-Za-z0-9_-]+)$/);
-  if (sharedMatch) {
-    try {
-      const snapshot = decodeSharedRAB(sharedMatch[1]);
-      renderSharedRAB(snapshot);
-      initializeLogo();
-      return;
-    } catch (error) {
-      actionNotice.textContent = error.message || 'Tautan RAB tidak dapat dibuka.';
-    }
-  }
 
   fetch(catalogUrl)
     .then((response) => {
