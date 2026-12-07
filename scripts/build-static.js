@@ -36,7 +36,7 @@ const bannerImages = {
   '/tentang-kami': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg', video: '/assets/videos/desi.mp4' },
   '/layanan': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg', video: '/assets/videos/layanan-banner.mp4' },
   '/proyek': { selector: 'page-hero', image: '/assets/projects/kitchen-set-grey-wide.png' },
-  '/mebel': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
+  '/mebel': { selector: 'page-hero', image: '/assets/projects/ruang-tamu-wardrobe.jpeg' },
   '/material': { selector: 'page-hero', image: '/assets/projects/kitchen-set-black-countertop-closeup.png' },
   '/rab-online': { selector: 'page-hero', image: '/assets/projects/tim-adas-interior.jpeg' },
   '/blog': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
@@ -54,34 +54,19 @@ const bannerImages = {
   '/blog/tata-ruang-kamar-tidur-nyaman': { selector: 'page-hero', image: '/assets/projects/master-bedroom-custom.jpeg' }
 };
 const productCategories = [
-  { slug: 'kitchen-set', name: 'Kitchen Set', group: 'residential', image: '/assets/projects/kitchen-set-grey-wide.png', alt: 'Visual inspirasi kitchen set; bukan dokumentasi produk ADAS' },
-  { slug: 'wardrobe', name: 'Wardrobe', group: 'residential', image: '/assets/projects/wardrobe-dual-volume.jpeg', alt: 'Visual inspirasi wardrobe; bukan dokumentasi produk ADAS' },
-  { slug: 'tv-cabinet', name: 'TV Cabinet', group: 'residential', image: '/assets/projects/ruang-tamu-wardrobe.jpeg', alt: 'Visual inspirasi area kabinet televisi; bukan dokumentasi produk ADAS' },
-  { slug: 'dressing-table', name: 'Dressing Table', group: 'residential', image: '/assets/projects/bedroom-wardrobe-soft.jpeg', alt: 'Visual inspirasi area meja rias; bukan dokumentasi produk ADAS' },
-  { slug: 'dining-table', name: 'Dining Table', group: 'residential', image: '/assets/projects/ruang-keluarga-dapur-terbuka.png', alt: 'Visual inspirasi area makan; bukan dokumentasi produk ADAS' },
-  { slug: 'bedroom-furniture', name: 'Bedroom Furniture', group: 'residential', image: '/assets/projects/bedroom-modern-closet.jpeg', alt: 'Visual inspirasi furnitur kamar tidur; bukan dokumentasi produk ADAS' },
+  { slug: 'kitchen-set', name: 'Kitchen Set', group: 'residential', image: '/assets/projects/kitchen-set-grey-wide.png', alt: 'Kitchen set dengan tata letak kabinet dan area kerja' },
+  { slug: 'wardrobe', name: 'Wardrobe', group: 'residential', image: '/assets/projects/wardrobe-dual-volume.jpeg', alt: 'Wardrobe custom untuk penyimpanan kamar tidur' },
+  { slug: 'tv-cabinet', name: 'TV Cabinet', group: 'residential', image: '/assets/projects/ruang-tamu-wardrobe.jpeg', alt: 'Kabinet televisi dan furniture ruang keluarga' },
+  { slug: 'dining-table', name: 'Dining Table', group: 'residential', image: '/assets/projects/ruang-keluarga-dapur-terbuka.png', alt: 'Area makan dengan meja dan kursi' },
   { slug: 'office-desk', name: 'Office Desk', group: 'office' },
-  { slug: 'office-chair', name: 'Office Chair', group: 'office', image: '/assets/projects/inspiration-office-chair.png', alt: 'Visual inspirasi kursi kantor; bukan dokumentasi produk ADAS' },
-  { slug: 'meeting-table', name: 'Meeting Table', group: 'office', image: '/assets/projects/inspiration-office-meeting-table.png', alt: 'Visual inspirasi meja rapat kantor; bukan dokumentasi produk ADAS' },
-  { slug: 'filing-cabinet', name: 'Filing Cabinet', group: 'office', image: '/assets/projects/inspiration-office-filing-cabinet.png', alt: 'Visual inspirasi lemari arsip kantor; bukan dokumentasi produk ADAS' },
-  { slug: 'reception-desk', name: 'Reception Desk', group: 'office', image: '/assets/projects/inspiration-office-reception-desk.png', alt: 'Visual inspirasi meja resepsionis kantor; bukan dokumentasi produk ADAS' },
-  { slug: 'student-desk', name: 'Student Desk', group: 'school', image: '/assets/projects/school-student-desk.jpg', alt: 'Meja belajar siswa dengan area belajar; visual inspirasi, bukan dokumentasi proyek ADAS', secondaryImage: '/assets/projects/school-student-desk-inspiration.jpg', secondaryAlt: 'Siswa menggunakan meja belajar; gambar buatan AI sebagai visual inspirasi' },
-  { slug: 'student-chair', name: 'Student Chair', group: 'school', image: '/assets/projects/school-classroom-desks.jpeg', alt: 'Foto referensi ruang kelas dengan meja dan kursi siswa; bukan dokumentasi proyek ADAS' },
-  { slug: 'teacher-desk', name: 'Teacher Desk', group: 'school', image: '/assets/projects/school-teacher-desk.png', alt: 'Meja kerja guru di ruang kelas; visual referensi, bukan dokumentasi proyek ADAS', secondaryImage: '/assets/projects/school-teacher-desk-inspiration.jpg', secondaryAlt: 'Guru menggunakan meja kerja di ruang kelas; gambar buatan AI sebagai visual inspirasi' },
-  { slug: 'laboratory-furniture', name: 'Laboratory Furniture', group: 'school', image: '/assets/projects/school-laboratory-furniture.png', alt: 'Furnitur meja dan kabinet laboratorium sekolah; visual referensi, bukan dokumentasi proyek ADAS' },
-  { slug: 'library-furniture', name: 'Library Furniture', group: 'school', image: '/assets/projects/school-library-furniture.png', alt: 'Rak buku dan meja baca di perpustakaan; visual referensi, bukan dokumentasi proyek ADAS' }
-];
-const studentChairReferenceUrl = 'https://siplah.tokoladang.co.id/produk/kursi-siswa.7687874';
-const furnitureInspirations = [
-  { group: 'residential', name: 'Sofa Biru untuk Ruang Keluarga', image: '/assets/projects/inspiration-home-blue-sofa.jpg', alt: 'Visual inspirasi sofa biru di ruang hunian; bukan dokumentasi proyek ADAS' },
-  { group: 'residential', name: 'Set Ruang Duduk Natural', image: '/assets/projects/inspiration-home-lounge-set.jpg', alt: 'Visual inspirasi set ruang duduk dengan sofa dan kursi aksen; bukan dokumentasi proyek ADAS' },
-  { group: 'residential', name: 'Kursi Aksen Kayu', image: '/assets/projects/inspiration-home-accent-chair.jpg', alt: 'Visual inspirasi kursi aksen kayu; bukan dokumentasi produk ADAS' },
-  { group: 'residential', name: 'Sofa Dua Dudukan', image: '/assets/projects/inspiration-home-loveseat.jpg', alt: 'Visual inspirasi sofa dua dudukan untuk hunian; bukan dokumentasi proyek ADAS' },
-  { group: 'office', name: 'Interior Kantor Open Plan', image: '/assets/projects/inspiration-office-open-plan.png', alt: 'Visual inspirasi kantor open plan; bukan dokumentasi proyek ADAS' },
-  { group: 'office', name: 'Area Workstation Kantor', image: '/assets/projects/inspiration-office-workstation-divider.png', alt: 'Visual inspirasi area workstation kantor; bukan dokumentasi proyek ADAS' },
-  { group: 'office', name: 'Meja Kerja Modern', image: '/assets/projects/inspiration-office-desk.jpg', alt: 'Visual inspirasi meja kerja kantor; bukan dokumentasi produk ADAS' },
-  { group: 'office', name: 'Area Resepsionis', image: '/assets/projects/inspiration-office-reception.png', alt: 'Visual inspirasi area resepsionis kantor; bukan dokumentasi proyek ADAS' },
-  { group: 'office', name: 'Ruang Rapat', image: '/assets/projects/inspiration-office-meeting-room.png', alt: 'Visual inspirasi ruang rapat kantor; bukan dokumentasi proyek ADAS' }
+  { slug: 'office-chair', name: 'Office Chair', group: 'office', image: '/assets/projects/inspiration-office-chair.png', alt: 'Kursi kerja ergonomis untuk ruang kantor' },
+  { slug: 'meeting-table', name: 'Meeting Table', group: 'office', image: '/assets/projects/inspiration-office-meeting-table.png', alt: 'Meja rapat untuk ruang kantor' },
+  { slug: 'reception-desk', name: 'Reception Desk', group: 'office', image: '/assets/projects/inspiration-office-reception-desk.png', alt: 'Meja resepsionis untuk area penerimaan' },
+  { slug: 'solid-wood-dining-table', name: 'Meja Makan Kayu Solid', group: 'solid-wood', image: '/assets/projects/inspiration-home-lounge-set.jpg', alt: 'Furniture ruang makan dengan aksen kayu natural' },
+  { slug: 'solid-wood-chair', name: 'Kursi Kayu Solid', group: 'solid-wood', image: '/assets/projects/inspiration-home-accent-chair.jpg', alt: 'Kursi aksen dengan detail kayu natural' },
+  { slug: 'solid-wood-coffee-table', name: 'Coffee Table Kayu Solid', group: 'solid-wood' },
+  { slug: 'solid-wood-bed', name: 'Tempat Tidur Kayu Solid', group: 'solid-wood' },
+  { slug: 'solid-wood-cabinet', name: 'Kabinet Kayu Solid', group: 'solid-wood' }
 ];
 
 function escapeHtml(value) {
@@ -203,17 +188,13 @@ function createProjectCards(projects) {
 }
 
 function createProductCards() {
-  const categories = productCategories.map((product) => {
+  return productCategories.map((product) => {
     const visual = product.image
-      ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"><span>${product.slug === 'student-desk' || product.slug === 'teacher-desk' ? 'VISUAL REFERENSI' : 'VISUAL INSPIRASI'}</span></div>`
-      : '<div class="product-photo-placeholder"><span>Foto produk belum tersedia</span></div>';
-    const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
-    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${product.group === 'school' ? 'PENGADAAN SEKOLAH' : product.group === 'office' ? 'FURNITUR KANTOR' : 'FURNITUR HUNIAN'}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Spesifikasi, ukuran, material, dan ketersediaan dibahas sesuai kebutuhan proyek.</p><a class="text-link" href="/mebel/${product.slug}">Lihat detail <span>→</span></a>${schoolReference}</article>`;
+      ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"></div>`
+      : '<div class="product-photo-placeholder"><span>Rancang sesuai kebutuhan</span></div>';
+    const groupLabel = product.group === 'solid-wood' ? 'FURNITURE KAYU SOLID' : product.group === 'office' ? 'FURNITURE KANTOR' : 'FURNITURE HUNIAN';
+    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/mebel/${product.slug}">Diskusikan desain <span>→</span></a></article>`;
   }).join('');
-  const inspirations = furnitureInspirations.map((item) =>
-    `<article class="page-card inspiration-card" data-product-group="${item.group}"><div class="product-category-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" loading="lazy"><span>VISUAL INSPIRASI</span></div><span class="placeholder-label">INSPIRASI ${item.group === 'residential' ? 'HUNIAN' : 'KANTOR'}</span><h2>${escapeHtml(item.name)}</h2><p>Ilustrasi inspirasi, bukan foto proyek atau produk yang diklaim dikerjakan ADAS.</p></article>`
-  ).join('');
-  return `${categories}${inspirations}`;
 }
 
 function createStudentChairReference() {
@@ -222,14 +203,11 @@ function createStudentChairReference() {
 
 function createProductDetail(product) {
   const image = product.image
-    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}"><p>${product.slug === 'student-desk' || product.slug === 'teacher-desk' ? 'Visual referensi, bukan foto produk atau dokumentasi pekerjaan ADAS.' : 'Visual inspirasi, bukan foto produk atau dokumentasi pekerjaan ADAS.'}</p></div>`
-    : '<div class="product-photo-placeholder product-detail-placeholder"><span>Foto produk belum tersedia</span></div>';
-  const secondaryImage = product.secondaryImage
-    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.secondaryImage)}" alt="${escapeHtml(product.secondaryAlt)}"><p>Visual inspirasi buatan AI untuk referensi katalog, bukan dokumentasi pekerjaan ADAS.</p></div>`
-    : '';
-  const description = `Informasi ${product.name} ADAS Interior: ruang lingkup, spesifikasi, ukuran, material, dan penawaran dibahas sesuai kebutuhan proyek.`;
-  const schoolReference = product.slug === 'student-chair' ? createStudentChairReference() : '';
-  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${product.group === 'school' ? 'Furniture Sekolah' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian'}</p><h1>${escapeHtml(product.name)}</h1><p>Perencanaan sesuai fungsi, ukuran ruang, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}${secondaryImage}<div class="page-card"><h2>Spesifikasi berdasarkan kebutuhan</h2><p>Jenis material, finishing, ukuran, jumlah, dan ketersediaan dibahas setelah kebutuhan serta kondisi lokasi dipahami.</p><p>Harga tidak dicantumkan sebelum spesifikasi dan ruang lingkup disepakati.</p>${schoolReference}<a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Ajukan konsultasi <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
+    ? `<div class="product-detail-visual"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}"></div>`
+    : '<div class="product-photo-placeholder product-detail-placeholder"><span>Rancangan dibuat sesuai kebutuhan</span></div>';
+  const description = `Perencanaan ${product.name} oleh ADAS Interior, dengan pembahasan ukuran, material, konstruksi, finishing, dan detail sesuai kebutuhan proyek.`;
+  const groupLabel = product.group === 'solid-wood' ? 'Furniture Kayu Solid' : product.group === 'office' ? 'Furniture Kantor' : 'Furniture Hunian';
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(product.name)} Custom | ADAS Interior</title><meta name="description" content="${escapeHtml(description)}"><link rel="stylesheet" href="/styles.css"></head><body><header class="header" data-site-header></header><main><section class="page-hero"><p class="eyebrow"><span></span> ${groupLabel}</p><h1>${escapeHtml(product.name)}</h1><p>Furniture custom yang direncanakan mengikuti fungsi, ukuran ruang, karakter, dan kebutuhan pengguna.</p></section><section class="page-content product-detail-content">${image}<div class="page-card"><h2>Rancangan sesuai kebutuhan</h2><p>Pilihan material, ukuran, konstruksi, finishing, dan detail pengerjaan dibahas bersama sebelum penawaran disusun.</p><p>Untuk furniture kayu solid, jenis kayu dan karakter serat dapat dipilih sesuai fungsi serta anggaran.</p><a class="button-dark" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Konsultasikan kebutuhan <span>→</span></a></div></section></main><footer data-site-footer></footer><script src="/script.js"></script></body></html>`;
 }
 
 function createProjectDetail(project, siteData) {
