@@ -194,7 +194,7 @@ function createProductCards() {
       ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"></div>`
       : '<div class="product-photo-placeholder"><span>Rancang sesuai kebutuhan</span></div>';
     const groupLabel = product.group === 'solid-wood' ? 'FURNITURE KAYU SOLID' : product.group === 'office' ? 'FURNITURE KANTOR' : 'FURNITURE HUNIAN';
-    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/furniture-custom/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/furniture-custom/${product.slug}">Diskusikan desain <span>→</span></a></article>`;
+    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/booking-survey?jenis=${encodeURIComponent(product.name)}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/booking-survey?jenis=${encodeURIComponent(product.name)}">Diskusikan desain <span>→</span></a></article>`;
   }).join('');
 }
 
