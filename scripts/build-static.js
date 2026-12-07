@@ -9,6 +9,7 @@ const routes = {
   '/layanan': 'layanan.html',
   '/proyek': 'proyek.html',
   '/furniture-custom': 'furniture-custom.html',
+  '/mebel': 'mebel.html',
   '/material': 'material.html',
   '/rab-online': 'rab-online.html',
   '/booking-survey': 'booking-survey.html',
@@ -193,7 +194,7 @@ function createProductCards() {
       ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"></div>`
       : '<div class="product-photo-placeholder"><span>Rancang sesuai kebutuhan</span></div>';
     const groupLabel = product.group === 'solid-wood' ? 'FURNITURE KAYU SOLID' : product.group === 'office' ? 'FURNITURE KANTOR' : 'FURNITURE HUNIAN';
-    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/furniture-custom/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/mebel/${product.slug}">Diskusikan desain <span>→</span></a></article>`;
+    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/furniture-custom/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/furniture-custom/${product.slug}">Diskusikan desain <span>→</span></a></article>`;
   }).join('');
 }
 
@@ -447,7 +448,7 @@ function buildSite(options = {}) {
   const routeByFile = new Map(Object.entries(routes).map(([route, file]) => [file, route]));
   const canonicalRoutes = new Set(Object.keys(routes));
   for (const file of pageFiles) {
-    const detail = /^(blog|mebel|proyek)-(.+)\.html$/.exec(file);
+    const detail = /^(blog|furniture-custom|proyek)-(.+)\.html$/.exec(file);
     let sitePath = routeByFile.get(file);
     if (!sitePath && detail) {
       sitePath = `/${detail[1]}/${detail[2]}`;

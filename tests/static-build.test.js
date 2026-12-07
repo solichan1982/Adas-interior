@@ -57,12 +57,12 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     const services = read(path.join('layanan', 'index.html'));
     const contact = read(path.join('kontak', 'index.html'));
     const partnership = read(path.join('partnership', 'index.html'));
-    const mebel = read(path.join('mebel', 'index.html'));
-    const solidWood = read(path.join('mebel', 'solid-wood-chair', 'index.html'));
+    const mebel = read(path.join('furniture-custom', 'index.html'));
+    const solidWood = read(path.join('furniture-custom', 'solid-wood-chair', 'index.html'));
     const booking = read(path.join('booking-survey', 'index.html'));
     const blog = read(path.join('blog', 'index.html'));
     const blogArticle = read(path.join('blog', 'memilih-material-tahan-lama', 'index.html'));
-    const product = read(path.join('mebel', 'kitchen-set', 'index.html'));
+    const product = read(path.join('furniture-custom', 'kitchen-set', 'index.html'));
     const rab = read(path.join('rab-online', 'index.html'));
     const project = read(path.join('proyek', 'kitchen-set-abu-countertop-hitam', 'index.html'));
     const materialData = read('material-library.json');
