@@ -455,7 +455,7 @@
     row.dataset.rabLine = '';
     row.dataset.mode = 'ahsp';
     row.dataset.jobId = job.id;
-    row.innerHTML = `<header class="rab-line-header"><div><span class="rab-source-tag">PILIHAN AHSP · HARGA SUMBER PERLU DIVERIFIKASI</span><h3>${escapeHtml(job.description)}</h3><p>${escapeHtml(job.code)} · Sumber ${escapeHtml(job.source?.file)} / ${escapeHtml(job.source?.sheet)} baris ${escapeHtml(job.source?.row)} · satuan ${escapeHtml(job.unit)}</p></div><button type="button" class="rab-remove" data-remove-line aria-label="Hapus ${escapeHtml(job.description)}">×</button></header><div class="rab-line-inputs"><label>Volume pekerjaan<input data-line-quantity type="number" min="0" step="any" value="${escapeHtml(quantity)}" required></label><label>Satuan<input data-line-unit value="${escapeHtml(job.unit)}" readonly></label><label>Harga satuan pekerjaan<strong class="rab-line-unit-price" data-line-unit-price>—</strong><small>Koefisien × harga dasar + OH&amp;P AHSP</small></label><label>Jumlah biaya pekerjaan<strong data-line-total>—</strong><small>Volume × harga satuan</small></label></div><details class="rab-component-details"><summary>Rincian koefisien dan harga dasar (${job.components.length} komponen)</summary><div class="rab-component-table-wrap"><table class="rab-component-table"><thead><tr><th>Jenis</th><th>Komponen AHSP &amp; koefisien</th><th>Harga dasar dapat diubah (Rp)</th><th>Jumlah komponen (Rp)</th></tr></thead><tbody>${componentRows}</tbody></table></div><p class="rab-source-warning">Harga awal berasal dari workbook. Wilayah dan tanggal harga tidak tersedia; verifikasi harga sebelum memakai hasil untuk penawaran.</p><p class="rab-ahsp-overhead">AHSP menyimpan OH&amp;P ${ahspRate.toLocaleString('id-ID')}% pada analisis pekerjaan ini; nilai tersebut sudah masuk ke harga satuan dan tidak dihitung ulang pada overhead tambahan RAB.</p></details>`;
+    row.innerHTML = `<header class="rab-line-header"><div><span class="rab-source-tag">PILIHAN AHSP · HARGA SUMBER PERLU DIVERIFIKASI</span><h3>${escapeHtml(job.description)}</h3><p>${escapeHtml(job.code)} · Sumber ${escapeHtml(job.source?.file)} / ${escapeHtml(job.source?.sheet)} baris ${escapeHtml(job.source?.row)} · satuan ${escapeHtml(job.unit)}</p></div><button type="button" class="rab-remove" data-remove-line aria-label="Hapus ${escapeHtml(job.description)}">×</button></header><div class="rab-line-inputs"><label>Volume pekerjaan<input data-line-quantity type="number" min="0.000001" step="any" value="${escapeHtml(quantity)}" required></label><label>Satuan<input data-line-unit value="${escapeHtml(job.unit)}" readonly></label><label>Harga satuan pekerjaan<strong class="rab-line-unit-price" data-line-unit-price>—</strong><small>Koefisien × harga dasar + OH&amp;P AHSP</small></label><label>Jumlah biaya pekerjaan<strong data-line-total>—</strong><small>Volume × harga satuan</small></label></div><details class="rab-component-details"><summary>Rincian koefisien dan harga dasar (${job.components.length} komponen)</summary><div class="rab-component-table-wrap"><table class="rab-component-table"><thead><tr><th>Jenis</th><th>Komponen AHSP &amp; koefisien</th><th>Harga dasar dapat diubah (Rp)</th><th>Jumlah komponen (Rp)</th></tr></thead><tbody>${componentRows}</tbody></table></div><p class="rab-source-warning">Harga awal berasal dari workbook. Wilayah dan tanggal harga tidak tersedia; verifikasi harga sebelum memakai hasil untuk penawaran.</p><p class="rab-ahsp-overhead">AHSP menyimpan OH&amp;P ${ahspRate.toLocaleString('id-ID')}% pada analisis pekerjaan ini; nilai tersebut sudah masuk ke harga satuan dan tidak dihitung ulang pada overhead tambahan RAB.</p></details>`;
     linesElement.append(row);
     byId('rabEmptyState').hidden = true;
     refresh();
@@ -478,7 +478,7 @@
       const quantityRaw = quantityField?.value.trim() ?? '';
       if (quantityRaw === '') throw new TypeError(`Isi volume pekerjaan ${index + 1}.`);
       const quantity = Number(quantityRaw);
-      if (!Number.isFinite(quantity) || quantity < 0) throw new RangeError(`Volume pekerjaan ${index + 1} harus nol atau lebih.`);
+      if (!Number.isFinite(quantity) || quantity <= 0) throw new RangeError(`Volume pekerjaan ${index + 1} harus lebih besar dari nol.`);
       if (row.dataset.mode === 'manual') {
         const description = row.querySelector('[data-manual-description]').value.trim();
         const unit = row.querySelector('[data-line-unit]').value.trim();
@@ -647,7 +647,7 @@
     doc.setTextColor(...charcoal);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(17);
-    doc.text('RENCANA ANGGARAN BIAYA', 48, 17);
+    doc.text(template === 'minimal' ? 'RINGKASAN ANGGARAN BIAYA' : 'RENCANA ANGGARAN BIAYA', 48, 17);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...muted);
@@ -699,7 +699,7 @@
       const description = pdfText(item.description);
       const descriptionLines = doc.splitTextToSize(description, template === 'detail' ? 62 : 88);
       const codeLines = doc.splitTextToSize(pdfText(code), 30);
-      const rowHeight = Math.max(descriptionLines.length, codeLines.length, 1) * 4 + 5;
+      const rowHeight = Math.max(descriptionLines.length, template === 'detail' ? codeLines.length : 1, 1) * 4 + 5;
       if (y + rowHeight > bottom) {
         doc.addPage();
         y = 17;
@@ -709,7 +709,7 @@
       doc.setFontSize(7.1);
       doc.setTextColor(...charcoal);
       doc.text(String(index + 1), columns.no, y);
-      doc.text(codeLines, columns.code, y);
+      if (template === 'detail') doc.text(codeLines, columns.code, y);
       doc.text(descriptionLines, columns.description, y);
       doc.text(pdfText(item.quantity), columns.volume, y, { maxWidth: 12 });
       doc.text(pdfText(item.unit), columns.unit, y, { maxWidth: 12 });
@@ -750,7 +750,7 @@
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
     doc.setTextColor(...accent);
-    doc.text('CATATAN & KETENTUAN', left, y);
+    doc.text(template === 'minimal' ? 'INFORMASI' : 'CATATAN & KETENTUAN', left, y);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.4);
     doc.setTextColor(...muted);
@@ -820,8 +820,9 @@
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     pdfUrl = URL.createObjectURL(blob);
     byId('rabPdfPreview').src = pdfUrl;
+    byId('openRabPdfTab').href = pdfUrl;
     byId('rabPreviewDialog').showModal();
-    actionNotice.textContent = 'Pratinjau PDF dibuka. Periksa tampilan sebelum mengunduh.';
+    actionNotice.textContent = 'Pratinjau PDF dibuat. Jika tidak tampil di kotak ini, tekan “Buka PDF di tab baru”.';
   }
 
   function downloadPdf() {
@@ -979,6 +980,7 @@
   byId('closeRabPreview').addEventListener('click', () => byId('rabPreviewDialog').close());
   byId('rabPreviewDialog').addEventListener('close', () => {
     byId('rabPdfPreview').removeAttribute('src');
+    byId('openRabPdfTab').removeAttribute('href');
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     pdfUrl = '';
   });
