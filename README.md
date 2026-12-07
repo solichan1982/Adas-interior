@@ -1,6 +1,6 @@
 # ADAS Interior
 
-Website multi-halaman statis untuk company profile, galeri konsep, katalog furniture dan material, konsultasi, serta estimasi RAB.
+Website multi-halaman statis untuk company profile, galeri konsep, solusi desain, interior, renovasi dan furniture serta katalog material, konsultasi, serta estimasi RAB.
 
 ## Menjalankan dan menguji
 
@@ -17,9 +17,9 @@ Template, CSS, dan JavaScript sumber ada di `.github/site-source/`; edit di sana
 
 ## Halaman
 
-- Beranda, Tentang Kami, Layanan, Proyek, Mebel, Material, HitungRAB, Booking Survey, Blog, Kemitraan, Kontak.
+- Beranda, Tentang Kami, Layanan, Proyek, Solusi Ruang (desain, interior, renovasi hunian/kantor/sekolah), Material, HitungRAB, Booking Survey, Blog, Kemitraan, Kontak.
 - Proyek dan artikel mempunyai halaman detail tersendiri.
-- Enam kategori furniture hunian, lima kantor, dan lima sekolah mempunyai halaman detail kategori. Foto yang belum tersedia ditandai secara jelas; gambar inspirasi bukan klaim foto produk ADAS.
+- Halaman Solusi Ruang mengelompokkan layanan Hunian, Kantor, dan Sekolah; kategori furniture hunian, kantor, dan sekolah tetap memiliki halaman detail. Foto yang belum tersedia ditandai secara jelas; gambar inspirasi bukan klaim foto produk ADAS.
 - Setiap route memiliki judul, deskripsi meta, H1, canonical, Open Graph, header/footer bersama, dan navigasi aktif.
 
 ## Fitur dan batasan
