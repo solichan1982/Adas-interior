@@ -12,13 +12,13 @@
   <main>
     <section class="page-hero with-banner" style="--banner-image: url('/Adas-interior/assets/projects/tim-adas-interior.jpeg')">
       <p class="eyebrow"><span></span> HitungRAB · Analisis AHSP</p>
-      <h1>Rencana biaya<br><em>terbuka dan terukur.</em></h1>
-      <p>Pilih analisis pekerjaan dari workbook AHSP, periksa koefisien dan harga sumber, lalu sesuaikan harga yang sudah Anda verifikasi.</p>
+      <h1>Susun RAB<br><em>lebih mudah.</em></h1>
+      <p>Cari nama pekerjaan, masukkan volume, dan biarkan data AHSP menghitung harga satuan serta totalnya secara otomatis.</p>
       <a class="button-outline" href="#rabUserGuide">Panduan pakai RAB ↓</a>
     </section>
     <section class="page-content rab-user-guide" id="rabUserGuide" aria-labelledby="rabGuideHeading">
       <details class="page-card rab-guide-card" open>
-        <summary id="rabGuideHeading">Panduan memakai RAB Online</summary>
+        <summary id="rabGuideHeading">Cara memakai RAB (panduan singkat)</summary>
         <p class="rab-guide-intro">Ikuti langkah ini dari atas ke bawah. Kalkulator biasa bisa dipakai tanpa Asisten AI atau API key.</p>
         <div class="rab-guide-grid">
           <article class="rab-guide-step"><span>01</span><div><h3>Isi identitas proyek</h3><p>Masukkan nama pelanggan dan nama proyek. Nomor telepon dan lokasi boleh diisi bila tersedia. Nama pelanggan dan proyek diperlukan saat membuat dokumen PDF.</p><a href="#rabProjectHeading">Ke identitas proyek ↑</a></div></article>
@@ -35,28 +35,28 @@
     <section class="page-content rab-workspace">
       <div class="material-library-note rab-source-note" id="rabSourceNotice" role="status">Memuat referensi AHSP dan harga dasar…</div>
       <section class="page-card rab-project-card" aria-labelledby="rabProjectHeading">
-        <h2 id="rabProjectHeading">Identitas proyek</h2>
+        <h2 id="rabProjectHeading">Informasi proyek</h2>
         <div class="rab-project-grid">
-          <label>Nama pelanggan<input data-project-field="customer" autocomplete="name" required></label>
+          <label>Nama Anda / pelanggan<input data-project-field="customer" autocomplete="name" placeholder="Nama lengkap" required></label>
           <label>Nomor telepon<input data-project-field="phone" type="tel" autocomplete="tel"></label>
-          <label>Nama proyek<input data-project-field="project" required></label>
+          <label>Kebutuhan / nama proyek<input data-project-field="project" placeholder="Contoh: Renovasi dapur" required></label>
           <label>Lokasi proyek<input data-project-field="location" autocomplete="street-address"></label>
         </div>
         <p class="rab-document-number" id="rabDocumentNumber">Nomor dokumen dibuat saat RAB siap.</p>
       </section>
 
       <section class="rab-picker page-card" aria-labelledby="rabPickerHeading">
-        <h2 id="rabPickerHeading">Pilih uraian pekerjaan AHSP</h2>
-        <p>Filter kategori dan subkategori, atau cari nama maupun kode AHSP. Daftar hasil dibatasi agar mudah ditelusuri.</p>
+        <h2 id="rabPickerHeading">Tambah pekerjaan</h2>
+        <p>Ketik nama pekerjaan atau kode AHSP. Pilih hasil yang paling sesuai, lalu masukkan volumenya pada baris pekerjaan.</p>
         <div class="rab-picker-grid">
-          <label>Kategori pekerjaan<select id="rabCategory"><option value="">Semua kategori</option></select></label>
-          <label>Subkategori<select id="rabSubcategory" disabled><option value="">Semua subkategori</option></select></label>
-          <label class="rab-search">Cari uraian atau kode AHSP<input id="rabSearch" type="search" placeholder="Contoh: A.4.4.2.27 atau Pemasangan Acian" autocomplete="off"></label>
+          <label class="rab-advanced-filter">Kategori pekerjaan<select id="rabCategory"><option value="">Semua kategori</option></select></label>
+          <label class="rab-advanced-filter">Subkategori<select id="rabSubcategory" disabled><option value="">Semua subkategori</option></select></label>
+          <label class="rab-search">Cari nama pekerjaan / kode AHSP<input id="rabSearch" type="search" placeholder="Contoh: pasang keramik, plafon, cat tembok" autocomplete="off"></label>
           <label class="rab-job-select">Kode dan uraian pekerjaan<select id="rabJob" size="1"><option value="">Pilih kategori atau cari pekerjaan</option></select></label>
         </div>
         <div id="rabSelectedJob" class="rab-selected-job" hidden></div>
         <div class="rab-picker-actions">
-          <button class="button-dark" type="button" id="addAhspJob" disabled>Tambah pekerjaan AHSP <span>+</span></button>
+          <button class="button-dark" type="button" id="addAhspJob" disabled>Tambah baris pekerjaan <span>+</span></button>
           <button class="button-outline" type="button" id="addManualJob">Tambah pekerjaan manual</button>
         </div>
       </section>
@@ -69,8 +69,8 @@
         </section>
 
         <section class="page-card rab-charge-card" aria-labelledby="rabChargesHeading">
-          <h2 id="rabChargesHeading">Biaya tambahan &amp; rekapitulasi</h2>
-          <p>Overhead AHSP yang tercantum pada analisis sudah termasuk di harga satuan tiap pekerjaan AHSP. Biaya di bawah dihitung terpisah dan default-nya nol.</p>
+          <h2 id="rabChargesHeading">Rekapitulasi biaya</h2>
+          <p>Nilai setiap baris dan total RAB dihitung otomatis. Biaya tambahan dan pajak bersifat opsional.</p>
           <div class="rab-charges-grid">
             <label>Overhead tambahan di luar AHSP (%)<input data-charge="overheadRate" type="number" min="0" step="any" value="0"></label>
             <label>Keuntungan tambahan (%)<input data-charge="profitRate" type="number" min="0" step="any" value="0"></label>
@@ -88,9 +88,10 @@
           <p id="rabCalculationMessage" class="rab-calculation-message" role="status"></p>
         </section>
 
+        <section class="rab-pdf-style page-card" aria-label="Pilihan tampilan PDF"><label for="rabPdfTemplate">Gaya dokumen PDF</label><select id="rabPdfTemplate"><option value="professional">Profesional · Kop surat ADAS</option><option value="minimal">Minimalis · Ringkas dan elegan</option><option value="detail">Rincian · Kode AHSP dan sumber</option></select><small>Pratinjau dan unduhan menggunakan gaya dokumen yang sama.</small></section>
         <div class="rab-actions" aria-label="Aksi dokumen RAB">
-          <button class="button-outline" type="button" id="previewRab" disabled>Preview PDF</button>
-          <button class="button-outline" type="button" id="downloadRab" disabled>Download PDF</button>
+          <button class="button-outline" type="button" id="previewRab" disabled>Lihat PDF</button>
+          <button class="button-outline" type="button" id="downloadRab" disabled>Unduh PDF</button>
           <button class="button-dark" type="button" id="shareRab" disabled>Kirim RAB ke WhatsApp <span>→</span></button>
         </div>
         <p id="rabActionNotice" class="location-copy" role="status" aria-live="polite"></p>
