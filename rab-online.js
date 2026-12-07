@@ -711,7 +711,7 @@
       doc.setFontSize(7.1);
       doc.setTextColor(...charcoal);
       doc.text(String(index + 1), columns.no, y);
-      if (template === 'detail') if (template === 'detail') doc.text(codeLines, columns.code, y);
+      if (template === 'detail') doc.text(codeLines, columns.code, y);
       doc.text(descriptionLines, columns.description, y);
       doc.text(pdfText(item.quantity), columns.volume, y, { maxWidth: 12 });
       doc.text(pdfText(item.unit), columns.unit, y, { maxWidth: 12 });
