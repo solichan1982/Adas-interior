@@ -33,6 +33,8 @@
   let logoDataUrl = '';
   let logoReady = false;
   let pdfUrl = '';
+  let pdfBlob = null;
+  let pdfFileName = '';
   let aiDraft = null;
   let aiUndoSnapshot = null;
   let aiBusy = false;
@@ -818,11 +820,19 @@
     const data = readDocumentData();
     const blob = createPdfBlob(data);
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfBlob = blob;
+    pdfFileName = getPdfFileName(data.identity.number);
     pdfUrl = URL.createObjectURL(blob);
     byId('rabPdfPreview').src = pdfUrl;
     byId('openRabPdfTab').href = pdfUrl;
     byId('rabPreviewDialog').showModal();
     actionNotice.textContent = 'Pratinjau PDF dibuat. Jika tidak tampil di kotak ini, tekan “Buka PDF di tab baru”.';
+  }
+
+  function downloadPreviewPdf() {
+    if (!pdfBlob || !pdfFileName) throw new Error('Buat pratinjau PDF terlebih dahulu.');
+    downloadBlob(pdfBlob, pdfFileName);
+    actionNotice.textContent = 'PDF yang sedang Anda lihat telah dikirim ke browser untuk diunduh. Periksa folder Download perangkat Anda.';
   }
 
   function downloadPdf() {
@@ -977,12 +987,17 @@
     updateAIAvailability();
     setAIStatus('Baris RAB sebelum penerapan AI telah dipulihkan.');
   });
+  byId('downloadRabPreview').addEventListener('click', () => {
+    try { downloadPreviewPdf(); } catch (error) { actionNotice.textContent = error.message; }
+  });
   byId('closeRabPreview').addEventListener('click', () => byId('rabPreviewDialog').close());
   byId('rabPreviewDialog').addEventListener('close', () => {
     byId('rabPdfPreview').removeAttribute('src');
     byId('openRabPdfTab').removeAttribute('href');
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     pdfUrl = '';
+    pdfBlob = null;
+    pdfFileName = '';
   });
   byId('rabPreviewDialog').addEventListener('click', (event) => {
     if (event.target === byId('rabPreviewDialog')) byId('rabPreviewDialog').close();
