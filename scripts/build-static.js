@@ -24,7 +24,7 @@ const navigation = [
   ['/tentang-kami', 'Tentang'],
   ['/layanan', 'Layanan'],
   ['/proyek', 'Proyek'],
-  ['/mebel', 'Solusi Ruang'],
+  ['/mebel', 'Mebel Custom'],
   ['/material', 'Material'],
   ['/rab-online', 'RAB'],
   ['/booking-survey', 'Booking'],

@@ -58,7 +58,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     const contact = read(path.join('kontak', 'index.html'));
     const partnership = read(path.join('partnership', 'index.html'));
     const mebel = read(path.join('mebel', 'index.html'));
-    const studentChair = read(path.join('mebel', 'student-chair', 'index.html'));
+    const solidWood = read(path.join('mebel', 'solid-wood-chair', 'index.html'));
     const booking = read(path.join('booking-survey', 'index.html'));
     const blog = read(path.join('blog', 'index.html'));
     const blogArticle = read(path.join('blog', 'memilih-material-tahan-lama', 'index.html'));
@@ -72,7 +72,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     const sitemap = read('sitemap.xml');
     const siteData = JSON.parse(read('site-data.json'));
 
-    assert.equal(result.routes.length, 50);
+    assert.equal(result.routes.length, 47);
     assert.equal(siteData.domain, null);
     assert.equal(siteData.email, null);
     assert.equal(siteData.officeHours, null);
@@ -130,35 +130,25 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.match(stylesheet, /\.external-product-reference/);
     assert.match(stylesheet, /\.project-card\.project-large/);
     assert.match(product, /Kitchen Set/);
-    assert.match(product, /Visual inspirasi, bukan foto produk/);
-    assert.equal((mebel.match(/data-product-group=/g) || []).length, 25);
-    assert.equal((mebel.match(/class="page-card inspiration-card"/g) || []).length, 9);
-    assert.equal((mebel.match(/data-product-group="residential"/g) || []).length, 10);
-    assert.equal((mebel.match(/data-product-group="office"/g) || []).length, 10);
-    assert.equal((mebel.match(/data-product-group="school"/g) || []).length, 5);
-    assert.equal((mebel.match(/Foto produk belum tersedia/g) || []).length, 1);
-    for (const image of ['school-classroom-desks.jpeg', 'school-student-desk.jpg', 'school-teacher-desk.png', 'school-library-furniture.png', 'school-laboratory-furniture.png']) {
-      assert.ok(mebel.includes(`/Adas-interior/assets/projects/${image}`), `${image} is rendered on the school furniture page`);
+    assert.match(product, /Rancangan sesuai kebutuhan/);
+    assert.equal((mebel.match(/data-product-group=/g) || []).length, 13);
+    assert.equal((mebel.match(/class="page-card inspiration-card"/g) || []).length, 0);
+    assert.equal((mebel.match(/data-product-group="residential"/g) || []).length, 4);
+    assert.equal((mebel.match(/data-product-group="office"/g) || []).length, 4);
+    assert.equal((mebel.match(/data-product-group="solid-wood"/g) || []).length, 5);
+    assert.doesNotMatch(mebel, /Sekolah|Student Desk|Teacher Desk|Laboratory Furniture|Library Furniture|VISUAL INSPIRASI|bukan dokumentasi proyek ADAS/);
+    assert.match(mebel, /Furniture Kayu Solid/);
+    assert.match(mebel, /Meja Makan Kayu Solid/);
+    assert.match(mebel, /Kursi Kayu Solid/);
+    assert.match(mebel, /Furniture dimulai dari rancangan yang tepat/);
+    assert.match(services, /layout ruang dalam PDF/);
+    assert.match(services, /gambar kerja teknis dalam PDF atau PNG/);
+    assert.match(solidWood, /Furniture Kayu Solid/);
+    assert.equal((mebel.match(/Rancang sesuai kebutuhan/g) || []).length, 4);
+    for (const image of ['inspiration-home-lounge-set.jpg', 'inspiration-home-accent-chair.jpg']) {
+      assert.ok(mebel.includes(`/Adas-interior/assets/projects/${image}`), `${image} is rendered in the solid wood furniture section`);
       assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'projects', image)), `${image} is copied to the static build`);
     }
-    const inspirationImages = [
-      'inspiration-home-blue-sofa.jpg',
-      'inspiration-home-lounge-set.jpg',
-      'inspiration-home-accent-chair.jpg',
-      'inspiration-home-loveseat.jpg',
-      'inspiration-office-open-plan.png',
-      'inspiration-office-workstation-divider.png',
-      'inspiration-office-desk.jpg',
-      'inspiration-office-reception.png',
-      'inspiration-office-meeting-room.png'
-    ];
-    for (const image of inspirationImages) {
-      assert.ok(mebel.includes(`/Adas-interior/assets/projects/${image}`), `${image} is rendered on the furniture page`);
-      assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', 'projects', image)), `${image} is copied to the static build`);
-    }
-    assert.match(mebel, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
-    assert.match(studentChair, /Referensi pihak ketiga dari SIPLah Toko Ladang/);
-    assert.match(studentChair, /https:\/\/siplah\.tokoladang\.co\.id\/produk\/kursi-siswa\.7687874/);
     assert.match(rab, /Pilih uraian pekerjaan AHSP/);
     assert.match(rab, /Asisten AI RAB/);
     assert.match(rab, /Hitung dengan AI/);
@@ -333,15 +323,15 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
     assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel-custom-bekasi', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'blog', 'ruangan-lembut-hunian-modern', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'partnership', 'index.html')));
-    assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel', 'student-desk', 'index.html')));
-    assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel', 'library-furniture', 'index.html')));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel', 'solid-wood-chair', 'index.html')));
+    assert.ok(fs.existsSync(path.join(outputDirectory, 'mebel', 'solid-wood-dining-table', 'index.html')));
     assert.ok(!fs.existsSync(path.join(outputDirectory, 'mebel', 'arc-lounge-chair', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'proyek', 'juniper-suite', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'proyek', 'serene-residence', 'index.html')));
     assert.ok(fs.existsSync(path.join(outputDirectory, 'proyek', 'urban-apartment', 'index.html')));
     assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/proyek\/kitchen-set-abu-countertop-hitam\//);
     assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/partnership\//);
-    assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/mebel\/student-desk\//);
+    assert.match(sitemap, /https:\/\/solichan1982\.github\.io\/Adas-interior\/mebel\/solid-wood-chair\//);
     assert.doesNotMatch(sitemap, /\/mebel\/custom-bekasi\//);
     assert.match(read('robots.txt'), /https:\/\/solichan1982\.github\.io\/Adas-interior\/sitemap\.xml/);
 
