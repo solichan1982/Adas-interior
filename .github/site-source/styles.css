@@ -658,3 +658,11 @@ article.page-content.journal-article { max-width: 900px; margin: 0 auto; padding
   *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .page-hero.with-banner > .banner-video-trigger { display: none; }
 }
+
+/* Asisten AI disimpan untuk penggunaan internal, bukan alur pelanggan. */
+.rab-ai-panel{display:none!important}
+.rab-advanced-filter{display:none!important}
+.rab-pdf-style{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:10px;margin:18px 0;padding:18px}
+.rab-pdf-style label{font-weight:700}.rab-pdf-style select{width:100%;min-height:46px;border:1px solid var(--line,#d8d5cc);border-radius:8px;padding:10px;background:#fff;color:inherit}.rab-pdf-style small{grid-column:1/-1;color:var(--muted,#777)}
+.rab-picker-grid{grid-template-columns:minmax(0,1fr)!important}.rab-job-select{grid-column:1/-1}.rab-search{grid-column:1/-1}
+@media(max-width:640px){.rab-pdf-style{grid-template-columns:1fr}}
