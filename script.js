@@ -4,6 +4,16 @@ const header = document.querySelector('#header');
 const menuButton = document.querySelector('#menuButton');
 const nav = document.querySelector('#nav');
 const requestedType = new URLSearchParams(window.location.search).get('jenis');
+
+// Legacy generated pages may still contain the old navigation label.
+// Normalize the visible top-bar item to the current Furniture Custom route.
+const furnitureNav = nav?.querySelector('a[data-nav$="/mebel"], a[href$="/mebel"]');
+if (furnitureNav) {
+  furnitureNav.textContent = 'Furniture Custom';
+  furnitureNav.href = `${basePath}/furniture-custom` || '/furniture-custom';
+  furnitureNav.dataset.nav = furnitureNav.href;
+  furnitureNav.classList.toggle('active', path === '/furniture-custom' || path.startsWith('/furniture-custom/'));
+}
 if (requestedType) {
   const typeField = document.querySelector('[name="Jenis pekerjaan"]');
   const notesField = document.querySelector('[name="Deskripsi kebutuhan"]');
