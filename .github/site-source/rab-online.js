@@ -841,28 +841,126 @@
     actionNotice.textContent = 'File PDF telah dibuat dan perintah unduh dikirim ke browser. Periksa folder Download perangkat Anda.';
   }
 
+  function encodeSharedRAB(data) {
+    const snapshot = {
+      version: 1,
+      identityFields: data.identityFields,
+      identity: data.identity,
+      template: byId('rabPdfTemplate')?.value || 'professional',
+      rows: data.calculation.items.map((item, index) => ({
+        description: item.description,
+        unit: item.unit,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+        subtotal: item.subtotal,
+        code: data.rows[index].mode === 'ahsp' ? data.rows[index].job.code : 'MANUAL'
+      })),
+      calculation: {
+        items: data.calculation.items.map((item) => ({
+          description: item.description, unit: item.unit, quantity: item.quantity,
+          unitPrice: item.unitPrice, subtotal: item.subtotal
+        })),
+        subtotal: data.calculation.subtotal,
+        overheadRate: data.calculation.overheadRate,
+        overhead: data.calculation.overhead,
+        profitRate: data.calculation.profitRate,
+        profit: data.calculation.profit,
+        directAdditionalCost: data.calculation.directAdditionalCost,
+        taxRate: data.calculation.taxRate,
+        tax: data.calculation.tax,
+        total: data.calculation.total
+      })
+    };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))))
+      .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
+    return encoded;
+  }
+
+  function decodeSharedRAB(encoded) {
+    const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+    const snapshot = JSON.parse(decodeURIComponent(escape(atob(padded))));
+    if (snapshot.version !== 1 || !snapshot.identityFields || !Array.isArray(snapshot.rows)
+      || !snapshot.calculation || !Array.isArray(snapshot.calculation.items)
+      || snapshot.rows.length !== snapshot.calculation.items.length) {
+      throw new Error('Tautan RAB tidak valid atau versinya tidak didukung.');
+    }
+    return snapshot;
+  }
+
+  function renderSharedRAB(snapshot) {
+    document.querySelector('.rab-user-guide')?.remove();
+    document.querySelector('.rab-workspace')?.remove();
+    const main = document.querySelector('main');
+    const section = document.createElement('section');
+    section.className = 'page-content page-card';
+    section.style.maxWidth = '1100px';
+    section.style.margin = '36px auto';
+    const identity = snapshot.identityFields;
+    const rows = snapshot.rows;
+    section.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+        <div><p class="eyebrow">ADAS INTERIOR · RAB ONLINE</p><h1 style="margin:0">Rencana Anggaran Biaya</h1><p>Salinan RAB yang dibagikan. Angka dan rincian mengikuti dokumen saat tautan dibuat.</p></div>
+        <button class="button-dark" type="button" id="sharedRabDownload">Unduh PDF lengkap ↓</button>
+      </div>
+      <hr>
+      <div class="rab-project-grid">
+        <p><strong>Pelanggan</strong><br>${escapeHtml(identity.customer || '-')}</p>
+        <p><strong>Proyek</strong><br>${escapeHtml(identity.project || '-')}</p>
+        <p><strong>Telepon</strong><br>${escapeHtml(identity.phone || '-')}</p>
+        <p><strong>Lokasi</strong><br>${escapeHtml(identity.location || '-')}</p>
+        <p><strong>Nomor RAB</strong><br>${escapeHtml(snapshot.identity.number || '-')}</p>
+        <p><strong>Tanggal</strong><br>${escapeHtml(snapshot.identity.date || '-')}</p>
+      </div>
+      <div style="overflow-x:auto;margin-top:24px"><table style="width:100%;border-collapse:collapse;min-width:650px">
+        <thead><tr><th>No.</th><th>Uraian pekerjaan</th><th>Volume</th><th>Satuan</th><th>Harga satuan</th><th>Jumlah</th></tr></thead>
+        <tbody>${rows.map((row, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(row.description)}</td><td>${escapeHtml(row.quantity)}</td><td>${escapeHtml(row.unit)}</td><td>${escapeHtml(money(row.unitPrice))}</td><td>${escapeHtml(money(row.subtotal))}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div style="max-width:460px;margin:22px 0 0 auto">
+        <p>Subtotal pekerjaan <strong style="float:right">${money(snapshot.calculation.subtotal)}</strong></p>
+        <p>Overhead tambahan <strong style="float:right">${money(snapshot.calculation.overhead)}</strong></p>
+        <p>Keuntungan tambahan <strong style="float:right">${money(snapshot.calculation.profit)}</strong></p>
+        <p>Biaya langsung tambahan <strong style="float:right">${money(snapshot.calculation.directAdditionalCost)}</strong></p>
+        <p>Pajak <strong style="float:right">${money(snapshot.calculation.tax)}</strong></p>
+        <hr><h2>Total estimasi <span style="float:right">${money(snapshot.calculation.total)}</span></h2>
+      </div>
+      <p class="location-copy">Dokumen ini merupakan estimasi. Pastikan spesifikasi, volume, harga, dan lingkup pekerjaan dikonfirmasi sebelum menjadi penawaran final.</p>
+    `;
+    main.replaceChildren(section);
+    byId('sharedRabDownload').addEventListener('click', () => {
+      try {
+        const sharedData = {
+          identityFields: snapshot.identity,
+          identity: snapshot.identity,
+          rows: snapshot.rows.map((row) => ({ mode: 'manual' })),
+          calculation: snapshot.calculation
+        };
+        const blob = createPdfBlob(sharedData);
+        downloadBlob(blob, getPdfFileName(snapshot.identity.number || 'ADAS-RAB'));
+      } catch (error) {
+        window.alert(error.message || 'PDF belum dapat dibuat pada perangkat ini.');
+      }
+    });
+    const template = document.createElement('input');
+    template.type = 'hidden';
+    template.id = 'rabPdfTemplate';
+    template.value = snapshot.template || 'professional';
+    document.body.append(template);
+    actionNotice.textContent = 'Anda sedang melihat salinan RAB yang dibagikan.';
+  }
+
   function shareOrSendWhatsApp() {
     const data = readDocumentData();
-    const blob = createPdfBlob(data);
-    const fileName = getPdfFileName(data.identity.number);
-    const file = new File([blob], fileName, { type: 'application/pdf' });
-    const message = makeWhatsAppMessage(data);
-    const shareSupported = typeof navigator.share === 'function'
-      && typeof navigator.canShare === 'function'
-      && navigator.canShare({ files: [file] });
-    if (shareSupported) {
-      navigator.share({ title: `RAB ${data.identity.number}`, text: message, files: [file] })
-        .then(() => { actionNotice.textContent = 'Menu berbagi perangkat dibuka. Pilih WhatsApp untuk membagikan PDF dan ringkasannya.'; })
-        .catch((error) => {
-          if (error.name !== 'AbortError') actionNotice.textContent = 'Berbagi dibatalkan atau tidak tersedia. Gunakan Download PDF, lalu kirim melalui WhatsApp.';
-        });
-      return;
-    }
-    downloadBlob(blob, fileName);
-    const whatsapp = document.body.dataset.whatsapp || '6289663363038';
-    const link = `https://wa.me/${encodeURIComponent(whatsapp)}?text=${encodeURIComponent(message)}`;
-    actionNotice.textContent = 'PDF sudah diunduh. WhatsApp akan dibuka dengan pesan siap kirim; lampirkan PDF hasil unduhan sebelum menekan Kirim.';
-    window.open(link, '_blank', 'noopener,noreferrer');
+    const encoded = encodeSharedRAB(data);
+    const shareUrl = new URL(window.location.pathname, window.location.origin);
+    shareUrl.hash = 'shared=' + encoded;
+    const message = [
+      'Berikut halaman RAB ADAS Interior untuk Anda lihat:',
+      shareUrl.toString(),
+      'Buka tautan untuk melihat rincian lengkap dan mengunduh PDF.'
+    ].join('\\n');
+    window.location.href = 'https://wa.me/?text=' + encodeURIComponent(message);
+    actionNotice.textContent = 'Membuka WhatsApp dengan tautan RAB. Pilih kontak tujuan untuk mengirimkannya.';
   }
 
   function hydrateDraftLines(draft) {
@@ -1002,6 +1100,18 @@
   byId('rabPreviewDialog').addEventListener('click', (event) => {
     if (event.target === byId('rabPreviewDialog')) byId('rabPreviewDialog').close();
   });
+
+  const sharedMatch = window.location.hash.match(/^#shared=([A-Za-z0-9_-]+)$/);
+  if (sharedMatch) {
+    try {
+      const snapshot = decodeSharedRAB(sharedMatch[1]);
+      renderSharedRAB(snapshot);
+      initializeLogo();
+      return;
+    } catch (error) {
+      actionNotice.textContent = error.message || 'Tautan RAB tidak dapat dibuka.';
+    }
+  }
 
   fetch(catalogUrl)
     .then((response) => {
