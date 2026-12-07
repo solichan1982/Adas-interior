@@ -629,7 +629,8 @@
     const left = 14;
     const right = 196;
     const bottom = 278;
-    const accent = [143, 112, 71];
+    const template = byId('rabPdfTemplate')?.value || 'professional';
+    const accent = template === 'minimal' ? [74, 83, 91] : template === 'detail' ? [39, 92, 83] : [143, 112, 71];
     const charcoal = [39, 42, 36];
     const muted = [103, 107, 99];
     const identity = data.identity;
@@ -650,7 +651,7 @@
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...muted);
-    doc.text('Estimasi pekerjaan berbasis analisis AHSP dan harga yang perlu diverifikasi', 48, 23);
+    doc.text(template === 'minimal' ? 'Ringkasan estimasi pekerjaan' : template === 'detail' ? 'Rincian pekerjaan dan analisis harga satuan' : 'Estimasi pekerjaan berbasis analisis AHSP', 48, 23);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(...accent);
     doc.text(pdfText(data.identity.number), 48, 31);
@@ -675,7 +676,7 @@
     doc.text(`Tanggal: ${pdfText(data.identity.date)}`, left, y + 17);
     y += 26;
 
-    const columns = { no: 15, code: 23, description: 56, volume: 121, unit: 135, price: 149, amount: 175 };
+    const columns = template === 'detail' ? { no: 15, code: 23, description: 56, volume: 121, unit: 135, price: 149, amount: 175 } : { no: 15, code: 23, description: 31, volume: 126, unit: 140, price: 153, amount: 178 };
     const drawTableHeader = () => {
       doc.setFillColor(239, 235, 226);
       doc.rect(left, y - 4, right - left, 8, 'F');
@@ -683,7 +684,7 @@
       doc.setFontSize(7.2);
       doc.setTextColor(...charcoal);
       doc.text('NO', columns.no, y + 1);
-      doc.text('KODE AHSP / SUMBER', columns.code, y + 1);
+      if (template === 'detail') doc.text('KODE AHSP / SUMBER', columns.code, y + 1);
       doc.text('URAIAN PEKERJAAN', columns.description, y + 1);
       doc.text('VOLUME', columns.volume, y + 1);
       doc.text('SAT.', columns.unit, y + 1);
@@ -696,7 +697,7 @@
       const sourceRow = data.rows[index];
       const code = sourceRow.mode === 'ahsp' ? sourceRow.job.code : 'MANUAL';
       const description = pdfText(item.description);
-      const descriptionLines = doc.splitTextToSize(description, 62);
+      const descriptionLines = doc.splitTextToSize(description, template === 'detail' ? 62 : 88);
       const codeLines = doc.splitTextToSize(pdfText(code), 30);
       const rowHeight = Math.max(descriptionLines.length, codeLines.length, 1) * 4 + 5;
       if (y + rowHeight > bottom) {
@@ -708,7 +709,7 @@
       doc.setFontSize(7.1);
       doc.setTextColor(...charcoal);
       doc.text(String(index + 1), columns.no, y);
-      doc.text(codeLines, columns.code, y);
+      if (template === 'detail') doc.text(codeLines, columns.code, y);
       doc.text(descriptionLines, columns.description, y);
       doc.text(pdfText(item.quantity), columns.volume, y, { maxWidth: 12 });
       doc.text(pdfText(item.unit), columns.unit, y, { maxWidth: 12 });
@@ -820,13 +821,13 @@
     pdfUrl = URL.createObjectURL(blob);
     byId('rabPdfPreview').src = pdfUrl;
     byId('rabPreviewDialog').showModal();
-    actionNotice.textContent = 'Preview PDF siap. Nomor dokumen ini akan dipakai untuk unduhan dan berbagi.';
+    actionNotice.textContent = 'Pratinjau PDF dibuka. Periksa tampilan sebelum mengunduh.';
   }
 
   function downloadPdf() {
     const data = readDocumentData();
     downloadBlob(createPdfBlob(data), getPdfFileName(data.identity.number));
-    actionNotice.textContent = 'PDF RAB berhasil dibuat dan diunduh ke perangkat ini.';
+    actionNotice.textContent = 'File PDF telah dibuat dan perintah unduh dikirim ke browser. Periksa folder Download perangkat Anda.';
   }
 
   function shareOrSendWhatsApp() {
