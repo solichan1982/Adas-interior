@@ -938,7 +938,7 @@
     byId('sharedRabDownload').addEventListener('click', () => {
       try {
         const sharedData = {
-          identityFields: snapshot.identity,
+          identityFields: snapshot.identityFields,
           identity: snapshot.identity,
           rows: snapshot.rows.map((row) => ({ mode: 'manual' })),
           calculation: snapshot.calculation
