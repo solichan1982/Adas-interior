@@ -8,7 +8,7 @@ const routes = {
   '/tentang-kami': 'tentang-kami.html',
   '/layanan': 'layanan.html',
   '/proyek': 'proyek.html',
-  '/mebel': 'mebel.html',
+  '/furniture-custom': 'furniture-custom.html',
   '/material': 'material.html',
   '/rab-online': 'rab-online.html',
   '/booking-survey': 'booking-survey.html',
@@ -24,7 +24,7 @@ const navigation = [
   ['/tentang-kami', 'Tentang'],
   ['/layanan', 'Layanan'],
   ['/proyek', 'Proyek'],
-  ['/mebel', 'Mebel Custom'],
+  ['/furniture-custom', 'Furniture Custom'],
   ['/material', 'Material'],
   ['/rab-online', 'RAB'],
   ['/booking-survey', 'Booking'],
@@ -36,7 +36,7 @@ const bannerImages = {
   '/tentang-kami': { selector: 'page-hero', image: '/assets/projects/bedroom-wardrobe-soft.jpeg', video: '/assets/videos/desi.mp4' },
   '/layanan': { selector: 'page-hero', image: '/assets/projects/tim-adas-konsultasi.jpeg', video: '/assets/videos/layanan-banner.mp4' },
   '/proyek': { selector: 'page-hero', image: '/assets/projects/kitchen-set-grey-wide.png' },
-  '/mebel': { selector: 'page-hero', image: '/assets/projects/inspiration-home-accent-chair.jpg' },
+  '/furniture-custom': { selector: 'page-hero', image: '/assets/projects/inspiration-home-accent-chair.jpg' },
   '/material': { selector: 'page-hero', image: '/assets/projects/kitchen-set-black-countertop-closeup.png' },
   '/rab-online': { selector: 'page-hero', image: '/assets/projects/tim-adas-interior.jpeg' },
   '/blog': { selector: 'page-hero', image: '/assets/projects/ruang-keluarga-hangat.png' },
@@ -118,7 +118,7 @@ function getSiteUrl(basePath) {
 function createHeader(sitePath) {
   const sectionRoutes = {
     '/layanan': ['/desain-interior-bogor', '/desain-interior-purbalingga'],
-    '/mebel': ['/mebel-custom-bekasi']
+    '/furniture-custom': ['/mebel-custom-bekasi']
   };
   const links = navigation.map(([href, label]) => {
     const active = href === '/'
@@ -169,7 +169,7 @@ function createFooter(siteData) {
   const whatsappContacts = (siteData.whatsappContacts || [{ name: 'WhatsApp', number: siteData.whatsapp, display: siteData.whatsappDisplay }])
     .map((contact) => `<a href="https://wa.me/${escapeHtml(contact.number)}" target="_blank" rel="noopener noreferrer">${escapeHtml(contact.name)} · ${escapeHtml(contact.display)}</a>`)
     .join('<br>');
-  return `<footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><div class="footer-column"><strong>Tagline</strong><p>Design · Plan · Build</p><strong>Hubungi</strong>${whatsappContacts}</div><div class="footer-addresses"><div><strong>Kantor Pusat (Bogor)</strong><p>${siteData.locations.bogor.address}</p></div><div><strong>Cabang (Purbalingga)</strong><p>${siteData.locations.purbalingga.address}</p></div></div><div class="footer-links"><a href="/tentang-kami">Tentang</a><a href="/proyek">Proyek</a><a href="/layanan">Layanan</a><a href="/mebel">Mebel</a><a href="/material">Material</a><a href="/rab-online">RAB</a><a href="/booking-survey">Booking Survey</a><a href="/partnership">Kemitraan</a><a href="/kontak">Kontak</a></div>${createSocialLinks(siteData, 'footer-social')}<div class="footer-areas"><strong>Area Layanan</strong><p>${siteData.serviceAreas.join(' · ')}</p></div><p class="footer-copy">© 2026 ADAS Interior</p></footer>`;
+  return `<footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/assets/adas-interior-logo.png" alt="Logo ADAS Interior"><span class="brand-text">ADAS <b>INTERIOR</b></span></a><div class="footer-column"><strong>Tagline</strong><p>Design · Plan · Build</p><strong>Hubungi</strong>${whatsappContacts}</div><div class="footer-addresses"><div><strong>Kantor Pusat (Bogor)</strong><p>${siteData.locations.bogor.address}</p></div><div><strong>Cabang (Purbalingga)</strong><p>${siteData.locations.purbalingga.address}</p></div></div><div class="footer-links"><a href="/tentang-kami">Tentang</a><a href="/proyek">Proyek</a><a href="/layanan">Layanan</a><a href="/furniture-custom">Furniture Custom</a><a href="/material">Material</a><a href="/rab-online">RAB</a><a href="/booking-survey">Booking Survey</a><a href="/partnership">Kemitraan</a><a href="/kontak">Kontak</a></div>${createSocialLinks(siteData, 'footer-social')}<div class="footer-areas"><strong>Area Layanan</strong><p>${siteData.serviceAreas.join(' · ')}</p></div><p class="footer-copy">© 2026 ADAS Interior</p></footer>`;
 }
 
 function createProjectCards(projects) {
@@ -193,7 +193,7 @@ function createProductCards() {
       ? `<div class="product-category-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy"></div>`
       : '<div class="product-photo-placeholder"><span>Rancang sesuai kebutuhan</span></div>';
     const groupLabel = product.group === 'solid-wood' ? 'FURNITURE KAYU SOLID' : product.group === 'office' ? 'FURNITURE KANTOR' : 'FURNITURE HUNIAN';
-    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/mebel/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/mebel/${product.slug}">Diskusikan desain <span>→</span></a></article>`;
+    return `<article class="page-card" data-product-group="${product.group}">${visual}<span class="placeholder-label">${groupLabel}</span><h2><a href="/furniture-custom/${product.slug}">${escapeHtml(product.name)}</a></h2><p>Ukuran, jenis kayu atau material, konstruksi, dan finishing direncanakan sesuai kebutuhan.</p><a class="text-link" href="/mebel/${product.slug}">Diskusikan desain <span>→</span></a></article>`;
   }).join('');
 }
 
@@ -313,7 +313,7 @@ function renderHtml(html, sitePath, siteData, projects, basePath, siteUrl) {
     .replace('<footer data-site-footer></footer>', createFooter(siteData));
 
   if (sitePath === '/proyek') updated = updated.replace('<!-- PROJECTS -->', createProjectCards(projects));
-  if (sitePath === '/mebel') updated = updated.replace('<!-- PRODUCTS -->', createProductCards());
+  if (sitePath === '/furniture-custom') updated = updated.replace('<!-- PRODUCTS -->', createProductCards());
   if (!updated.includes('rel="icon"')) {
     updated = updated.replace('<head>', '<head><link rel="icon" href="/assets/adas-interior-logo.png">');
   }
@@ -391,7 +391,7 @@ function buildSite(options = {}) {
     routeFolders.clear();
     for (const file of pageFiles) {
       if (file === '404.html') continue;
-      const detail = /^(blog|mebel|proyek)-(.+)\.html$/.exec(file);
+      const detail = /^(blog|furniture-custom|proyek)-(.+)\.html$/.exec(file);
       const route = detail ? `/${detail[1]}/${detail[2]}` : `/${path.basename(file, '.html')}`;
       routeFolders.add(route.slice(1).split('/')[0]);
     }
@@ -475,7 +475,7 @@ function buildSite(options = {}) {
   }
 
   for (const product of productCategories) {
-    const sitePath = `/mebel/${product.slug}`;
+    const sitePath = `/furniture-custom/${product.slug}`;
     const html = renderHtml(createProductDetail(product), sitePath, siteData, projects, basePath, siteUrl);
     writeRoute(outputDir, sitePath, html);
     canonicalRoutes.add(sitePath);
