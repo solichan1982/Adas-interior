@@ -214,7 +214,7 @@ test('builds static multi-page routes with the GitHub Pages base path', async ()
       ['tentang-kami/index.html', 'bedroom-wardrobe-soft.jpeg'],
       ['layanan/index.html', 'tim-adas-konsultasi.jpeg'],
       ['proyek/index.html', 'kitchen-set-grey-wide.png'],
-      ['mebel/index.html', 'ruang-tamu-wardrobe.jpeg'],
+      ['furniture-custom/index.html', 'ruang-tamu-wardrobe.jpeg'],
       ['material/index.html', 'kitchen-set-black-countertop-closeup.png'],
       ['rab-online/index.html', 'tim-adas-interior.jpeg'],
       ['blog/index.html', 'ruang-keluarga-hangat.png'],
