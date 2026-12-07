@@ -957,6 +957,22 @@
     actionNotice.textContent = 'Anda sedang melihat salinan RAB yang dibagikan.';
   }
 
+  function initializeSharedLogo() {
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        canvas.getContext('2d').drawImage(image, 0, 0);
+        logoDataUrl = canvas.toDataURL('image/png');
+      } catch { logoDataUrl = ''; }
+      logoReady = true;
+    };
+    image.onerror = () => { logoReady = true; };
+    image.src = logoUrl.href;
+  }
+
   function shareOrSendWhatsApp() {
     const data = readDocumentData();
     const encoded = encodeSharedRAB(data);
@@ -1003,7 +1019,7 @@
     try {
       const snapshot = decodeSharedRAB(sharedMatch[1]);
       renderSharedRAB(snapshot);
-      initializeLogo();
+      initializeSharedLogo();
       return;
     } catch (error) {
       actionNotice.textContent = error.message || 'Tautan RAB tidak dapat dibuka.';
