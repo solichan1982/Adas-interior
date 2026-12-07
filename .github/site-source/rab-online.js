@@ -474,6 +474,51 @@
     refresh();
   }
 
+  function loadSampleRAB() {
+    const hasContent = [...document.querySelectorAll('[data-project-field]')].some((input) => input.value.trim())
+      || linesElement.querySelectorAll('[data-rab-line]').length > 0;
+    if (hasContent && !window.confirm('Isi form dan draft RAB saat ini akan diganti dengan data contoh. Lanjutkan?')) return;
+
+    document.querySelector('[data-project-field="customer"]').value = 'CONTOH / DATA DUMMY';
+    document.querySelector('[data-project-field="phone"]').value = '';
+    document.querySelector('[data-project-field="project"]').value = 'Contoh Renovasi Kitchen Set Rumah Tinggal';
+    document.querySelector('[data-project-field="location"]').value = 'Bogor (lokasi dummy)';
+    form.querySelectorAll('[data-charge]').forEach((input) => { input.value = '0'; });
+    linesElement.replaceChildren();
+    documentNumber = '';
+    documentDate = '';
+    documentNumberElement.textContent = 'Nomor dokumen dibuat saat RAB siap.';
+
+    [
+      { description: 'Pembongkaran kitchen set lama dan pembersihan area', quantity: 4, unit: 'm1', unitPrice: 150000 },
+      { description: 'Pembuatan kabinet bawah kitchen set multipleks finishing HPL', quantity: 4, unit: 'm1', unitPrice: 2750000 },
+      { description: 'Pembuatan kabinet atas kitchen set multipleks finishing HPL', quantity: 3, unit: 'm1', unitPrice: 2400000 },
+      { description: 'Pengadaan dan pemasangan top table granit', quantity: 2.4, unit: 'm2', unitPrice: 1250000 },
+      { description: 'Pemasangan backsplash dinding area kitchen', quantity: 2.4, unit: 'm2', unitPrice: 350000 },
+      { description: 'Penyesuaian instalasi titik lampu area kitchen', quantity: 4, unit: 'titik', unitPrice: 175000 }
+    ].forEach((item) => addManualRow(item));
+
+    byId('rabPdfTemplate').value = 'professional';
+    refresh();
+    actionNotice.textContent = 'Data contoh berhasil dimuat. Semua baris bertanda pekerjaan manual dan seluruh harga hanya angka dummy untuk pengujian.';
+    document.querySelector('.rab-project-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function clearRABForm() {
+    const hasContent = [...document.querySelectorAll('[data-project-field]')].some((input) => input.value.trim())
+      || linesElement.querySelectorAll('[data-rab-line]').length > 0;
+    if (hasContent && !window.confirm('Kosongkan seluruh identitas, rincian pekerjaan, dan draft RAB yang tersimpan di browser ini?')) return;
+    document.querySelectorAll('[data-project-field]').forEach((input) => { input.value = ''; });
+    form.querySelectorAll('[data-charge]').forEach((input) => { input.value = '0'; });
+    linesElement.replaceChildren();
+    documentNumber = '';
+    documentDate = '';
+    documentNumberElement.textContent = 'Nomor dokumen dibuat saat RAB siap.';
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* The visible form can still be cleared. */ }
+    refresh();
+    actionNotice.textContent = 'Form RAB dan draft lokal telah dikosongkan.';
+  }
+
   function readLines() {
     return [...linesElement.querySelectorAll('[data-rab-line]')].map((row, index) => {
       const quantityField = row.querySelector('[data-line-quantity]');
@@ -1035,6 +1080,8 @@
     if (job) addAhspRow(job);
   });
   byId('addManualJob').addEventListener('click', () => addManualRow());
+  byId('loadRabSample').addEventListener('click', loadSampleRAB);
+  byId('clearRabForm').addEventListener('click', clearRABForm);
   linesElement.addEventListener('input', refresh);
   linesElement.addEventListener('change', refresh);
   linesElement.addEventListener('click', (event) => {
